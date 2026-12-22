@@ -44,7 +44,9 @@ export default buildConfig({
   // Local fallback without DATABASE_URI: a SQLite file so the CMS can run immediately.
   db: usePostgres
     ? postgresAdapter({
-        pool: { connectionString: DATABASE_URI },
+        // The Supabase pooler is shared with other projects: keep each process's pool small
+        // (the build runs several workers in parallel, each with its own pool).
+        pool: { connectionString: DATABASE_URI, max: Number(process.env.DATABASE_POOL_MAX) || 5 },
         schemaName: process.env.DATABASE_SCHEMA || "noscova",
         migrationDir: path.resolve(dirname, "migrations"),
       })

@@ -95,11 +95,11 @@ npm run generate:types    # cập nhật src/payload-types.ts
 
 ### Triển khai trên VPS (aaPanel + Docker)
 
-Supabase chạy cùng VPS và mở pooler ở `127.0.0.1:5442` (session mode), nên app dùng mạng của máy chủ (`network_mode: host`).
+Supabase chạy cùng VPS và mở pooler ở `127.0.0.1:6643` (transaction mode; session mode 5442 chỉ cho 20 kết nối, không đủ cho build), nên app dùng mạng của máy chủ (`network_mode: host`).
 
 ```bash
 git clone https://github.com/Kiemnguyenvan1509/noscova-group.git /www/wwwroot/noscova && cd /www/wwwroot/noscova
-cp .env.example .env            # điền DATABASE_URI (…@127.0.0.1:5442/postgres), PAYLOAD_SECRET, NEXT_PUBLIC_SITE_URL, SEED_ADMIN_*
+cp .env.example .env            # điền DATABASE_URI (…@127.0.0.1:6643/postgres), PAYLOAD_SECRET, NEXT_PUBLIC_SITE_URL, SEED_ADMIN_*
 sh scripts/vps-seed.sh          # lần đầu: tạo bảng trong schema noscova + dữ liệu mẫu + ảnh vào ./media
 docker compose up -d --build    # .env được mount dạng build secret, không lưu vào image
 ```

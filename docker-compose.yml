@@ -1,10 +1,11 @@
 # Deploy on the VPS (aaPanel): docker compose up -d --build
 # aaPanel reverse proxy: domain → http://127.0.0.1:3020
 #
-# Supabase runs on the same VPS and publishes its pooler on 127.0.0.1 only
-# (session mode 127.0.0.1:5442), so the app uses the host network — both while
-# building (pages are pre-rendered from the CMS) and at runtime:
-#   DATABASE_URI=postgresql://postgres.<TENANT_ID>:<PASSWORD>@127.0.0.1:5442/postgres
+# Supabase runs on the same VPS and publishes its pooler on 127.0.0.1 only, so the
+# app uses the host network — both while building (pages are pre-rendered from the
+# CMS) and at runtime. Use transaction mode (6643): session mode (5442) allows only
+# 20 clients in total, which the parallel build workers exceed.
+#   DATABASE_URI=postgresql://postgres.<TENANT_ID>:<PASSWORD>@127.0.0.1:6643/postgres
 services:
   noscova-web:
     build:
