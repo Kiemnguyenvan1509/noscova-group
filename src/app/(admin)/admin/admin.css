@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* ═════ NOSCOVA admin tokens (admin-ui-design) ═════
+   Change --color-admin-primary to re-theme the whole admin. */
+@theme {
+  /* Brand (NOSCOVA): navy buttons with white text (contrast ≈ 14:1); champagne gold for accents */
+  --color-admin-primary: #1b2340;
+  --color-admin-primary-hover: #0c0e1b;
+  --color-admin-primary-soft: #e9ecf5;
+  --color-admin-on-primary: #ffffff;
+  --color-admin-accent: #cdbea3;
+  --color-admin-accent-ink: #7a5f22;
+  --color-admin-sidebar: #0c0e1b;
+
+  --color-admin-bg: #f6f4ef;
+  --color-admin-surface: #ffffff;
+  --color-admin-text: #1d2030;
+  --color-admin-muted: #62677a;
+  --color-admin-border: #e4e0d8;
+
+  --color-admin-success: #15803d;
+  --color-admin-success-soft: #dcfce7;
+  --color-admin-warning: #92400e;
+  --color-admin-warning-soft: #fef3c7;
+  --color-admin-danger: #b91c1c;
+  --color-admin-danger-soft: #fef2f2;
+  --color-admin-danger-border: #fecaca;
+
+  --radius-admin: 0.625rem;
+  --radius-admin-card: 1rem;
+  --shadow-admin-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px -4px rgb(0 0 0 / 0.08);
+
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+html { background: var(--color-admin-bg); }
+body { font-family: var(--font-sans); color: var(--color-admin-text); font-size: 15px; -webkit-font-smoothing: antialiased; }
+
+@layer components {
+  .admin-input {
+    @apply min-h-11 w-full rounded-admin border border-admin-border bg-admin-surface px-3 py-2 text-[16px] text-admin-text outline-none transition-colors placeholder:text-admin-muted/70 focus:border-admin-primary focus:ring-2 focus:ring-admin-primary/20 disabled:bg-admin-bg;
+  }
+  textarea.admin-input { @apply min-h-24 leading-relaxed; }
+  select.admin-input { @apply pr-8; }
+  [data-error] .admin-input { @apply border-admin-danger focus:ring-admin-danger/20; }
+
+  .admin-btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-admin px-4 text-[15px] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-primary disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .admin-btn-primary { @apply bg-admin-primary text-admin-on-primary hover:bg-admin-primary-hover; }
+  .admin-btn-ghost { @apply border border-admin-border bg-admin-surface text-admin-text hover:border-admin-primary hover:text-admin-primary; }
+  .admin-btn-danger { @apply border border-admin-danger-border bg-admin-surface text-admin-danger hover:bg-admin-danger-soft; }
+  .admin-btn-success { @apply bg-admin-success text-white hover:brightness-110; }
+
+  .admin-card { @apply rounded-admin-card bg-admin-surface p-4 shadow-admin-card sm:p-6; }
+  .admin-label { @apply text-[14px] font-semibold text-admin-text; }
+  .admin-hint { @apply text-[13px] text-admin-muted; }
+  .admin-error { @apply text-[13px] font-medium text-admin-danger; }
+
+  .admin-chip { @apply inline-flex items-center rounded-full px-2 py-0.5 text-[12px] font-semibold; }
+  .admin-chip-success { @apply bg-admin-success-soft text-admin-success; }
+  .admin-chip-warning { @apply bg-admin-warning-soft text-admin-warning; }
+  .admin-chip-danger { @apply bg-admin-danger-soft text-admin-danger; }
+  .admin-chip-neutral { @apply bg-admin-bg text-admin-muted; }
+  .admin-chip-primary { @apply bg-admin-primary-soft text-admin-primary; }
+
+  /* Sidebar (navy) navigation */
+  .admin-nav-link {
+    @apply flex min-h-11 items-center gap-3 rounded-admin px-3 text-[15px] font-medium text-white/75 transition-colors hover:bg-white/8 hover:text-white;
+  }
+  .admin-nav-link[aria-current="page"] { @apply bg-admin-accent text-admin-primary-hover; }
+}
+
+/* Rich text editor surface — same rhythm as the public article */
+.admin-prose { font-size: 16px; line-height: 1.75; color: var(--color-admin-text); }
+.admin-prose > * + * { margin-top: 0.9em; }
+.admin-prose h2 { font-size: 26px; font-weight: 700; line-height: 1.25; margin-top: 1.4em; }
+.admin-prose h3 { font-size: 21px; font-weight: 700; line-height: 1.3; margin-top: 1.2em; }
+.admin-prose ul { list-style: disc; padding-left: 1.4em; }
+.admin-prose ol { list-style: decimal; padding-left: 1.4em; }
+.admin-prose blockquote { border-left: 3px solid var(--color-admin-accent); padding-left: 1em; font-style: italic; color: var(--color-admin-muted); }
+.admin-prose a { color: var(--color-admin-accent-ink); text-decoration: underline; }
+.admin-prose img { max-width: 100%; border-radius: 12px; }
+.admin-prose img.ProseMirror-selectednode { outline: 3px solid var(--color-admin-primary); outline-offset: 2px; }
+.admin-prose:focus { outline: none; }
+.admin-prose p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--color-admin-muted); float: left; height: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-btn, .admin-input, .admin-nav-link { transition: none; }
+}

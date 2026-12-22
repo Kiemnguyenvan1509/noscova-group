@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NOSCOVA GROUP — Website (Next.js)
 
-## Getting Started
+Website giới thiệu thương hiệu NOSCOVA GROUP: song ngữ EN/VI, giao diện navy và vàng champagne theo concept "Light from Above".
 
-First, run the development server:
+## Chạy dự án
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000 (tự chuyển tới /en)
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Công nghệ
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Next.js 15** (App Router, SSG) + TypeScript
+- **Tailwind CSS v4**: design tokens khai báo trong `src/app/globals.css` (`@theme`)
+- **Motion** (`motion/react`):
+  - Lộ chữ theo từng từ, hiện dần khi cuộn, đếm số
+  - Parallax, hàng sản phẩm cuộn ngang theo thanh cuộn
+  - Lọc có layout animation, chuyển trang mềm (450ms)
+- **Lenis**: cuộn mượt, tự tắt khi người dùng bật `prefers-reduced-motion`
+- **next-intl**: đường dẫn `/en`, `/vi`; chuỗi giao diện nằm trong `messages/*.json`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cấu trúc
 
-## Learn More
+```
+src/
+  app/(frontend)/[locale]/  7 trang + trang chi tiết lĩnh vực / sản phẩm / tin tức, template.tsx (chuyển trang)
+  app/(frontend)/api/contact/  API form liên hệ → lưu Payload, Turnstile, email
+  app/(payload)/         REST /api + GraphQL (Payload, không có giao diện admin)
+  app/sitemap.ts, robots.ts
+  components/layout/     Header (glass, ẩn khi cuộn xuống), menu mobile, Footer, Preloader, BackToTop, GridLines
+  components/motion/     Reveal, SplitText, Counter, Parallax, SmoothScroll
+  components/sections/   HeroSlider, BusinessGrid, ProductRail, ProductGrid, NewsList, Accordion, ContactForm…
+  content/               Kiểu dữ liệu + nội dung mẫu (nguồn cho script seed)
+  payload/               Collections, globals, phân quyền
+  payload.config.ts      Cấu hình Payload (Postgres/SQLite, i18n, SEO, email)
+  seed/seed.ts           Nạp dữ liệu mẫu vào CMS
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Cảm hứng thiết kế
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Thương hiệu:** tường navy có đèn rọi và chữ champagne (từ ảnh logo), giữ nguyên file logo gốc.
+- **Mrittik:** đường lưới dọc, chữ watermark viền mờ phía sau, card chú thích lệch đè lên ảnh, bộ đếm số, nút "UP" dạng ô vuông.
+- **Tadao:** lưới ô có số viền lớn, slider hero có thanh tiến trình, dịch vụ dạng accordion, mạng xã hội dạng "FB — IN — YT".
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Trang quản trị `/admin` (tự dựng, theo skill admin-ui-design)
 
-## Deploy on Vercel
+- **Nền tảng:** Next.js gọi Payload Local API qua Server Actions (`src/lib/admin/*`). Mỗi action kiểm tra đăng nhập ở dòng đầu.
+- **Đăng nhập:** `/admin/dang-nhap`. Đăng nhập sai nhiều lần sẽ bị khoá 10 phút. Sau 30 phút không thao tác sẽ tự đăng xuất (có cảnh báo trước 60 giây).
+- **Cấu hình nội dung:** mọi mục khai báo trong `src/lib/admin/schema.ts`; một bộ form và danh sách dùng chung cho tất cả.
+- **Song ngữ:** chuyển tab VI/EN khi nhập.
+- **Lưu và đăng:** thanh Lưu dính dưới màn hình. Có Nháp / Đăng lên website. Lỗi báo đúng ô và đúng nguyên nhân.
+- **Ảnh:** được thu nhỏ trên trình duyệt trước khi tải lên. Ảnh không còn dùng sẽ được dọn.
+- **Trình soạn thảo:** Tiptap, lưu dạng JSON. Website hiển thị bằng `RichContent` theo danh sách thẻ an toàn.
+- **Thùng rác:** xoá mềm, khôi phục được trong 30 ngày.
+- **Màu:** token `--color-admin-*` trong `src/app/(admin)/admin/admin.css`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Payload CMS (chạy ngầm)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+- **Payload 3.97** chạy chung app Next.js (Next **15.4.11**, React **19.1.10**, đã ghim cứng phiên bản).
+- **Ngôn ngữ:** nội dung song ngữ EN/VI (`localization`), giao diện admin có tiếng Việt và tiếng Anh.
+- **Phân quyền:** Admin có toàn quyền. Editor sửa được nội dung, không quản lý người dùng hay cài đặt.
+- **Collections:** Businesses, Products (nháp/xuất bản, tự lưu, lịch sử phiên bản), Services, Projects, Partners, News, Leadership, Milestones, Contact inquiries (hộp thư), Media, Users.
+- **Global:** Site settings gồm thông tin công ty, slide banner, số liệu, lời chứng thực, tầm nhìn/sứ mệnh, email nhận liên hệ, GA4/GTM.
+- **SEO:** plugin SEO cho sản phẩm, tin tức, lĩnh vực, dự án.
+- **Tự cập nhật website:** sửa nội dung trong admin là website tự revalidate.
+- **Dữ liệu frontend:** `src/lib/cms.ts` đọc với `locale: "all"`.
+
+### Database
+
+| Môi trường | `DATABASE_URI` | Ghi chú |
+|---|---|---|
+| Local, chưa cấu hình | để trống | Dùng SQLite `./noscova.db` |
+| Supabase self-host | `postgresql://postgres.<POOLER_TENANT_ID>:<PASSWORD>@api.thangmayducquangvt.com:5432/postgres` | Session pooler, **schema `noscova`** (`DATABASE_SCHEMA`) |
+
+Schema `noscova` đã được tạo sẵn trong Supabase "Shared Clients".
+
+**Lần đầu kết nối Postgres:**
+1. Điền `DATABASE_URI` vào `.env`.
+2. Chạy `npm run dev`: Payload tự tạo bảng trong schema `noscova`.
+3. Chạy `npm run seed`.
+4. Trước khi lên production, chạy `npm run migrate:create init` rồi commit thư mục `src/migrations`.
+
+### Lệnh
+
+```bash
+npm run dev               # website tại http://localhost:3000
+npm run seed              # nạp nội dung mẫu song ngữ + ảnh (chỉ chạy khi DB trống)
+SEED_FORCE=1 npm run seed # xoá và nạp lại
+npm run generate:types    # cập nhật src/payload-types.ts
+```
+
+### Triển khai trên VPS (aaPanel + Docker)
+
+```bash
+docker compose up -d --build   # .env được mount dạng build secret, không lưu vào image
+```
+
+- Trong aaPanel, tạo website hoặc reverse proxy cho domain trỏ tới `http://127.0.0.1:3010`, rồi bật SSL.
+- Ảnh upload được lưu trong volume `noscova-media`.
+- Nếu Supabase cùng VPS: mở khối `networks` trong `docker-compose.yml` và dùng host nội bộ.
+
+### Form liên hệ
+
+Lưu vào **Contact inquiries**. Có honeypot và rate limit (5 lần / 10 phút / IP). Hai phần sau chỉ bật khi điền biến môi trường:
+- **Cloudflare Turnstile:** `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`.
+- **Email thông báo qua SMTP:** `SMTP_*`, `CONTACT_TO`.
+
+## Việc tiếp theo (theo NOSCOVA_Project_Plan.md)
+
+1. Điền `DATABASE_URI` của Supabase, seed, tạo migration `init`.
+2. Cấu hình SMTP và Turnstile thật.
+3. Thay nội dung mẫu bằng dữ liệu thật của khách; thêm GA4/GTM và cookie consent.
+4. Tinh chỉnh thêm giao diện admin theo thiết kế Stitch (dashboard KPI, inbox 2 cột) bằng custom view của Payload.

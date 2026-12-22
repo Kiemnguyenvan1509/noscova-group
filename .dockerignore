@@ -1,0 +1,8 @@
+node_modules
+.next
+media
+*.db
+.env
+.env.*
+!.env.example
+.git

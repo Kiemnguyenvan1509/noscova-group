@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* ───────── NOSCOVA design tokens — "Light from Above" ───────── */
+@theme {
+  --color-deep: #070711;
+  --color-base: #0c0e1b;
+  --color-raised: #141729;
+  --color-spot: #262839;
+  --color-navy: #1b2340;
+  --color-gold: #cdbea3;
+  --color-gold-light: #e3d6bf;
+  --color-gold-muted: #9c8f78;
+  --color-ivory: #f2eee6;
+  --color-silver: #a9adbd;
+  --color-alabaster: #f5f3ef;
+  --color-ink: #0c0e1b;
+  --color-line: rgb(205 190 163 / 0.14);
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --header-h: 84px;
+}
+
+html {
+  background: var(--color-deep);
+}
+
+body {
+  overflow-x: clip;
+  background: var(--color-base);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 60px);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-gold-muted);
+  }
+
+  /* Spotlight glow falling from the top edge (wall lights in the logo photo) */
+  .spotlight {
+    background:
+      radial-gradient(40% 55% at 20% 0%, rgb(58 61 88 / 0.55), transparent 70%),
+      radial-gradient(45% 60% at 80% 0%, rgb(58 61 88 / 0.55), transparent 70%),
+      radial-gradient(60% 50% at 50% 0%, rgb(38 40 57 / 0.6), transparent 75%);
+  }
+  .spotlight-center {
+    background: radial-gradient(55% 60% at 50% 0%, rgb(58 61 88 / 0.5), transparent 72%);
+  }
+
+  /* Huge outlined watermark words (inspired by architectural references) */
+  .ghost-text {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: 0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(205 190 163 / 0.12);
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .outline-num {
+    font-family: var(--font-display);
+    font-variant-numeric: lining-nums;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(205 190 163 / 0.35);
+    line-height: 0.85;
+  }
+
+  .hairline { border-color: var(--color-line); }
+
+  /* Subtle film grain */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/* Preloader: hidden instantly for returning sessions, and auto-fades even if JS fails */
+.nv-loaded .nv-preloader { display: none; }
+.nv-preloader { animation: nv-preloader-out 0.6s ease 3s forwards; }
+@keyframes nv-preloader-out { to { opacity: 0; visibility: hidden; } }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-breathe { animation: breathe 6s ease-in-out infinite; }
+.animate-scroll-cue { animation: scroll-cue 2.2s var(--ease-in-out-soft) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Horizontal sliders: keep swipe/scroll, hide the bar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

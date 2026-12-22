@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "businesses": "Our Businesses",
+    "products": "Products & Services",
+    "projects": "Projects & Partners",
+    "news": "News",
+    "contact": "Contact",
+    "contactUs": "Contact Us",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "switchLang": "Tiếng Việt"
+  },
+  "common": {
+    "discover": "Discover",
+    "learnMore": "Learn more",
+    "readMore": "Read more",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "requestInfo": "Request information",
+    "back": "Back",
+    "scroll": "Scroll",
+    "backToTop": "Up",
+    "sample": "Sample content — to be replaced with official data"
+  },
+  "footer": {
+    "tagline": "A diversified group in HPO machines, steel materials, and peptides & skin boosters.",
+    "company": "Company",
+    "businesses": "Businesses",
+    "explore": "Explore",
+    "connect": "Connect",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "address": "Ho Chi Minh City, Vietnam"
+  },
+  "contact": {
+    "title": "Send us a message",
+    "name": "Full name",
+    "company": "Company",
+    "email": "Email",
+    "phone": "Phone",
+    "interest": "Area of interest",
+    "interestPlaceholder": "Select a business area",
+    "message": "Message",
+    "messagePlaceholder": "How can we help you?",
+    "consent": "By submitting, you agree to our <link>Privacy Policy</link>. We never share your information.",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Thank you. Our team will respond within one business day.",
+    "error": "Something went wrong. Please try again or email us directly.",
+    "required": "This field is required",
+    "invalidEmail": "Please enter a valid email address",
+    "headquarters": "Headquarters",
+    "hotline": "Hotline",
+    "hours": "Working hours",
+    "follow": "Follow us"
+  },
+  "products": {
+    "all": "All",
+    "specs": "Specifications",
+    "related": "Related products",
+    "enquire": "Request a quote",
+    "notice": "Please note"
+  },
+  "news": {
+    "all": "All",
+    "featured": "Featured",
+    "related": "More stories"
+  },
+  "legal": {
+    "updated": "Last updated",
+    "tabs": "Policies",
+    "dateLocale": "en-GB",
+    "empty": "This content is being updated."
+  },
+  "cookies": {
+    "eyebrow": "Privacy",
+    "title": "Your cookie choices",
+    "policy": "Privacy Policy",
+    "accept": "Accept all",
+    "reject": "Essential only",
+    "customize": "Customize",
+    "save": "Save my choices",
+    "essential": "Essential",
+    "essentialText": "Needed for security, spam protection and remembering your language and cookie choice. Always on.",
+    "alwaysOn": "Always on",
+    "analytics": "Analytics",
+    "analyticsText": "Helps us understand how visitors use the website (Google Analytics). Off until you agree.",
+    "settings": "Cookie settings"
+  },
+  "gallery": {
+    "zoom": "View full screen",
+    "thumbs": "Product photos",
+    "photo": "Photo {n} of {total}",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "close": "Close"
+  }
+}

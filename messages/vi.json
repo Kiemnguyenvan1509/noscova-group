@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "about": "Về chúng tôi",
+    "businesses": "Lĩnh vực kinh doanh",
+    "products": "Sản phẩm & Dịch vụ",
+    "projects": "Dự án & Đối tác",
+    "news": "Tin tức",
+    "contact": "Liên hệ",
+    "contactUs": "Liên hệ",
+    "menu": "Menu",
+    "close": "Đóng",
+    "skip": "Bỏ qua đến nội dung",
+    "switchLang": "English"
+  },
+  "common": {
+    "discover": "Khám phá",
+    "learnMore": "Tìm hiểu thêm",
+    "readMore": "Đọc tiếp",
+    "viewAll": "Xem tất cả",
+    "explore": "Khám phá",
+    "requestInfo": "Yêu cầu thông tin",
+    "back": "Quay lại",
+    "scroll": "Cuộn",
+    "backToTop": "Lên",
+    "sample": "Nội dung mẫu — sẽ thay bằng dữ liệu chính thức"
+  },
+  "footer": {
+    "tagline": "Tập đoàn đa ngành: máy oxy cao áp HPO, vật liệu thép & kim loại, peptide & skin booster.",
+    "company": "Công ty",
+    "businesses": "Lĩnh vực",
+    "explore": "Khám phá",
+    "connect": "Kết nối",
+    "rights": "Bảo lưu mọi quyền.",
+    "privacy": "Chính sách bảo mật",
+    "terms": "Điều khoản sử dụng",
+    "address": "TP. Hồ Chí Minh, Việt Nam"
+  },
+  "contact": {
+    "title": "Gửi tin nhắn cho chúng tôi",
+    "name": "Họ và tên",
+    "company": "Công ty",
+    "email": "Email",
+    "phone": "Số điện thoại",
+    "interest": "Lĩnh vực quan tâm",
+    "interestPlaceholder": "Chọn lĩnh vực",
+    "message": "Nội dung",
+    "messagePlaceholder": "Chúng tôi có thể hỗ trợ gì cho bạn?",
+    "consent": "Khi gửi, bạn đồng ý với <link>Chính sách bảo mật</link> của chúng tôi. Thông tin của bạn không bao giờ được chia sẻ.",
+    "submit": "Gửi tin nhắn",
+    "sending": "Đang gửi…",
+    "success": "Cảm ơn bạn. Đội ngũ của chúng tôi sẽ phản hồi trong vòng một ngày làm việc.",
+    "error": "Đã có lỗi xảy ra. Vui lòng thử lại hoặc gửi email trực tiếp cho chúng tôi.",
+    "required": "Vui lòng nhập thông tin này",
+    "invalidEmail": "Email chưa hợp lệ",
+    "headquarters": "Trụ sở",
+    "hotline": "Hotline",
+    "hours": "Giờ làm việc",
+    "follow": "Theo dõi chúng tôi"
+  },
+  "products": {
+    "all": "Tất cả",
+    "specs": "Thông số",
+    "related": "Sản phẩm liên quan",
+    "enquire": "Yêu cầu báo giá",
+    "notice": "Lưu ý"
+  },
+  "news": {
+    "all": "Tất cả",
+    "featured": "Nổi bật",
+    "related": "Tin khác"
+  },
+  "legal": {
+    "updated": "Cập nhật lần cuối",
+    "tabs": "Chính sách",
+    "dateLocale": "vi-VN",
+    "empty": "Nội dung đang được cập nhật."
+  },
+  "cookies": {
+    "eyebrow": "Quyền riêng tư",
+    "title": "Lựa chọn cookie của bạn",
+    "policy": "Chính sách bảo mật",
+    "accept": "Đồng ý tất cả",
+    "reject": "Chỉ cookie cần thiết",
+    "customize": "Tuỳ chỉnh",
+    "save": "Lưu lựa chọn",
+    "essential": "Cần thiết",
+    "essentialText": "Dùng cho bảo mật, chống thư rác, ghi nhớ ngôn ngữ và lựa chọn cookie của bạn. Luôn bật.",
+    "alwaysOn": "Luôn bật",
+    "analytics": "Đo lường",
+    "analyticsText": "Giúp chúng tôi hiểu cách khách sử dụng website (Google Analytics). Chỉ bật khi bạn đồng ý.",
+    "settings": "Cài đặt cookie"
+  },
+  "gallery": {
+    "zoom": "Xem toàn màn hình",
+    "thumbs": "Ảnh sản phẩm",
+    "photo": "Ảnh {n}/{total}",
+    "prev": "Ảnh trước",
+    "next": "Ảnh tiếp theo",
+    "close": "Đóng"
+  }
+}
