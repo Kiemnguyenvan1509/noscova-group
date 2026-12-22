@@ -1,5 +1,5 @@
 # Deploy on the VPS (aaPanel): docker compose up -d --build
-# aaPanel reverse proxy: domain → http://127.0.0.1:3010
+# aaPanel reverse proxy: domain → http://127.0.0.1:3020
 #
 # Supabase runs on the same VPS and publishes its pooler on 127.0.0.1 only
 # (session mode 127.0.0.1:5442), so the app uses the host network — both while
@@ -18,7 +18,7 @@ services:
     env_file: .env
     environment:
       NODE_ENV: production
-      PORT: "3010"
+      PORT: "3020"
       HOSTNAME: 127.0.0.1 # only reachable through the aaPanel reverse proxy
     volumes:
       - ./media:/app/media # uploaded images & PDFs (Payload Media); owned by uid 1001

@@ -105,7 +105,7 @@ docker compose up -d --build    # .env được mount dạng build secret, khôn
 ```
 
 - Cập nhật code: `git pull && docker compose up -d --build`.
-- Trong aaPanel, tạo reverse proxy cho domain trỏ tới `http://127.0.0.1:3010`, rồi bật SSL.
+- Trong aaPanel, tạo reverse proxy cho domain trỏ tới `http://127.0.0.1:3020`, rồi bật SSL.
 - Ảnh upload nằm trong thư mục `media/` của dự án (nhớ đưa vào lịch sao lưu).
 - Bản test trên subdomain: đặt `NOINDEX=1` để Google không index; xoá biến này khi lên tên miền chính.
 
