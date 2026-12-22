@@ -1,31 +1,28 @@
 # Deploy on the VPS (aaPanel): docker compose up -d --build
-# Reverse-proxy the domain in aaPanel → http://127.0.0.1:3010
+# aaPanel reverse proxy: domain → http://127.0.0.1:3010
+#
+# Supabase runs on the same VPS and publishes its pooler on 127.0.0.1 only
+# (session mode 127.0.0.1:5442), so the app uses the host network — both while
+# building (pages are pre-rendered from the CMS) and at runtime:
+#   DATABASE_URI=postgresql://postgres.<TENANT_ID>:<PASSWORD>@127.0.0.1:5442/postgres
 services:
   noscova-web:
     build:
       context: .
+      network: host
       secrets: [env]
     image: noscova-web:latest
     container_name: noscova-web
     restart: unless-stopped
+    network_mode: host
     env_file: .env
     environment:
       NODE_ENV: production
-    ports:
-      - "127.0.0.1:3010:3000"
+      PORT: "3010"
+      HOSTNAME: 127.0.0.1 # only reachable through the aaPanel reverse proxy
     volumes:
-      - noscova-media:/app/media   # uploaded images & PDFs (Payload Media)
-    # If Supabase runs in Docker on the same VPS, join its network and use the
-    # internal host (e.g. supabase-pooler) in DATABASE_URI:
-    # networks: [default, supabase_default]
+      - ./media:/app/media # uploaded images & PDFs (Payload Media); owned by uid 1001
 
 secrets:
   env:
     file: .env
-
-volumes:
-  noscova-media:
-
-# networks:
-#   supabase_default:
-#     external: true

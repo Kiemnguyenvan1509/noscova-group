@@ -95,13 +95,18 @@ npm run generate:types    # cập nhật src/payload-types.ts
 
 ### Triển khai trên VPS (aaPanel + Docker)
 
+Supabase chạy cùng VPS và mở pooler ở `127.0.0.1:5442` (session mode), nên app dùng mạng của máy chủ (`network_mode: host`).
+
 ```bash
-docker compose up -d --build   # .env được mount dạng build secret, không lưu vào image
+git clone https://github.com/Kiemnguyenvan1509/noscova-group.git /www/wwwroot/noscova && cd /www/wwwroot/noscova
+cp .env.example .env            # điền DATABASE_URI (…@127.0.0.1:5442/postgres), PAYLOAD_SECRET, NEXT_PUBLIC_SITE_URL, SEED_ADMIN_*
+sh scripts/vps-seed.sh          # lần đầu: tạo bảng trong schema noscova + dữ liệu mẫu + ảnh vào ./media
+docker compose up -d --build    # .env được mount dạng build secret, không lưu vào image
 ```
 
-- Trong aaPanel, tạo website hoặc reverse proxy cho domain trỏ tới `http://127.0.0.1:3010`, rồi bật SSL.
-- Ảnh upload được lưu trong volume `noscova-media`.
-- Nếu Supabase cùng VPS: mở khối `networks` trong `docker-compose.yml` và dùng host nội bộ.
+- Cập nhật code: `git pull && docker compose up -d --build`.
+- Trong aaPanel, tạo reverse proxy cho domain trỏ tới `http://127.0.0.1:3010`, rồi bật SSL.
+- Ảnh upload nằm trong thư mục `media/` của dự án (nhớ đưa vào lịch sao lưu).
 - Bản test trên subdomain: đặt `NOINDEX=1` để Google không index; xoá biến này khi lên tên miền chính.
 
 ### Form liên hệ
