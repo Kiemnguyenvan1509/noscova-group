@@ -146,6 +146,8 @@ function Repeater({ f, value, onChange, lang, path, options, altText }: {
 }
 
 /* ───────── the form ───────── */
+const NO_SECTIONS: SectionDef[] = [];
+
 export function DocForm({
   collectionKey, id, initial, initialStatus, slug, options = {}, mode = "doc", globalSlug = "site-settings",
 }: {
@@ -154,7 +156,7 @@ export function DocForm({
   globalSlug?: string;
 }) {
   const def = collectionKey ? findCollection(collectionKey) : undefined;
-  const sections = mode === "settings" ? GLOBALS[globalSlug]?.sections ?? [] : def?.sections ?? [];
+  const sections = (mode === "settings" ? GLOBALS[globalSlug]?.sections : def?.sections) ?? NO_SECTIONS;
   const router = useRouter();
   const confirm = useConfirm();
   const s = useSaver<Value>(initial);

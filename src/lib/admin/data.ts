@@ -8,8 +8,8 @@ export type Img = { id: number | string; url: string } | null;
 export type FormValue = Record<string, unknown>;
 
 /* ───────── helpers ───────── */
-export const getPath = (o: Doc | undefined, path: string) => path.split(".").reduce<unknown>((a, k) => (a && typeof a === "object" ? (a as Doc)[k] : undefined), o);
-export function setPath(o: Doc, path: string, v: unknown) {
+const getPath = (o: Doc | undefined, path: string) => path.split(".").reduce<unknown>((a, k) => (a && typeof a === "object" ? (a as Doc)[k] : undefined), o);
+function setPath(o: Doc, path: string, v: unknown) {
   const keys = path.split(".");
   let cur = o;
   keys.slice(0, -1).forEach((k) => { cur[k] = cur[k] && typeof cur[k] === "object" ? cur[k] : {}; cur = cur[k]; });
@@ -24,7 +24,7 @@ const toImg = (m: unknown): Img => (m && typeof m === "object" && "id" in m ? { 
 const isLoc = (v: unknown): v is { en?: unknown; vi?: unknown } => !!v && typeof v === "object" && !Array.isArray(v) && ("en" in (v as Doc) || "vi" in (v as Doc));
 const loc = (v: unknown) => (isLoc(v) ? { en: v.en ?? null, vi: v.vi ?? null } : { en: v ?? null, vi: v ?? null });
 
-export const allFields = (sections: SectionDef[]) => sections.flatMap((s) => s.fields);
+const allFields = (sections: SectionDef[]) => sections.flatMap((s) => s.fields);
 
 /* ───────── Payload doc → form value ───────── */
 function fieldToForm(f: FieldDef, raw: unknown): unknown {

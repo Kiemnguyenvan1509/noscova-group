@@ -22,8 +22,7 @@
     "requestInfo": "Request information",
     "back": "Back",
     "scroll": "Scroll",
-    "backToTop": "Up",
-    "sample": "Sample content — to be replaced with official data"
+    "backToTop": "Up"
   },
   "footer": {
     "tagline": "A diversified group in HPO machines, steel materials, and peptides & skin boosters.",
@@ -45,7 +44,6 @@
     "interest": "Area of interest",
     "interestPlaceholder": "Select a business area",
     "message": "Message",
-    "messagePlaceholder": "How can we help you?",
     "consent": "By submitting, you agree to our <link>Privacy Policy</link>. We never share your information.",
     "submit": "Send message",
     "sending": "Sending…",

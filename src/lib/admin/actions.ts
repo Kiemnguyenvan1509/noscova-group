@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getPayloadClient } from "@/lib/cms";
 import { clearTokenCookie, requireAdmin, requireRole, setTokenCookie } from "./auth";
-import { cleanupMedia, docToForm, formToData, getDoc, getSettingsDoc, imageIdsOf, validate, type Doc, type FormValue } from "./data";
-import { findCollection, findCollectionBySlug, GLOBALS } from "./schema";
+import { cleanupMedia, formToData, getDoc, getSettingsDoc, imageIdsOf, validate, type Doc, type FormValue } from "./data";
+import { COLLECTIONS, findCollection, findCollectionBySlug, GLOBALS } from "./schema";
 
 export type ActionResult<T = undefined> =
   | { ok: true; data?: T; message?: string }
@@ -126,6 +126,9 @@ export async function quickToggleAction(key: string, id: string, field: "feature
 }
 
 /* ───────── trash ───────── */
+/** Only content collections and the inbox can go through the trash (never users or media). */
+const TRASHABLE = new Set([...COLLECTIONS.map((c) => c.slug), "contact-submissions"]);
+
 export async function trashDocAction(key: string, id: string): Promise<ActionResult> {
   await requireAdmin();
   const def = findCollection(key) ?? (key === "lien-he" ? { slug: "contact-submissions", noun: "liên hệ" } : null);
@@ -144,6 +147,7 @@ export async function trashDocAction(key: string, id: string): Promise<ActionRes
 
 export async function restoreDocAction(slug: string, id: string): Promise<ActionResult> {
   await requireAdmin();
+  if (!TRASHABLE.has(slug)) return { ok: false, error: "Không tìm thấy mục nội dung" };
   try {
     const payload = await getPayloadClient();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -158,10 +162,13 @@ export async function restoreDocAction(slug: string, id: string): Promise<Action
 
 export async function deleteForeverAction(slug: string, id: string): Promise<ActionResult> {
   await requireAdmin();
+  if (!TRASHABLE.has(slug)) return { ok: false, error: "Không tìm thấy mục nội dung" };
   try {
     const payload = await getPayloadClient();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const doc = (await payload.findByID({ collection: slug as any, id, trash: true, depth: 0, locale: "all", overrideAccess: true })) as Doc;
+    // only items already in the trash can be deleted for good
+    if (!doc?.deletedAt) return { ok: false, error: "Mục này không nằm trong thùng rác" };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     await payload.delete({ collection: slug as any, id, trash: true, overrideAccess: true });
     const def = findCollectionBySlug(slug);
@@ -219,11 +226,6 @@ export async function saveSettingsAction(value: FormValue, slug: string = "site-
     console.error("[admin] settings", e);
     return { ok: false, error: "Máy chủ gặp lỗi khi lưu — thử lại sau ít phút" };
   }
-}
-
-export async function reloadSettingsAction() {
-  await requireAdmin();
-  return docToForm(GLOBALS["site-settings"].sections, await getSettingsDoc());
 }
 
 /* ───────── inbox ───────── */

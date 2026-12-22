@@ -1,6 +1,6 @@
 # NOSCOVA GROUP — Website (Next.js)
 
-Website giới thiệu thương hiệu NOSCOVA GROUP: song ngữ EN/VI, giao diện navy và vàng champagne theo concept "Light from Above".
+Website giới thiệu NOSCOVA GROUP (3 mảng: máy oxy cao áp HPO, vật liệu thép, peptide & skin booster): song ngữ EN/VI, giao diện navy và vàng champagne theo concept "Light from Above".
 
 ## Chạy dự án
 
@@ -58,12 +58,12 @@ src/
 
 ## Payload CMS (chạy ngầm)
 
-
 - **Payload 3.97** chạy chung app Next.js (Next **15.4.11**, React **19.1.10**, đã ghim cứng phiên bản).
 - **Ngôn ngữ:** nội dung song ngữ EN/VI (`localization`), giao diện admin có tiếng Việt và tiếng Anh.
 - **Phân quyền:** Admin có toàn quyền. Editor sửa được nội dung, không quản lý người dùng hay cài đặt.
-- **Collections:** Businesses, Products (nháp/xuất bản, tự lưu, lịch sử phiên bản), Services, Projects, Partners, News, Leadership, Milestones, Contact inquiries (hộp thư), Media, Users.
-- **Global:** Site settings gồm thông tin công ty, slide banner, số liệu, lời chứng thực, tầm nhìn/sứ mệnh, email nhận liên hệ, GA4/GTM.
+- **Collections:** Businesses, Products (nháp/xuất bản, lịch sử phiên bản, thư viện ảnh), Services, Projects, Partners, News, Leadership, Milestones, Contact inquiries (hộp thư), Media, Users.
+- **Global:** Site settings (thông tin công ty, slide banner, số liệu, tầm nhìn/sứ mệnh, email nhận liên hệ, GA4/GTM) và Legal (chính sách bảo mật, điều khoản, nội dung banner cookie).
+- **Cookie:** banner đồng ý cookie; GA4/GTM chỉ tải sau khi khách đồng ý.
 - **SEO:** plugin SEO cho sản phẩm, tin tức, lĩnh vực, dự án.
 - **Tự cập nhật website:** sửa nội dung trong admin là website tự revalidate.
 - **Dữ liệu frontend:** `src/lib/cms.ts` đọc với `locale: "all"`.
@@ -73,7 +73,7 @@ src/
 | Môi trường | `DATABASE_URI` | Ghi chú |
 |---|---|---|
 | Local, chưa cấu hình | để trống | Dùng SQLite `./noscova.db` |
-| Supabase self-host | `postgresql://postgres.<POOLER_TENANT_ID>:<PASSWORD>@api.thangmayducquangvt.com:5432/postgres` | Session pooler, **schema `noscova`** (`DATABASE_SCHEMA`) |
+| Supabase self-host | `postgresql://postgres.<POOLER_TENANT_ID>:<PASSWORD>@<SUPABASE_HOST>:5432/postgres` | Pooler, **schema `noscova`** (`DATABASE_SCHEMA`) |
 
 Schema `noscova` đã được tạo sẵn trong Supabase "Shared Clients".
 
@@ -89,6 +89,7 @@ Schema `noscova` đã được tạo sẵn trong Supabase "Shared Clients".
 npm run dev               # website tại http://localhost:3000
 npm run seed              # nạp nội dung mẫu song ngữ + ảnh (chỉ chạy khi DB trống)
 SEED_FORCE=1 npm run seed # xoá và nạp lại
+npm run seed:legal        # nạp chính sách bảo mật / điều khoản mẫu (chỉ điền khi còn trống)
 npm run generate:types    # cập nhật src/payload-types.ts
 ```
 
@@ -101,6 +102,7 @@ docker compose up -d --build   # .env được mount dạng build secret, không
 - Trong aaPanel, tạo website hoặc reverse proxy cho domain trỏ tới `http://127.0.0.1:3010`, rồi bật SSL.
 - Ảnh upload được lưu trong volume `noscova-media`.
 - Nếu Supabase cùng VPS: mở khối `networks` trong `docker-compose.yml` và dùng host nội bộ.
+- Bản test trên subdomain: đặt `NOINDEX=1` để Google không index; xoá biến này khi lên tên miền chính.
 
 ### Form liên hệ
 
@@ -108,9 +110,9 @@ Lưu vào **Contact inquiries**. Có honeypot và rate limit (5 lần / 10 phút
 - **Cloudflare Turnstile:** `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`.
 - **Email thông báo qua SMTP:** `SMTP_*`, `CONTACT_TO`.
 
-## Việc tiếp theo (theo NOSCOVA_Project_Plan.md)
+## Việc tiếp theo
 
-1. Điền `DATABASE_URI` của Supabase, seed, tạo migration `init`.
-2. Cấu hình SMTP và Turnstile thật.
-3. Thay nội dung mẫu bằng dữ liệu thật của khách; thêm GA4/GTM và cookie consent.
-4. Tinh chỉnh thêm giao diện admin theo thiết kế Stitch (dashboard KPI, inbox 2 cột) bằng custom view của Payload.
+1. Điền `DATABASE_URI` của Supabase (địa chỉ công khai hoặc host nội bộ trên VPS), chạy `seed` + `seed:legal`, tạo migration `init`.
+2. Deploy lên VPS, trỏ subdomain test (bật `NOINDEX=1`).
+3. Cấu hình SMTP, Turnstile và GA4 thật.
+4. Thay nội dung mẫu bằng dữ liệu thật của khách (ảnh thép, peptide; chính sách đã được luật sư duyệt).

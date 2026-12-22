@@ -9,7 +9,7 @@ const EVENT = "nv:legal";
 const isKind = (v: string): v is LegalKind => v === "privacy" || v === "terms";
 
 /** Opens the policy pop-up from anywhere (footer, contact form consent line…). */
-export function openLegal(kind: LegalKind) {
+function openLegal(kind: LegalKind) {
   window.dispatchEvent(new CustomEvent<LegalKind>(EVENT, { detail: kind }));
 }
 

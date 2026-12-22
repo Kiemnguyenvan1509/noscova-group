@@ -40,7 +40,7 @@ function clearAnalyticsCookies() {
   }
 }
 
-export function openCookieSettings() {
+function openCookieSettings() {
   window.dispatchEvent(new Event(EVENT));
 }
 

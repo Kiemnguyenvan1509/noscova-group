@@ -157,7 +157,7 @@ export function Toast({ status, onDone }: { status: { type: "ok" | "error"; text
 /* ───────── useSaver + SaveBar (admin-ui-design) ───────── */
 class SessionExpiredError extends Error {}
 
-export function describeSaveError(err: unknown): string {
+function describeSaveError(err: unknown): string {
   const message = err instanceof Error ? err.message : String(err ?? "");
   if (typeof navigator !== "undefined" && !navigator.onLine) return "Mất kết nối mạng — kiểm tra mạng rồi bấm Lưu lại (nội dung vẫn còn trên trang)";
   if (/server action|failed-to-find/i.test(message)) return "Website vừa được cập nhật — sao chép phần vừa sửa, tải lại trang (F5) rồi lưu lại";

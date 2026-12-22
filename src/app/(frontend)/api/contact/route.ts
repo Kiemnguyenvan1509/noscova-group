@@ -4,12 +4,15 @@ import { createInquiry, getPayloadClient } from "@/lib/cms";
 export const runtime = "nodejs";
 
 /* Simple in-memory rate limit: 5 submissions / 10 min / IP (per server instance). */
+const WINDOW = 10 * 60 * 1000;
 const hits = new Map<string, number[]>();
 function limited(ip: string) {
   const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60 * 1000);
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW);
   recent.push(now);
   hits.set(ip, recent);
+  // keep memory bounded: drop IPs whose last hit is outside the window
+  if (hits.size > 5000) for (const [k, v] of hits) if (now - v[v.length - 1] >= WINDOW) hits.delete(k);
   return recent.length > 5;
 }
 
@@ -32,7 +35,10 @@ export async function POST(req: Request) {
   const isForm = (req.headers.get("content-type") ?? "").includes("form");
   let body: Record<string, string>;
   try {
-    body = isForm ? (Object.fromEntries(await req.formData()) as Record<string, string>) : await req.json();
+    const raw: unknown = isForm ? Object.fromEntries(await req.formData()) : await req.json();
+    if (!raw || typeof raw !== "object") throw new Error("bad body");
+    // keep only string values (files or JSON objects would break the checks below)
+    body = Object.fromEntries(Object.entries(raw).filter(([, v]) => typeof v === "string")) as Record<string, string>;
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }

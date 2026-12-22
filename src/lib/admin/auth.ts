@@ -5,8 +5,8 @@ import { getPayloadClient } from "@/lib/cms";
 
 export type AdminUser = { id: number | string; name: string; email: string; role: "admin" | "editor" };
 
-export const TOKEN_COOKIE = "payload-token";
-export const LOGIN_PATH = "/admin/dang-nhap";
+const TOKEN_COOKIE = "payload-token";
+const LOGIN_PATH = "/admin/dang-nhap";
 
 /** Current signed-in CMS user, or null. Reads the Payload token cookie. */
 export async function getAdminUser(): Promise<AdminUser | null> {

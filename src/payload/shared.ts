@@ -42,7 +42,7 @@ export const globalRevalidate = {
 };
 
 /* ───── Fields ───── */
-export const slugify = (v: string) =>
+const slugify = (v: string) =>
   v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export const slugField = (from = "title"): Field => {

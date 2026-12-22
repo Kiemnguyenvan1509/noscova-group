@@ -22,8 +22,7 @@
     "requestInfo": "Yêu cầu thông tin",
     "back": "Quay lại",
     "scroll": "Cuộn",
-    "backToTop": "Lên",
-    "sample": "Nội dung mẫu — sẽ thay bằng dữ liệu chính thức"
+    "backToTop": "Lên"
   },
   "footer": {
     "tagline": "Tập đoàn đa ngành: máy oxy cao áp HPO, vật liệu thép & kim loại, peptide & skin booster.",
@@ -45,7 +44,6 @@
     "interest": "Lĩnh vực quan tâm",
     "interestPlaceholder": "Chọn lĩnh vực",
     "message": "Nội dung",
-    "messagePlaceholder": "Chúng tôi có thể hỗ trợ gì cho bạn?",
     "consent": "Khi gửi, bạn đồng ý với <link>Chính sách bảo mật</link> của chúng tôi. Thông tin của bạn không bao giờ được chia sẻ.",
     "submit": "Gửi tin nhắn",
     "sending": "Đang gửi…",

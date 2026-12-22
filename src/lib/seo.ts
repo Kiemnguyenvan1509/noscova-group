@@ -7,6 +7,7 @@ export function pageMeta(locale: string, path: string, title: string, descriptio
     title,
     description,
     alternates: { canonical: url(locale), languages: { en: url("en"), vi: url("vi"), "x-default": url("en") } },
-    openGraph: { title, description, url: url(locale), images: image ? [image] : undefined },
+    // a page's openGraph replaces the layout's, so repeat the site-wide fields here
+    openGraph: { siteName: "NOSCOVA GROUP", type: "website", locale: locale === "vi" ? "vi_VN" : "en_US", title, description, url: url(locale), images: image ? [image] : ["/images/hero-wall.webp"] },
   };
 }

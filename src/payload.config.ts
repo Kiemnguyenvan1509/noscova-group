@@ -6,7 +6,6 @@ import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { seoPlugin } from "@payloadcms/plugin-seo";
 import { nodemailerAdapter } from "@payloadcms/email-nodemailer";
-import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { en } from "@payloadcms/translations/languages/en";
 import { vi } from "@payloadcms/translations/languages/vi";
 import sharp from "sharp";
@@ -65,13 +64,6 @@ export default buildConfig({
   sharp,
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
   plugins: [
-    // On Vercel the filesystem is read-only: store uploads in Vercel Blob when its token is set.
-    // Without the token (local dev, VPS) files stay in ./media as before.
-    vercelBlobStorage({
-      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      collections: { media: true },
-      token: process.env.BLOB_READ_WRITE_TOKEN || "",
-    }),
     seoPlugin({
       collections: ["products", "posts", "businesses", "projects"],
       uploadsCollection: "media",
