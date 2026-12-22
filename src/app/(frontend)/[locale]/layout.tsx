@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: vi
       ? "NOSCOVA GROUP — tập đoàn đa ngành: máy oxy cao áp HPO, vật liệu thép & kim loại, peptide & skin booster. Trụ sở tại TP. Hồ Chí Minh."
       : "NOSCOVA GROUP — a diversified group in HPO hyperbaric oxygen machines, steel materials, and peptides & skin boosters, headquartered in Ho Chi Minh City.",
+    ...(process.env.NOINDEX === "1" && { robots: { index: false, follow: false } }),
     openGraph: { siteName: "NOSCOVA GROUP", type: "website", locale: vi ? "vi_VN" : "en_US", images: ["/images/hero-wall.webp"] },
   };
 }

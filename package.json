@@ -21,6 +21,7 @@
     "@payloadcms/next": "3.97.0",
     "@payloadcms/plugin-seo": "3.97.0",
     "@payloadcms/richtext-lexical": "3.97.0",
+    "@payloadcms/storage-vercel-blob": "3.97.0",
     "@payloadcms/translations": "3.97.0",
     "@payloadcms/ui": "3.97.0",
     "@tiptap/extension-image": "^3.35.3",
