@@ -13,8 +13,9 @@ const IDLE_MIN = 30;
 
 function IdleGuard() {
   const [left, setLeft] = useState<number | null>(null);
-  const last = useRef(Date.now());
+  const last = useRef(0);
   useEffect(() => {
+    last.current = Date.now();
     const KEY = "nv-admin-last";
     const bump = () => { last.current = Date.now(); localStorage.setItem(KEY, String(last.current)); setLeft(null); };
     const events = ["pointerdown", "keydown", "scroll", "touchstart"];
@@ -47,7 +48,9 @@ export function Shell({ user, inboxCount, children }: { user: { name: string; ro
   const [open, setOpen] = useState(false);
   const [loggingOut, startLogout] = useTransition();
   const [clicked, setClicked] = useState<string | null>(null);
-  useEffect(() => { setOpen(false); setClicked(null); }, [pathname]);
+  // close the mobile menu once the new page is shown
+  const [shownPath, setShownPath] = useState(pathname);
+  if (shownPath !== pathname) { setShownPath(pathname); setOpen(false); setClicked(null); }
 
   const groups: { title?: string; items: NavItem[] }[] = [
     { items: [{ href: "/admin", label: "Tổng quan", icon: "home" }, { href: "/admin/lien-he", label: "Hộp thư liên hệ", icon: "inbox", badge: inboxCount }] },

@@ -12,7 +12,7 @@ npm run build && npm start
 
 ## Công nghệ
 
-- **Next.js 15** (App Router, SSG) + TypeScript
+- **Next.js 16** (App Router, SSG, Turbopack) + TypeScript
 - **Tailwind CSS v4**: design tokens khai báo trong `src/app/(frontend)/globals.css` (`@theme`)
 - **Motion** (`motion/react`):
   - Lộ chữ theo từng từ, hiện dần khi cuộn, đếm số
@@ -59,7 +59,7 @@ src/
 
 ## Payload CMS (chạy ngầm)
 
-- **Payload 3.97** chạy chung app Next.js (Next **15.4.11**, React **19.1.10**, đã ghim cứng phiên bản).
+- **Payload 3.97** chạy chung app Next.js (Next **16.5.3**, React **19.2.9**, đã ghim cứng phiên bản; Payload 3.97 chỉ nhận Next 16 từ 16.4.5).
 - **Ngôn ngữ:** nội dung song ngữ EN/VI (`localization`), giao diện admin có tiếng Việt và tiếng Anh.
 - **Phân quyền:** Admin có toàn quyền. Editor sửa được nội dung, không quản lý người dùng hay cài đặt.
 - **Collections:** Businesses, Products (nháp/xuất bản, lịch sử phiên bản, thư viện ảnh), Services, Projects, Partners, News, Leadership, Milestones, Contact inquiries (hộp thư), Media, Users.

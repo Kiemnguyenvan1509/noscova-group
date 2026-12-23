@@ -61,10 +61,11 @@ export function CookieConsent({ text, ga4Id, gtmId }: { text: string; ga4Id?: st
 
   useEffect(() => {
     const c = read();
-    setConsent(c);
-    setAnalytics(c?.analytics ?? false);
-    // first visit: let the page (and preloader) settle before asking
-    const id = c ? undefined : window.setTimeout(() => setOpen(true), 1400);
+    const id = window.setTimeout(() => {
+      if (!c) return setOpen(true);
+      setConsent(c);
+      setAnalytics(c.analytics);
+    }, c ? 0 : 1400); // first visit: let the page (and preloader) settle before asking
     const reopen = () => {
       const cur = read();
       setAnalytics(cur?.analytics ?? false);

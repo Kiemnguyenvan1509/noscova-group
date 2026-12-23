@@ -8,8 +8,10 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   poweredByHeader: false,
+  // Keep `next dev` from writing an AGENTS.md into the repo (see also agentUpgrade below).
+  agentRules: false,
   // Admin uploads images through Server Actions (already resized in the browser).
-  experimental: { serverActions: { bodySizeLimit: "12mb" } },
+  experimental: { serverActions: { bodySizeLimit: "12mb" }, agentUpgrade: false },
   outputFileTracingRoot: path.resolve("."),
   output: "standalone",
   // Lets a second dev server (e.g. an editor preview) build into its own folder.

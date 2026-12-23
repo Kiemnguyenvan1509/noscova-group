@@ -60,12 +60,9 @@ export function Preloader() {
   const t = useTranslations("common");
   const [show, setShow] = useState(true);
   useEffect(() => {
-    if (sessionStorage.getItem("nv-loaded") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShow(false);
-      return;
-    }
-    sessionStorage.setItem("nv-loaded", "1");
-    const id = setTimeout(() => setShow(false), 1900);
+    const skip = sessionStorage.getItem("nv-loaded") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!skip) sessionStorage.setItem("nv-loaded", "1");
+    const id = setTimeout(() => setShow(false), skip ? 0 : 1900);
     return () => clearTimeout(id);
   }, []);
   return (

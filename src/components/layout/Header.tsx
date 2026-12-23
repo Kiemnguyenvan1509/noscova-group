@@ -31,7 +31,9 @@ export function Header({ social }: { social: Settings["social"] }) {
     setHidden(y > 300 && y > prev && !open);
   });
 
-  useEffect(() => setOpen(false), [pathname]);
+  // close the mobile menu once the new page is shown
+  const [shownPath, setShownPath] = useState(pathname);
+  if (shownPath !== pathname) { setShownPath(pathname); setOpen(false); }
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
     if (open) window.__lenis?.stop();

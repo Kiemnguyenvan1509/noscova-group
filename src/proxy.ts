@@ -4,7 +4,7 @@ import { routing } from "./i18n/routing";
 
 const intl = createMiddleware(routing);
 
-export default function middleware(request: NextRequest) {
+export default function proxy(request: NextRequest) {
   // "/" is the language choice screen, so it must not redirect to a locale.
   if (request.nextUrl.pathname === "/") return NextResponse.next();
 
