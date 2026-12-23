@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { findCollection, normalize } from "@/lib/admin/schema";
+import { fmtDate } from "@/lib/admin/format";
 import { quickToggleAction } from "@/lib/admin/actions";
 import { AdminIcon } from "./icons";
 import { Spinner, Toast } from "./ui";
 
-export type Row = { id: number | string; title: string; image: string; status?: "published" | "draft"; featured?: boolean; filter?: string; sub: string; updatedAt: string };
-
-const fmt = (d: string) => new Date(d).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+type Row = { id: number | string; title: string; image: string; status?: "published" | "draft"; featured?: boolean; filter?: string; sub: string; updatedAt: string };
 
 export function ListView({ collectionKey, rows: initialRows }: { collectionKey: string; rows: Row[] }) {
   const def = findCollection(collectionKey)!;
@@ -92,7 +91,7 @@ export function ListView({ collectionKey, rows: initialRows }: { collectionKey: 
                     {r.status && <span className={`admin-chip ${r.status === "published" ? "admin-chip-success" : "admin-chip-warning"}`}>{r.status === "published" ? "Đã đăng" : "Nháp"}</span>}
                     {r.featured && <span className="admin-chip admin-chip-primary">★ Nổi bật</span>}
                     {r.sub && <span className="line-clamp-1">{r.sub}</span>}
-                    <span>· Sửa {fmt(r.updatedAt)}</span>
+                    <span>· Sửa {fmtDate(r.updatedAt)}</span>
                   </span>
                 </span>
               </Link>

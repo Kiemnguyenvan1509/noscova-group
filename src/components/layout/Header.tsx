@@ -52,7 +52,7 @@ export function Header({ social }: { social: Settings["social"] }) {
           scrolled ? "border-b border-line bg-base/70 backdrop-blur-xl" : "border-b border-transparent bg-transparent",
         )}
       >
-        <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-8">
+        <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-3 sm:gap-8">
           <Link href="/" aria-label="NOSCOVA GROUP — Home" className="relative z-10 shrink-0">
             <Image src="/images/logo.png" alt="NOSCOVA" width={132} height={38} priority className="h-[34px] w-auto" />
           </Link>
@@ -73,8 +73,8 @@ export function Header({ social }: { social: Settings["social"] }) {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-5">
-            <Link href={pathname} locale={otherLocale} className="hidden text-[12px] tracking-[0.2em] text-silver transition-colors hover:text-gold sm:block" aria-label={t("switchLang")}>
+          <div className="flex items-center gap-2 sm:gap-5">
+            <Link href={pathname} locale={otherLocale} className="flex min-h-11 items-center rounded-full border border-gold/50 px-3.5 text-[13px] tracking-[0.12em] text-silver transition-colors hover:text-gold sm:border-0 sm:px-0 sm:text-[12px] sm:tracking-[0.2em]" aria-label={t("switchLang")}>
               <span className={locale === "en" ? "text-gold" : ""}>EN</span>
               <span className="mx-2 opacity-40">/</span>
               <span className={locale === "vi" ? "text-gold" : ""}>VI</span>
@@ -133,11 +133,8 @@ export function Header({ social }: { social: Settings["social"] }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="container-x flex items-center justify-between gap-4 py-8"
+              className="container-x flex items-center justify-end py-8"
             >
-              <Link href={pathname} locale={otherLocale} className="text-[13px] tracking-[0.2em] text-silver">
-                EN <span className="opacity-40">/</span> VI
-              </Link>
               <div className="flex gap-5 text-[12px] tracking-[0.2em] text-gold">
                 {social.map((s) => (
                   <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.name}>{s.label}</a>

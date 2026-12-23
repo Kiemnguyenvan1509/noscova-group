@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getPayloadClient } from "@/lib/cms";
 import { requireAdmin } from "@/lib/admin/auth";
+import { fmtDateTime } from "@/lib/admin/format";
 import { InquiryDetail } from "@/components/admin/InquiryDetail";
 import { PageHeader } from "@/components/admin/ui";
 import { interestLabels } from "@/lib/admin/data";
@@ -14,11 +15,10 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
   const d = await payload.findByID({ collection: "contact-submissions", id, depth: 0, overrideAccess: true }).catch(() => null);
   if (!d) notFound();
   const INTEREST = await interestLabels();
-  // opening a new inquiry marks it as being handled
   const rows: [string, string][] = [
     ["Email", String(d.email ?? "")], ["Điện thoại", String(d.phone ?? "")], ["Công ty", String(d.company ?? "")],
     ["Quan tâm", INTEREST[String(d.interest)] ?? String(d.interest ?? "")], ["Ngôn ngữ", d.language === "vi" ? "Tiếng Việt" : "English"],
-    ["Gửi lúc", new Date(String(d.createdAt)).toLocaleString("vi-VN")],
+    ["Gửi lúc", fmtDateTime(String(d.createdAt))],
   ];
   return (
     <>

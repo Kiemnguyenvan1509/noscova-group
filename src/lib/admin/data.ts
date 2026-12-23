@@ -4,7 +4,7 @@ import { COLLECTIONS, GLOBALS, type CollectionDef, type FieldDef, type SectionDe
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Doc = Record<string, any>;
-export type Img = { id: number | string; url: string } | null;
+type Img = { id: number | string; url: string } | null;
 export type FormValue = Record<string, unknown>;
 
 /* ───────── helpers ───────── */
@@ -134,7 +134,7 @@ export function validate(sections: SectionDef[], value: FormValue): Record<strin
 }
 
 /* ───────── queries ───────── */
-export type ListRow = {
+type ListRow = {
   id: number | string;
   title: string;
   image: string;

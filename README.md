@@ -6,25 +6,26 @@ Website giới thiệu NOSCOVA GROUP (3 mảng: máy oxy cao áp HPO, vật li�
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000 (tự chuyển tới /en)
+npm run dev      # http://localhost:3000 (màn hình chọn ngôn ngữ)
 npm run build && npm start
 ```
 
 ## Công nghệ
 
 - **Next.js 15** (App Router, SSG) + TypeScript
-- **Tailwind CSS v4**: design tokens khai báo trong `src/app/globals.css` (`@theme`)
+- **Tailwind CSS v4**: design tokens khai báo trong `src/app/(frontend)/globals.css` (`@theme`)
 - **Motion** (`motion/react`):
   - Lộ chữ theo từng từ, hiện dần khi cuộn, đếm số
   - Parallax, hàng sản phẩm cuộn ngang theo thanh cuộn
   - Lọc có layout animation, chuyển trang mềm (450ms)
 - **Lenis**: cuộn mượt, tự tắt khi người dùng bật `prefers-reduced-motion`
-- **next-intl**: đường dẫn `/en`, `/vi`; chuỗi giao diện nằm trong `messages/*.json`
+- **next-intl**: đường dẫn `/en`, `/vi`; chuỗi giao diện nằm trong `messages/*.json`. Địa chỉ gốc `/` là màn hình chọn ngôn ngữ, chọn xong sẽ hiện lời chào (Preloader) rồi vào trang chủ
 
 ## Cấu trúc
 
 ```
 src/
+  app/(frontend)/(gate)/    Màn hình chọn ngôn ngữ ở "/"
   app/(frontend)/[locale]/  7 trang + trang chi tiết lĩnh vực / sản phẩm / tin tức, template.tsx (chuyển trang)
   app/(frontend)/api/contact/  API form liên hệ → lưu Payload, Turnstile, email
   app/(payload)/         REST /api + GraphQL (Payload, không có giao diện admin)
@@ -72,7 +73,7 @@ src/
 
 | Môi trường | `DATABASE_URI` | Ghi chú |
 |---|---|---|
-| Local, chưa cấu hình | để trống | Dùng SQLite `./noscova.db` |
+| Local | để trống, hoặc `file:./noscova.db` trong `.env.development.local` | Dùng SQLite; file `.local` chỉ có tác dụng với `npm run dev` |
 | Supabase self-host | `postgresql://postgres.<POOLER_TENANT_ID>:<PASSWORD>@<SUPABASE_HOST>:5432/postgres` | Pooler, **schema `noscova`** (`DATABASE_SCHEMA`) |
 
 Schema `noscova` đã được tạo sẵn trong Supabase "Shared Clients".
@@ -117,7 +118,7 @@ Lưu vào **Contact inquiries**. Có honeypot và rate limit (5 lần / 10 phút
 
 ## Việc tiếp theo
 
-1. Điền `DATABASE_URI` của Supabase (địa chỉ công khai hoặc host nội bộ trên VPS), chạy `seed` + `seed:legal`, tạo migration `init`.
-2. Deploy lên VPS, trỏ subdomain test (bật `NOINDEX=1`).
+1. Nâng Next.js lên 16.4.5 trở lên: bản 15.4.11 còn lỗ hổng đã công bố và Payload 3.97 không hỗ trợ 15.5.
+2. Tạo migration `init` cho Postgres trước khi lên production.
 3. Cấu hình SMTP, Turnstile và GA4 thật.
 4. Thay nội dung mẫu bằng dữ liệu thật của khách (ảnh thép, peptide; chính sách đã được luật sư duyệt).

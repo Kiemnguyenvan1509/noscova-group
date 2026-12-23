@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 
-export type LegalKind = "privacy" | "terms";
+type LegalKind = "privacy" | "terms";
 const EVENT = "nv:legal";
 const isKind = (v: string): v is LegalKind => v === "privacy" || v === "terms";
 

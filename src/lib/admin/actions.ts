@@ -112,11 +112,12 @@ export async function unpublishAction(key: string, id: string): Promise<ActionRe
 export async function quickToggleAction(key: string, id: string, field: "featured", value: boolean): Promise<ActionResult> {
   await requireAdmin();
   const def = findCollection(key);
-  if (!def) return { ok: false, error: "Không tìm thấy mục nội dung" };
+  // the type is not enforced on calls from the browser, so check the field again here
+  if (!def || field !== "featured") return { ok: false, error: "Không tìm thấy mục nội dung" };
   try {
     const payload = await getPayloadClient();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await payload.update({ collection: def.slug as any, id, data: { [field]: value }, overrideAccess: true });
+    await payload.update({ collection: def.slug as any, id, data: { [field]: !!value }, overrideAccess: true });
     refreshSite();
     return { ok: true };
   } catch (e) {
@@ -179,7 +180,6 @@ export async function deleteForeverAction(slug: string, id: string): Promise<Act
     return { ok: false, error: "Không xoá được, thử lại sau" };
   }
 }
-
 
 /* ───────── media upload ───────── */
 export async function uploadImageAction(formData: FormData): Promise<ActionResult<{ id: number | string; url: string }>> {

@@ -55,8 +55,9 @@ export function BackToTop() {
   );
 }
 
-/** First-visit preloader: logo on the spotlit wall, then the curtain lifts. */
+/** Welcome screen: logo and greeting on the spotlit wall, then the curtain lifts. */
 export function Preloader() {
+  const t = useTranslations("common");
   const [show, setShow] = useState(true);
   useEffect(() => {
     if (sessionStorage.getItem("nv-loaded") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -76,7 +77,16 @@ export function Preloader() {
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
         >
-          <div className="flex flex-col items-center gap-7">
+          <div className="relative flex flex-col items-center gap-7">
+            {/* Out of the flow, so the logo stays centred. nowrap is forced: .font-display sets text-wrap. */}
+            <motion.div
+              className="absolute bottom-full mb-9 whitespace-nowrap! font-display text-[clamp(19px,6vw,30px)] leading-snug text-ivory"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
+            >
+              {t("welcome")}
+            </motion.div>
             <motion.div initial={{ opacity: 0, y: 14, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 1.1, ease: EASE }}>
               <Image src="/images/logo.png" alt="" width={260} height={75} priority className="h-auto w-[220px] sm:w-[260px]" />
             </motion.div>

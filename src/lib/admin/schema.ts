@@ -309,7 +309,7 @@ export const COLLECTIONS: CollectionDef[] = [
   },
 ];
 
-export type GlobalDef = { slug: string; title: string; description: string; sections: SectionDef[] };
+type GlobalDef = { slug: string; title: string; description: string; sections: SectionDef[] };
 
 export const SETTINGS: GlobalDef = {
   slug: "site-settings",

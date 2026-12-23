@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin/auth";
+import { currentHour, fmtDateTime } from "@/lib/admin/format";
 import { counts } from "@/lib/admin/data";
 import { getPayloadClient } from "@/lib/cms";
 import { COLLECTIONS, INQUIRY_STATUS } from "@/lib/admin/schema";
@@ -26,7 +27,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const c = await counts();
   const payload = await getPayloadClient();
   const latest = await payload.find({ collection: "contact-submissions", limit: 5, sort: "-createdAt", depth: 0, overrideAccess: true });
-  const hour = new Date().getHours();
+  const hour = currentHour();
   const greet = hour < 11 ? "Chào buổi sáng" : hour < 18 ? "Chào buổi chiều" : "Chào buổi tối";
 
   const stats = [
@@ -86,7 +87,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                       <span className="line-clamp-1 text-[13px] text-admin-muted">{[d.company, d.email].filter(Boolean).join(" · ")}</span>
                     </span>
                     <span className={`admin-chip ${st.chip}`}>{st.label}</span>
-                    <span className="text-[13px] text-admin-muted">{new Date(String(d.createdAt)).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}</span>
+                    <span className="text-[13px] text-admin-muted">{fmtDateTime(String(d.createdAt))}</span>
                   </Link>
                 </li>
               );

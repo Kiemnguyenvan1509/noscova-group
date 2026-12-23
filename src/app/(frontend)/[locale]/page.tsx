@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HeroSlider } from "@/components/sections/HeroSlider";
@@ -12,8 +13,13 @@ import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
 import { ParallaxImage } from "@/components/motion/Parallax";
 import { SplitText } from "@/components/motion/SplitText";
 import { getBusinesses, getPartners, getPosts, getProducts, getProjects, getServices, getSettings } from "@/lib/cms";
+import { alternates } from "@/lib/seo";
 import { tr } from "@/lib/utils";
 import { CtaBlock } from "@/components/sections/CtaBlock";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return { alternates: alternates((await params).locale, "") }; // title and description come from the layout
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

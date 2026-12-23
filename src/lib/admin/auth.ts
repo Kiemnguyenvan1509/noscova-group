@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getPayloadClient } from "@/lib/cms";
 
-export type AdminUser = { id: number | string; name: string; email: string; role: "admin" | "editor" };
+type AdminUser = { id: number | string; name: string; email: string; role: "admin" | "editor" };
 
 const TOKEN_COOKIE = "payload-token";
 const LOGIN_PATH = "/admin/dang-nhap";

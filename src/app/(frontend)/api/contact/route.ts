@@ -43,7 +43,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
   const locale = body.locale === "vi" ? "vi" : "en";
-  const back = (ok: boolean) => NextResponse.redirect(new URL(`/${locale}/contact?sent=${ok ? 1 : 0}`, req.url), 303);
+  // relative on purpose: behind the reverse proxy req.url is the internal address
+  const back = (ok: boolean) => new NextResponse(null, { status: 303, headers: { Location: `/${locale}/contact?sent=${ok ? 1 : 0}` } });
   const fail = (status: number, error: string) => (isForm ? back(false) : NextResponse.json({ ok: false, error }, { status }));
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";

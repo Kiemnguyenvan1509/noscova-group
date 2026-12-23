@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Where } from "payload";
 import { getPayloadClient } from "@/lib/cms";
 import { requireAdmin } from "@/lib/admin/auth";
+import { fmtDateTime } from "@/lib/admin/format";
 import { INQUIRY_STATUS } from "@/lib/admin/schema";
 import { PageHeader } from "@/components/admin/ui";
 import { Notice } from "@/components/admin/Notice";
@@ -55,7 +56,7 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
                     <span className={`text-[16px] ${d.status === "new" ? "font-bold" : "font-semibold"}`}>{String(d.name)}</span>
                     <span className={`admin-chip ${st.chip}`}>{st.label}</span>
                     {d.interest && labels[String(d.interest)] && <span className="admin-chip admin-chip-neutral">{labels[String(d.interest)]}</span>}
-                    <span className="ml-auto text-[13px] text-admin-muted">{new Date(String(d.createdAt)).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}</span>
+                    <span className="ml-auto text-[13px] text-admin-muted">{fmtDateTime(String(d.createdAt))}</span>
                   </span>
                   <span className="text-[13px] text-admin-muted">{[d.company, d.email, d.phone].filter(Boolean).join(" · ")}</span>
                   <span className="line-clamp-2 text-[15px]">{String(d.message ?? "")}</span>

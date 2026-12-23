@@ -44,7 +44,7 @@ next-env.d.ts
 /media
 *.db
 *.db-journal
-.next-preview
+.next-*/
 
 # keep the env template in git
 !.env.example

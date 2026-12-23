@@ -131,7 +131,7 @@ export async function getPayloadClient() {
   return client();
 }
 
-export type LegalDocs = { privacy: { en?: unknown; vi?: unknown }; terms: { en?: unknown; vi?: unknown }; updated: string | null; cookieText: L };
+type LegalDocs = { privacy: { en?: unknown; vi?: unknown }; terms: { en?: unknown; vi?: unknown }; updated: string | null; cookieText: L };
 
 /** Privacy Policy / Terms of Use bodies (Tiptap JSON per locale). */
 export const getLegal = cache(async (): Promise<LegalDocs> => {
