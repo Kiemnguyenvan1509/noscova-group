@@ -54,7 +54,7 @@ export async function Footer() {
           </Reveal>
         </div>
         <div className="mt-24 flex flex-col gap-4 border-t border-line pt-7 text-[12.5px] text-silver/80 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} NOSCOVA GROUP. {t("footer.rights")}</p>
+          <p>© {year} NOSCOVA GROUP</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <LegalLink kind="privacy" className={a}>{t("footer.privacy")}</LegalLink>
             <LegalLink kind="terms" className={a}>{t("footer.terms")}</LegalLink>
