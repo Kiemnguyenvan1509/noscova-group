@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import { SITE_URL } from "@/lib/utils";
 import "../globals.css";
 
+const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: "500", variable: "--font-cormorant", display: "swap" });
 const inter = Inter({ subsets: ["latin", "vietnamese"], weight: ["400", "500"], variable: "--font-inter", display: "swap" });
 
 export const viewport: Viewport = { themeColor: "#0C0E1B" };
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function GateLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body>{children}</body>
     </html>
   );
