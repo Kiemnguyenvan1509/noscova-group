@@ -94,7 +94,7 @@ export function HeroSlider({ slides: heroSlides, social }: { slides: Settings["h
                 {tr(slide.text, locale)}
               </motion.p>
             )}
-            <motion.div variants={item} className={cn("mt-9 flex flex-wrap gap-4", isBrand && "justify-center")}>
+            <motion.div variants={item} className={cn("mt-9 grid w-fit gap-4 sm:grid-cols-2", isBrand && "mx-auto")}>
               <Button href="/about-us" arrow>{t("common.discover")} Noscova</Button>
               <Button href="/our-businesses" variant="outline">{t("nav.businesses")}</Button>
             </motion.div>
