@@ -65,7 +65,7 @@ export default async function BusinessDetail({ params }: { params: Promise<{ loc
                 <Reveal key={p.slug}>
                   <Link href={`/products-services/${p.slug}`} className="group block overflow-hidden rounded-[24px] border border-line bg-raised">
                     <div className="relative aspect-[4/3] overflow-hidden"><Image src={p.image} alt={p.name} fill sizes="33vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" /></div>
-                    <div className="p-7"><p className="eyebrow">{tr(p.category, locale)}</p><h3 className="mt-3 text-[26px] text-ivory group-hover:text-gold">{p.name}</h3></div>
+                    <div className="p-7"><p className="eyebrow">{tr(p.category, locale)}</p><h3 className="mt-3 text-[26px] text-ivory group-hover:text-gold-light">{p.name}</h3></div>
                   </Link>
                 </Reveal>
               ))}

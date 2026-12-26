@@ -180,7 +180,7 @@ export function CookieConsent({ text, ga4Id, gtmId }: { text: string; ga4Id?: st
               )}
             </div>
             {!details && (
-              <button type="button" onClick={() => setDetails(true)} className="mt-4 min-h-11 w-full text-[12.5px] uppercase tracking-[0.16em] text-silver underline-offset-4 transition-colors hover:text-gold hover:underline">
+              <button type="button" onClick={() => setDetails(true)} className="mt-4 min-h-11 w-full text-[12.5px] uppercase tracking-[0.16em] text-silver underline-offset-4 transition-colors hover:text-gold-light hover:underline">
                 {t("customize")}
               </button>
             )}

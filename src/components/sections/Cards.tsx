@@ -12,7 +12,7 @@ export function NewsCard({ post, locale, readMore }: { post: Post; locale: strin
       <p className="eyebrow mt-6">
         {tr(post.category, locale)} <span className="mx-2">·</span> {formatDate(post.date, locale)}
       </p>
-      <h3 className="mt-3 text-[24px] leading-[1.25] text-ivory transition-colors duration-300 group-hover:text-gold">{tr(post.title, locale)}</h3>
+      <h3 className="mt-3 text-[24px] leading-[1.25] text-ivory transition-colors duration-300 group-hover:text-gold-light">{tr(post.title, locale)}</h3>
       <p className="mt-3 line-clamp-2 text-[15px] leading-7 text-silver">{tr(post.excerpt, locale)}</p>
       <span className="mt-5 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.2em] text-gold">
         {readMore}
@@ -58,7 +58,7 @@ export function Marquee({ items }: { items: Partner[] }) {
     <div className="relative overflow-hidden border-y border-line py-10 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
       <div className="animate-marquee flex w-max items-center gap-20 hover:[animation-play-state:paused]">
         {row.map((p, n) => (
-          <PartnerMark key={n} partner={p} className="font-display text-[28px] tracking-[0.14em] text-silver/60 transition-colors hover:text-gold" />
+          <PartnerMark key={n} partner={p} className="font-display text-[28px] tracking-[0.14em] text-silver/60 transition-colors hover:text-gold-light" />
         ))}
       </div>
     </div>

@@ -34,7 +34,7 @@ export function BusinessGrid({ businesses }: { businesses: Business[] }) {
                   <span className="absolute right-0 h-2 w-2 rotate-45 border-r border-t border-gold" />
                 </span>
               </h3>
-              <p className="mt-4 max-w-sm text-[15px] leading-7 text-silver transition-colors duration-500 group-hover:text-ivory">{tr(b.short, locale)}</p>
+              <p className="mt-4 max-w-sm text-[15px] leading-7 text-silver transition-colors duration-500 group-hover:text-gold-light">{tr(b.short, locale)}</p>
             </div>
           </Link>
         </motion.div>

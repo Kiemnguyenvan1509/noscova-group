@@ -40,7 +40,7 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
               </div>
               <div className="p-4 md:pr-10">
                 <p className="eyebrow !text-gold">{t("news.featured")} · {tr(f.category, locale)} · {formatDate(f.date, locale)}</p>
-                <h2 className="mt-5 text-[clamp(30px,3.4vw,46px)] leading-[1.1] text-ivory group-hover:text-gold">{tr(f.title, locale)}</h2>
+                <h2 className="mt-5 text-[clamp(30px,3.4vw,46px)] leading-[1.1] text-ivory group-hover:text-gold-light">{tr(f.title, locale)}</h2>
                 <p className="mt-5 text-[16px] leading-7 text-silver">{tr(f.excerpt, locale)}</p>
                 <span className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.2em] text-gold">{t("common.readMore")}<span className="h-px w-8 bg-gold transition-all duration-500 group-hover:w-14" /></span>
               </div>

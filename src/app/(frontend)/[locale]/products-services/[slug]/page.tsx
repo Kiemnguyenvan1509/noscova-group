@@ -46,9 +46,9 @@ export default async function ProductDetail({ params }: { params: Promise<{ loca
           <div>
             <Reveal y={10}>
               <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap gap-3 text-[12px] uppercase tracking-[0.2em] text-silver">
-                <Link href="/products-services" className="hover:text-gold">{t("nav.products")}</Link>
+                <Link href="/products-services" className="hover:text-gold-light">{t("nav.products")}</Link>
                 <span className="text-gold-muted">/</span>
-                <Link href={`/our-businesses/${biz.slug}`} className="hover:text-gold">{tr(biz.title, locale)}</Link>
+                <Link href={`/our-businesses/${biz.slug}`} className="hover:text-gold-light">{tr(biz.title, locale)}</Link>
               </nav>
             </Reveal>
             <Reveal y={10}><p className="eyebrow">{tr(p.category, locale)}</p></Reveal>
@@ -82,7 +82,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ loca
                 <Reveal key={r.slug}>
                   <Link href={`/products-services/${r.slug}`} className="group block overflow-hidden rounded-[24px] border border-line bg-raised">
                     <div className="relative aspect-[4/3] overflow-hidden"><Image src={r.image} alt={r.name} fill sizes="33vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" /></div>
-                    <div className="p-7"><p className="eyebrow">{tr(r.category, locale)}</p><h3 className="mt-3 text-[24px] text-ivory group-hover:text-gold">{r.name}</h3></div>
+                    <div className="p-7"><p className="eyebrow">{tr(r.category, locale)}</p><h3 className="mt-3 text-[24px] text-ivory group-hover:text-gold-light">{r.name}</h3></div>
                   </Link>
                 </Reveal>
               ))}

@@ -91,7 +91,7 @@ export function LegalModal({ privacy, terms, updated }: { privacy: React.ReactNo
                   onClick={() => open(k)}
                   className={cn(
                     "min-h-10 rounded-full border px-4 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-300",
-                    kind === k ? "border-gold bg-gold text-ink" : "border-line text-silver hover:border-gold/60 hover:text-gold",
+                    kind === k ? "border-gold bg-gold text-ink" : "border-line text-silver hover:border-gold/60 hover:text-gold-light",
                   )}
                 >
                   {t(`footer.${k}`)}
@@ -101,7 +101,7 @@ export function LegalModal({ privacy, terms, updated }: { privacy: React.ReactNo
             <h2 id="legal-title" className="mt-5 text-[clamp(30px,4vw,44px)] leading-tight text-ivory">{t(`footer.${kind}`)}</h2>
             {date && <p className="mt-1 text-[13px] text-silver">{t("legal.updated")} {date}</p>}
           </div>
-          <button type="button" onClick={close} aria-label={t("nav.close")} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-silver transition-colors hover:border-gold hover:text-gold">
+          <button type="button" onClick={close} aria-label={t("nav.close")} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-silver transition-colors hover:border-gold hover:text-gold-light">
             <Icon name="plus" size={20} className="rotate-45" />
           </button>
         </header>

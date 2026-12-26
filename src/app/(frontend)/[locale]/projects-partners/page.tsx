@@ -49,7 +49,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           <div className="container-x mt-14">
             <Stagger className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-5">
               {partners.map((p, n) => (
-                <RevealItem key={n} className="grid h-32 place-items-center border-b border-r border-line font-display text-[20px] tracking-[0.14em] text-silver/70 transition-colors duration-500 hover:bg-raised hover:text-gold"><PartnerMark partner={p} className="grid size-full place-items-center px-4 text-center" /></RevealItem>
+                <RevealItem key={n} className="grid h-32 place-items-center border-b border-r border-line font-display text-[20px] tracking-[0.14em] text-silver/70 transition-colors duration-500 hover:bg-raised hover:text-gold-light"><PartnerMark partner={p} className="grid size-full place-items-center px-4 text-center" /></RevealItem>
               ))}
             </Stagger>
           </div>

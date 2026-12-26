@@ -33,7 +33,7 @@ export function Button({ href, children, variant = "primary", className, arrow =
 /** Text link with a line-arrow that extends on hover. */
 export function ArrowLink({ href, children, className, light = false }: { href: Href; children: React.ReactNode; className?: string; light?: boolean }) {
   return (
-    <Link href={href} className={cn("group inline-flex items-center gap-4 text-[13px] font-medium uppercase tracking-[0.2em]", light ? "text-ink" : "text-gold", className)}>
+    <Link href={href} className={cn("group inline-flex items-center gap-4 text-[13px] font-medium uppercase tracking-[0.2em]", light ? "text-gold-deep" : "text-gold", className)}>
       <span>{children}</span>
       <span className="relative flex h-px w-10 items-center bg-current transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:w-16">
         <span className="absolute right-0 h-2 w-2 translate-x-[1px] rotate-45 border-r border-t border-current" />

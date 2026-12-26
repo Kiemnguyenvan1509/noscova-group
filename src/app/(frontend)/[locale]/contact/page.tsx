@@ -45,14 +45,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-gold/40 text-gold"><Icon name={it.icon} size={20} /></span>
                 <div>
                   <p className="eyebrow">{it.label}</p>
-                  {it.href ? <a href={it.href} className="mt-2 block whitespace-pre-line text-[19px] text-ivory hover:text-gold">{it.value}</a> : <p className="mt-2 whitespace-pre-line text-[19px] leading-8 text-ivory">{it.value}</p>}
+                  {it.href ? <a href={it.href} className="mt-2 block whitespace-pre-line text-[19px] text-ivory hover:text-gold-light">{it.value}</a> : <p className="mt-2 whitespace-pre-line text-[19px] leading-8 text-ivory">{it.value}</p>}
                 </div>
               </RevealItem>
             ))}
             <RevealItem>
               <p className="eyebrow mb-4">{t("follow")}</p>
               <div className="flex gap-3">
-                {site.social.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="min-h-11 rounded-full border border-line px-5 py-2.5 text-[13px] text-silver transition-colors hover:border-gold hover:text-gold">{s.name}</a>)}
+                {site.social.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="min-h-11 rounded-full border border-line px-5 py-2.5 text-[13px] text-silver transition-colors hover:border-gold hover:text-gold-light">{s.name}</a>)}
               </div>
             </RevealItem>
           </Stagger>

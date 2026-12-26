@@ -41,6 +41,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="container-x">
           <SectionHeader
             align="center"
+            large
             ghost="NOSCOVA"
             eyebrow={tr(c.intro.eyebrow, locale)}
             title={tr(c.intro.title, locale)}
@@ -103,12 +104,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <ProductRail products={[...products.filter((p) => p.featured), ...products.filter((p) => !p.featured)]} eyebrow={t("nav.products")} title={tr(c.products.title, locale)} />
 
       {/* ─── Light Apple-style feature ─── */}
-      <section className="relative overflow-hidden bg-alabaster pt-28 text-ink md:pt-36">
+      <section className="relative overflow-hidden bg-alabaster pt-28 text-gold-deep md:pt-36">
         <div className="container-x text-center">
-          <Reveal y={12}><p className="eyebrow !text-[#6E5F48]">{tr(c.feature.eyebrow, locale)}</p></Reveal>
-          <SplitText text={tr(c.feature.title, locale)} className="mt-6 text-[clamp(46px,7.5vw,112px)] leading-[0.98] tracking-[-0.02em] text-ink" />
+          <Reveal y={12}><p className="eyebrow !text-gold-deep">{tr(c.feature.eyebrow, locale)}</p></Reveal>
+          <SplitText text={tr(c.feature.title, locale)} className="mt-6 text-[clamp(46px,7.5vw,112px)] leading-[0.98] tracking-[-0.02em] text-gold-deep" />
           <Reveal delay={0.2}>
-            <p className="mx-auto mt-8 max-w-2xl text-[18px] font-light leading-8 text-ink/65">
+            <p className="mx-auto mt-8 max-w-2xl text-[18px] font-light leading-8 text-gold-deep">
               {tr(c.feature.text, locale)}
             </p>
           </Reveal>

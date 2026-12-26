@@ -129,7 +129,7 @@ export function HeroSlider({ slides: heroSlides, social }: { slides: Settings["h
           {social.map((s, n) => (
             <span key={s.label} className="flex items-center gap-3">
               {n > 0 && <span className="h-px w-6 bg-ivory/40" />}
-              <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} className="transition-colors hover:text-gold">{s.label}</a>
+              <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} className="transition-colors hover:text-gold-light">{s.label}</a>
             </span>
           ))}
         </div>

@@ -23,7 +23,7 @@ export function ProductGrid({ products, businesses }: { products: Product[]; bus
             role="tab"
             aria-selected={active === f.slug}
             onClick={() => setActive(f.slug)}
-            className={cn("relative min-h-11 rounded-full border px-6 text-[13px] tracking-wide transition-colors duration-500", active === f.slug ? "border-gold text-ink" : "border-line text-silver hover:border-gold/50 hover:text-ivory")}
+            className={cn("relative min-h-11 rounded-full border px-6 text-[13px] tracking-wide transition-colors duration-500", active === f.slug ? "border-gold text-ink" : "border-line text-silver hover:border-gold/50 hover:text-gold-light")}
           >
             {active === f.slug && <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-gold" transition={{ duration: 0.6, ease: EASE }} />}
             <span className="relative">{f.label}</span>
@@ -40,7 +40,7 @@ export function ProductGrid({ products, businesses }: { products: Product[]; bus
                 </div>
                 <div className="p-7">
                   <p className="eyebrow">{tr(p.category, locale)}</p>
-                  <h3 className="mt-3 text-[26px] leading-tight text-ivory transition-colors group-hover:text-gold">{p.name}</h3>
+                  <h3 className="mt-3 text-[26px] leading-tight text-ivory transition-colors group-hover:text-gold-light">{p.name}</h3>
                   <p className="mt-3 text-[15px] leading-7 text-silver">{tr(p.short, locale)}</p>
                   <span className="mt-6 inline-flex items-center gap-3 whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.2em] text-gold">
                     {t("common.requestInfo")}<span className="h-px w-6 bg-gold transition-all duration-500 group-hover:w-10" />

@@ -13,7 +13,7 @@ export async function Footer() {
   const tagline = tr(footer.tagline, locale);
   const year = new Date().getFullYear();
   const col = "flex flex-col gap-3.5 text-[14px] text-silver";
-  const a = "w-fit md:whitespace-nowrap transition-colors duration-300 hover:text-gold";
+  const a = "w-fit md:whitespace-nowrap transition-colors duration-300 hover:text-gold-light";
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-deep">

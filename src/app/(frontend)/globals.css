@@ -9,9 +9,11 @@
   --color-navy: #1b2340;
   --color-gold: #cdbea3;
   --color-gold-light: #e3d6bf;
-  --color-gold-muted: #9c8f78;
-  --color-ivory: #f2eee6;
-  --color-silver: #a9adbd;
+  --color-gold-deep: #6e5f48; /* the same gold, darkened: text on light backgrounds */
+  /* Text levels. The client wants every text in the logo's gold, so all three equal --color-gold. */
+  --color-gold-muted: #cdbea3;
+  --color-ivory: #cdbea3;
+  --color-silver: #cdbea3;
   --color-alabaster: #f5f3ef;
   --color-ink: #0c0e1b;
   --color-line: rgb(205 190 163 / 0.14);

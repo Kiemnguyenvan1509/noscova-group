@@ -19,7 +19,7 @@ export function NewsList({ posts }: { posts: Post[] }) {
       <div className="mb-14 flex flex-col justify-between gap-6 border-b border-line pb-8 md:flex-row md:items-center">
         <div className="flex flex-wrap gap-3">
           {["all", ...cats].map((c) => (
-            <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={cn("relative min-h-11 rounded-full border px-6 text-[13px] transition-colors duration-500", cat === c ? "border-gold text-ink" : "border-line text-silver hover:text-ivory")}>
+            <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={cn("relative min-h-11 rounded-full border px-6 text-[13px] transition-colors duration-500", cat === c ? "border-gold text-ink" : "border-line text-silver hover:text-gold-light")}>
               {cat === c && <motion.span layoutId="newspill" className="absolute inset-0 rounded-full bg-gold" transition={{ duration: 0.6, ease: EASE }} />}
               <span className="relative">{c === "all" ? t("news.all") : tr(posts.find((p) => p.category.en === c)!.category, locale)}</span>
             </button>

@@ -20,7 +20,7 @@ export function Accordion({ items }: { items: { title: string; text: string; ico
             >
               <span className="flex items-center gap-5">
                 {it.icon && <Icon name={it.icon} size={22} className="text-gold" />}
-                <span className={cn("text-[13px] font-medium uppercase tracking-[0.24em] transition-colors", active ? "text-gold" : "text-ivory group-hover:text-gold")}>{it.title}</span>
+                <span className={cn("text-[13px] font-medium uppercase tracking-[0.24em] transition-colors", active ? "text-gold" : "text-ivory group-hover:text-gold-light")}>{it.title}</span>
               </span>
               <span className="relative grid h-6 w-6 place-items-center text-gold">
                 <span className="absolute h-px w-4 bg-current" />

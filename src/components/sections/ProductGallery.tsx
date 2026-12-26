@@ -158,7 +158,7 @@ function Lightbox({ open, onClose, images, alt, index, onIndex }: { open: boolea
         <div className="relative flex h-full flex-col" data-lenis-prevent>
           <div className="flex items-center justify-between px-5 py-4 md:px-8">
             <span className="text-[13px] tracking-[0.14em] text-silver">{index + 1} / {images.length}</span>
-            <button type="button" onClick={onClose} aria-label={t("close")} className="grid h-11 w-11 place-items-center rounded-full border border-line text-silver transition-colors hover:border-gold hover:text-gold">
+            <button type="button" onClick={onClose} aria-label={t("close")} className="grid h-11 w-11 place-items-center rounded-full border border-line text-silver transition-colors hover:border-gold hover:text-gold-light">
               <Icon name="plus" size={20} className="rotate-45" />
             </button>
           </div>

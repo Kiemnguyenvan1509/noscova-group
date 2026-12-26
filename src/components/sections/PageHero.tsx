@@ -14,7 +14,7 @@ export function PageHero({ eyebrow, title, text, ghost, image, crumbs }: { eyebr
             {crumbs.map((c, n) => (
               <span key={n} className="flex items-center gap-3">
                 {n > 0 && <span className="h-px w-5 bg-gold-muted" />}
-                {c.href ? <Link href={c.href} className="hover:text-gold">{c.label}</Link> : <span className="text-gold">{c.label}</span>}
+                {c.href ? <Link href={c.href} className="hover:text-gold-light">{c.label}</Link> : <span className="text-gold">{c.label}</span>}
               </span>
             ))}
           </nav>

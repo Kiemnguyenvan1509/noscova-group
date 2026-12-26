@@ -65,7 +65,7 @@ export function Header({ social }: { social: Settings["social"] }) {
                 <li key={n.key}>
                   <Link
                     href={n.href}
-                    className={cn("group relative py-2 text-[13.5px] tracking-wide transition-colors duration-300", isActive(n.href) ? "text-gold" : "text-silver hover:text-ivory")}
+                    className={cn("group relative py-2 text-[13.5px] tracking-wide transition-colors duration-300", isActive(n.href) ? "text-gold" : "text-silver hover:text-gold-light")}
                   >
                     {t(n.key)}
                     <span className={cn("absolute -bottom-0.5 left-0 h-px w-full origin-left bg-gold transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]", isActive(n.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />
@@ -76,10 +76,10 @@ export function Header({ social }: { social: Settings["social"] }) {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-5">
-            <Link href={pathname} locale={otherLocale} className="flex min-h-11 items-center rounded-full border border-gold/50 px-3.5 text-[13px] tracking-[0.12em] text-silver transition-colors hover:text-gold sm:border-0 sm:px-0 sm:text-[12px] sm:tracking-[0.2em]" aria-label={t("switchLang")}>
-              <span className={locale === "en" ? "text-gold" : ""}>EN</span>
+            <Link href={pathname} locale={otherLocale} className="flex min-h-11 items-center rounded-full border border-gold/50 px-3.5 text-[13px] tracking-[0.12em] text-silver transition-colors hover:text-gold-light sm:border-0 sm:px-0 sm:text-[12px] sm:tracking-[0.2em]" aria-label={t("switchLang")}>
+              <span className={locale === "en" ? "" : "opacity-60"}>EN</span>
               <span className="mx-2 opacity-40">/</span>
-              <span className={locale === "vi" ? "text-gold" : ""}>VI</span>
+              <span className={locale === "vi" ? "" : "opacity-60"}>VI</span>
             </Link>
             <Link
               href="/contact"
