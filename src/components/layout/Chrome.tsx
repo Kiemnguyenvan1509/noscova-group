@@ -83,6 +83,7 @@ export function Preloader() {
                 <span className="nv-word" style={{ "--at": i / Math.max(1, all.length - 1) } as CSSProperties}>{word}</span>
               </Fragment>
             ))}
+            <span className="nv-rule" />
           </div>
         </motion.div>
       )}

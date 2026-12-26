@@ -139,6 +139,21 @@ html.lenis, html.lenis body { height: auto; }
     nv-word-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--at) * 1.6s) both,
     nv-word-shine 1s ease-in-out calc(1.8s + var(--at) * 0.7s) both;
 }
+/* Gold line under the greeting: draws outwards from the centre, then the same light runs along it */
+.nv-rule {
+  display: block;
+  width: 46%;
+  height: 2px;
+  margin: 0.55em auto 0;
+  background:
+    linear-gradient(90deg, transparent 42%, #fff 50%, transparent 58%) 100% 0 / 300% 100% no-repeat,
+    linear-gradient(90deg, transparent, var(--color-gold) 25% 75%, transparent);
+  animation:
+    nv-rule-in 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both,
+    nv-rule-shine 1.7s ease-in-out 1.8s both;
+}
+@keyframes nv-rule-in { from { opacity: 0; clip-path: inset(0 50%); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes nv-rule-shine { from { background-position: 100% 0, 0 0; } to { background-position: 0 0, 0 0; } }
 @keyframes nv-word-in { from { opacity: 0; transform: translateY(0.7em); filter: blur(10px); } }
 @keyframes nv-word-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
