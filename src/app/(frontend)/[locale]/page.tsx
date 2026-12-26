@@ -100,7 +100,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* ─── Products: scroll-driven horizontal rail ─── */}
-      <ProductRail products={products} eyebrow={t("nav.products")} title={tr(c.products.title, locale)} />
+      <ProductRail products={[...products.filter((p) => p.featured), ...products.filter((p) => !p.featured)]} eyebrow={t("nav.products")} title={tr(c.products.title, locale)} />
 
       {/* ─── Light Apple-style feature ─── */}
       <section className="relative overflow-hidden bg-alabaster pt-28 text-ink md:pt-36">
@@ -156,39 +156,45 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* ─── Projects ─── */}
-      <section className="relative py-28 md:py-40">
-        <div className="container-x">
-          <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionHeader ghost={vi ? "DỰ ÁN" : "PROJECTS"} eyebrow={t("nav.projects")} title={tr(c.projects.title, locale)} />
-            <ArrowLink href="/projects-partners">{t("common.viewAll")}</ArrowLink>
+      {projects.length > 0 && (
+        <section className="relative py-28 md:py-40">
+          <div className="container-x">
+            <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+              <SectionHeader ghost={vi ? "DỰ ÁN" : "PROJECTS"} eyebrow={t("nav.projects")} title={tr(c.projects.title, locale)} />
+              <ArrowLink href="/projects-partners">{t("common.viewAll")}</ArrowLink>
+            </div>
+            <div className="grid gap-14 md:grid-cols-2 md:gap-10">
+              {projects[0] && <Reveal><ProjectCard project={projects[0]} locale={locale} label={t("common.discover")} tall /></Reveal>}
+              {projects[1] && <Reveal delay={0.15} className="md:mt-40"><ProjectCard project={projects[1]} locale={locale} label={t("common.discover")} tall /></Reveal>}
+            </div>
           </div>
-          <div className="grid gap-14 md:grid-cols-2 md:gap-10">
-            {projects[0] && <Reveal><ProjectCard project={projects[0]} locale={locale} label={t("common.discover")} tall /></Reveal>}
-            {projects[1] && <Reveal delay={0.15} className="md:mt-40"><ProjectCard project={projects[1]} locale={locale} label={t("common.discover")} tall /></Reveal>}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ─── Partners marquee ─── */}
-      <section className="pb-28">
-        <Reveal y={12}><p className="eyebrow mb-10 text-center">{tr(c.partners.title, locale)}</p></Reveal>
-        <Marquee items={partners} />
-      </section>
+      {partners.length > 0 && (
+        <section className="pb-28">
+          <Reveal y={12}><p className="eyebrow mb-10 text-center">{tr(c.partners.title, locale)}</p></Reveal>
+          <Marquee items={partners} />
+        </section>
+      )}
 
       {/* ─── News ─── */}
-      <section className="relative pb-28 md:pb-40">
-        <div className="container-x">
-          <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionHeader eyebrow={tr(c.news.eyebrow, locale)} title={tr(c.news.title, locale)} />
-            <ArrowLink href="/news">{t("common.viewAll")}</ArrowLink>
+      {posts.length > 0 && (
+        <section className="relative pb-28 md:pb-40">
+          <div className="container-x">
+            <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+              <SectionHeader eyebrow={tr(c.news.eyebrow, locale)} title={tr(c.news.title, locale)} />
+              <ArrowLink href="/news">{t("common.viewAll")}</ArrowLink>
+            </div>
+            <Stagger className="grid gap-12 md:grid-cols-3 md:gap-8">
+              {posts.slice(0, 3).map((p) => (
+                <RevealItem key={p.slug}><NewsCard post={p} locale={locale} readMore={t("common.readMore")} /></RevealItem>
+              ))}
+            </Stagger>
           </div>
-          <Stagger className="grid gap-12 md:grid-cols-3 md:gap-8">
-            {posts.slice(0, 3).map((p) => (
-              <RevealItem key={p.slug}><NewsCard post={p} locale={locale} readMore={t("common.readMore")} /></RevealItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ─── CTA ─── */}
       <CtaBlock

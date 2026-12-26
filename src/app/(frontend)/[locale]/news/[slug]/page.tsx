@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const p = (await getPosts()).find((x) => x.slug === slug);
   if (!p) return {};
-  return pageMeta(locale, `/news/${slug}`, tr(p.title, locale), tr(p.excerpt, locale), p.image);
+  return pageMeta(locale, `/news/${slug}`, tr(p.title, locale), tr(p.excerpt, locale), p.image, p.seo);
 }
 
 export default async function PostPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

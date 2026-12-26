@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "./utils";
+import type { Seo } from "@/content/types";
+import { SITE_URL, tr } from "./utils";
 
 const url = (locale: string, path: string) => `${SITE_URL}/${locale}${path}`;
 
@@ -9,9 +10,14 @@ export const alternates = (locale: string, path: string): Metadata["alternates"]
   languages: { en: url("en", path), vi: url("vi", path), "x-default": path ? url("en", path) : SITE_URL },
 });
 
-export function pageMeta(locale: string, path: string, title: string, description: string, image?: string): Metadata {
+export function pageMeta(locale: string, path: string, title: string, description: string, image?: string, seo?: Seo): Metadata {
+  // texts typed in the admin win over the page's own title, summary and photo
+  const custom = seo && tr(seo.title, locale);
+  if (custom) title = custom;
+  description = (seo && tr(seo.description, locale)) || description;
+  image = (seo && tr(seo.image, locale)) || image;
   return {
-    title,
+    title: custom ? { absolute: custom } : title,
     description,
     alternates: alternates(locale, path),
     // a page's openGraph replaces the layout's, so repeat the site-wide fields here

@@ -37,12 +37,12 @@ export const SiteSettings: GlobalConfig = {
           fields: [
             {
               name: "heroSlides", type: "array", label: L("Hero slides", "Slide banner"), minRows: 1,
-              admin: { description: L("The first slide should be the logo wall image (the logo stays unmodified).", "Slide đầu nên là ảnh tường logo (giữ nguyên logo).") },
-              fields: [
+                            fields: [
                 { name: "image", type: "upload", relationTo: "media", required: true, label: L("Background image", "Ảnh nền") },
                 { name: "eyebrow", type: "text", localized: true, label: L("Eyebrow", "Dòng nhỏ phía trên") },
                 { name: "title", type: "text", localized: true, required: true, label: L("Title", "Tiêu đề") },
                 { name: "text", type: "textarea", localized: true, label: L("Text", "Mô tả") },
+                { name: "hasLogo", type: "checkbox", defaultValue: false, label: L("The photo shows the logo", "Ảnh có sẵn logo") },
               ],
             },
             {

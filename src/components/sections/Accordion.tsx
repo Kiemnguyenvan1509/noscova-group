@@ -11,7 +11,7 @@ export function Accordion({ items }: { items: { title: string; text: string; ico
       {items.map((it, n) => {
         const active = open === n;
         return (
-          <div key={it.title} className="border-b border-line">
+          <div key={n} className="border-b border-line">
             <button
               type="button"
               onClick={() => setOpen(active ? -1 : n)}

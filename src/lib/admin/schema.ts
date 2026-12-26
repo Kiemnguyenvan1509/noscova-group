@@ -112,7 +112,7 @@ export const COLLECTIONS: CollectionDef[] = [
       {
         title: "Hiển thị",
         fields: [
-          { name: "featured", label: "Sản phẩm nổi bật", type: "toggle", hint: "Bật để ưu tiên hiện ở trang chủ." },
+          { name: "featured", label: "Sản phẩm nổi bật", type: "toggle", hint: "Bật để đứng trước trong dải sản phẩm ở trang chủ." },
           orderField,
           { name: "slug", label: "Đường dẫn", type: "slug", hint: "Để trống sẽ tự tạo từ tên. Đổi đường dẫn sẽ làm hỏng link cũ đã chia sẻ." },
         ],
@@ -247,11 +247,11 @@ export const COLLECTIONS: CollectionDef[] = [
           { name: "title", label: "Tên dự án", type: "text", localized: true, required: true },
           { name: "category", label: "Loại dự án", type: "text", localized: true, required: true, placeholder: "Bệnh viện", half: true },
           { name: "year", label: "Năm", type: "text", required: true, placeholder: "2026", half: true },
-          { name: "excerpt", label: "Tóm tắt", type: "textarea", localized: true, maxLength: 160 },
+          { name: "excerpt", label: "Tóm tắt", type: "textarea", localized: true, maxLength: 160, hint: "Hiện dưới tên dự án. Để trống thì không hiện." },
           orderField,
         ],
       },
-      { title: "Ảnh", fields: [{ name: "image", label: "Ảnh dự án", type: "image", required: true, aspect: "aspect-[4/3]", aspectLabel: "Tỉ lệ 4:3", idealPx: [2000, 1500], minPx: [1200, 900] }] },
+      { title: "Ảnh", fields: [{ name: "image", label: "Ảnh dự án", type: "image", required: true, aspect: "aspect-[4/3]", aspectLabel: "Tỉ lệ 4:3", idealPx: [2000, 1500], minPx: [1200, 900], hint: "Có chỗ trên web cắt thành khung dọc, nên để vật chính ở giữa ảnh." }] },
     ],
   },
   {
@@ -268,9 +268,9 @@ export const COLLECTIONS: CollectionDef[] = [
       title: "Thông tin đối tác",
       fields: [
         { name: "name", label: "Tên đối tác", type: "text", required: true },
-        { name: "website", label: "Website", type: "text", placeholder: "https://…", half: true },
+        { name: "website", label: "Website", type: "text", placeholder: "https://…", half: true, hint: "Có link thì khách bấm vào tên hoặc logo sẽ mở trang này." },
         orderField,
-        { name: "logo", label: "Logo", type: "image", aspect: "aspect-[3/1]", aspectLabel: "Logo ngang, nền trong suốt (PNG/SVG)" },
+        { name: "logo", label: "Logo", type: "image", aspect: "aspect-[3/1]", aspectLabel: "Logo ngang, nền trong suốt (PNG/SVG)", hint: "Có logo thì web hiện logo thay cho tên. Nền web tối, nên dùng logo màu sáng." },
       ],
     }],
   },
@@ -329,7 +329,7 @@ export const SETTINGS: GlobalDef = {
   sections: [
     {
       title: "Thông tin công ty",
-      description: "Hiện ở trang Liên hệ, chân trang và dữ liệu cho Google.",
+      description: "Hiện ở trang Liên hệ. Email còn hiện ở chân trang.",
       fields: [
         { name: "email", label: "Email", type: "email", required: true, half: true },
         { name: "hotline", label: "Hotline", type: "text", required: true, half: true },
@@ -339,7 +339,7 @@ export const SETTINGS: GlobalDef = {
     },
     {
       title: "Banner trang chủ",
-      description: "Các slide chạy ở đầu trang chủ. Slide đầu tiên nên là ảnh tường logo.",
+      description: "Các slide chạy ở đầu trang chủ. Dùng nút ↑ ↓ để đổi thứ tự.",
       fields: [{
         name: "heroSlides", label: "Slide", type: "repeater", itemLabel: "slide",
         fields: [
@@ -347,6 +347,7 @@ export const SETTINGS: GlobalDef = {
           { name: "eyebrow", label: "Dòng nhỏ phía trên", type: "text", localized: true, half: true },
           { name: "title", label: "Tiêu đề", type: "text", localized: true, required: true, half: true },
           { name: "text", label: "Mô tả", type: "textarea", localized: true },
+          { name: "hasLogo", label: "Ảnh có sẵn logo Noscova", type: "toggle", hint: "Chỉ bật cho ảnh tường logo: tiêu đề hiện chữ nhỏ ở giữa để không che logo, ẩn dòng nhỏ và mô tả. Ảnh khác thì tắt để tiêu đề hiện chữ lớn." },
         ],
       }],
     },

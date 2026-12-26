@@ -1,7 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBlock } from "@/components/sections/CtaBlock";
-import { Marquee, ProjectCard } from "@/components/sections/Cards";
+import { Marquee, PartnerMark, ProjectCard } from "@/components/sections/Cards";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
@@ -40,26 +40,30 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           ))}
         </div>
       </section>
-      <section className="py-24">
-        <div className="container-x mb-14">
-          <SectionHeader ghost="PARTNERS" eyebrow={tr(c.partners.eyebrow, locale)} title={tr(c.partners.title, locale)} text={tr(c.partners.text, locale)} />
-        </div>
-        <Marquee items={partners} />
-        <div className="container-x mt-14">
-          <Stagger className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-5">
-            {partners.map((p) => (
-              <RevealItem key={p} className="grid h-32 place-items-center border-b border-r border-line font-display text-[20px] tracking-[0.14em] text-silver/70 transition-colors duration-500 hover:bg-raised hover:text-gold">{p}</RevealItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
-      <section className="spotlight-center py-32 md:py-44">
-        <div className="container-x text-center">
-          <span aria-hidden className="font-display text-[140px] leading-none text-gold/80">“</span>
-          <SplitText text={tr(testimonial.quote, locale)} className="mx-auto -mt-10 max-w-4xl font-display text-[clamp(28px,3.6vw,48px)] italic leading-[1.3] text-ivory" />
-          <Reveal delay={0.3}><p className="eyebrow mt-10">{testimonial.author} · {tr(testimonial.role, locale)}</p></Reveal>
-        </div>
-      </section>
+      {partners.length > 0 && (
+        <section className="py-24">
+          <div className="container-x mb-14">
+            <SectionHeader ghost="PARTNERS" eyebrow={tr(c.partners.eyebrow, locale)} title={tr(c.partners.title, locale)} text={tr(c.partners.text, locale)} />
+          </div>
+          <Marquee items={partners} />
+          <div className="container-x mt-14">
+            <Stagger className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-5">
+              {partners.map((p, n) => (
+                <RevealItem key={n} className="grid h-32 place-items-center border-b border-r border-line font-display text-[20px] tracking-[0.14em] text-silver/70 transition-colors duration-500 hover:bg-raised hover:text-gold"><PartnerMark partner={p} className="grid size-full place-items-center px-4 text-center" /></RevealItem>
+              ))}
+            </Stagger>
+          </div>
+        </section>
+      )}
+      {tr(testimonial.quote, locale) && (
+        <section className="spotlight-center py-32 md:py-44">
+          <div className="container-x text-center">
+            <span aria-hidden className="font-display text-[140px] leading-none text-gold/80">“</span>
+            <SplitText text={tr(testimonial.quote, locale)} className="mx-auto -mt-10 max-w-4xl font-display text-[clamp(28px,3.6vw,48px)] italic leading-[1.3] text-ivory" />
+            <Reveal delay={0.3}><p className="eyebrow mt-10">{[testimonial.author, tr(testimonial.role, locale)].filter(Boolean).join(" · ")}</p></Reveal>
+          </div>
+        </section>
+      )}
       <CtaBlock eyebrow={tr(c.cta.eyebrow, locale)} title={tr(c.cta.title, locale)} text={tr(c.cta.text, locale)} primary={tr(c.cta.button, locale)} />
     </>
   );

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const b = (await getBusinesses()).find((x) => x.slug === slug);
   if (!b) return {};
-  return pageMeta(locale, `/our-businesses/${slug}`, tr(b.title, locale), tr(b.short, locale), b.image);
+  return pageMeta(locale, `/our-businesses/${slug}`, tr(b.title, locale), tr(b.short, locale), b.image, b.seo);
 }
 
 export default async function BusinessDetail({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -47,7 +47,7 @@ export default async function BusinessDetail({ params }: { params: Promise<{ loc
           <SectionHeader eyebrow={tr(c.detail.eyebrow, locale)} title={tr(c.detail.title, locale)} />
           <Stagger className="border-t border-line">
             {b.capabilities.map((c, n) => (
-              <RevealItem key={c.en} className="flex items-center gap-8 border-b border-line py-8">
+              <RevealItem key={n} className="flex items-center gap-8 border-b border-line py-8">
                 <span className="font-display text-[40px] text-gold">0{n + 1}</span>
                 <span className="text-[20px] text-ivory">{tr(c, locale)}</span>
               </RevealItem>

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const p = (await getProducts()).find((x) => x.slug === slug);
   if (!p) return {};
-  return pageMeta(locale, `/products-services/${slug}`, p.name, tr(p.short, locale), p.image);
+  return pageMeta(locale, `/products-services/${slug}`, p.name, tr(p.short, locale), p.image, p.seo);
 }
 
 export default async function ProductDetail({ params }: { params: Promise<{ locale: string; slug: string }> }) {

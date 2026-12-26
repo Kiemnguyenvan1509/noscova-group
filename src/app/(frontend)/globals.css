@@ -72,6 +72,9 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
+/* Line breaks typed in the admin show on the site */
+@layer base { p, dd { white-space: pre-line; } }
+
 @layer components {
   .container-x {
     width: 100%;

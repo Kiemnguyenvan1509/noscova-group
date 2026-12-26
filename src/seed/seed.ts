@@ -121,7 +121,7 @@ async function run() {
 
   // Site settings (EN then VI with the same array row ids)
   const slides = [];
-  for (const s of heroSlides) slides.push({ image: await img(s.image, s.title), eyebrow: s.eyebrow.en, title: s.title.en, text: s.text.en });
+  for (const s of heroSlides) slides.push({ image: await img(s.image, s.title), eyebrow: s.eyebrow.en, title: s.title.en, text: s.text.en, hasLogo: !!s.hasLogo });
   const g = (await payload.updateGlobal({
     slug: "site-settings", locale: "en", context: ctx,
     data: {
@@ -136,7 +136,7 @@ async function run() {
     slug: "site-settings", locale: "vi", context: ctx,
     data: {
       address: site.address.vi, hours: site.hours.vi,
-      heroSlides: g.heroSlides.map((r: Doc, k: number) => ({ id: r.id, image: r.image?.id ?? r.image, eyebrow: heroSlides[k].eyebrow.vi, title: heroSlides[k].title.vi, text: heroSlides[k].text.vi })),
+      heroSlides: g.heroSlides.map((r: Doc, k: number) => ({ id: r.id, image: r.image?.id ?? r.image, eyebrow: heroSlides[k].eyebrow.vi, title: heroSlides[k].title.vi, text: heroSlides[k].text.vi, hasLogo: r.hasLogo })),
       stats: g.stats.map((r: Doc, k: number) => ({ id: r.id, value: r.value, suffix: r.suffix, label: stats[k].label.vi })),
       testimonial: { quote: testimonial.quote.vi, author: testimonial.author, role: testimonial.role.vi },
       values: g.values.map((r: Doc, k: number) => ({ id: r.id, numeral: r.numeral, title: values[k].title.vi, text: values[k].text.vi })),

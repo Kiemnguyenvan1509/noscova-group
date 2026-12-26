@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createInquiry, getPayloadClient } from "@/lib/cms";
+import { contactRecipients, createInquiry, getPayloadClient } from "@/lib/cms";
 
 export const runtime = "nodejs";
 
@@ -74,11 +74,11 @@ export async function POST(req: Request) {
   }
 
   // Notify the team (only when SMTP is configured)
-  const to = process.env.CONTACT_TO;
-  if (to && process.env.SMTP_HOST) {
+  if (process.env.SMTP_HOST) {
     try {
+      const to = await contactRecipients();
       const payload = await getPayloadClient();
-      await payload.sendEmail({
+      if (to.length) await payload.sendEmail({
         to,
         replyTo: data.email,
         subject: `[NOSCOVA] New inquiry — ${data.name}${data.company ? ` (${data.company})` : ""}`,

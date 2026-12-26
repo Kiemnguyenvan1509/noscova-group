@@ -904,15 +904,13 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
-  /**
-   * The first slide should be the logo wall image (the logo stays unmodified).
-   */
   heroSlides?:
     | {
         image: number | Media;
         eyebrow?: string | null;
         title: string;
         text?: string | null;
+        hasLogo?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -1206,6 +1204,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         eyebrow?: T;
         title?: T;
         text?: T;
+        hasLogo?: T;
         id?: T;
       };
   stats?:

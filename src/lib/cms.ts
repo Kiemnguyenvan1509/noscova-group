@@ -3,7 +3,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { aboutDefaults } from "@/content/about";
 import { overlay, pageDefaults, type PagesContent } from "@/content/pages";
-import type { AboutContent, Business, L, Leader, Milestone, Post, Product, Project, Service, Settings } from "@/content/types";
+import type { AboutContent, Business, L, Leader, Milestone, Partner, Post, Product, Project, Seo, Service, Settings } from "@/content/types";
 
 /**
  * Data layer for the public website. Reads Payload with `locale: "all"`, so every
@@ -33,6 +33,8 @@ const POST_CATEGORIES: Record<string, L> = {
   partnerships: { en: "Partnerships", vi: "Hợp tác" },
 };
 
+const seo = (m: Doc | null | undefined): Seo => ({ title: l(m?.title), description: l(m?.description), image: l({ en: src(m?.image?.en), vi: src(m?.image?.vi) }) });
+
 async function findAll(collection: string, extra: Doc = {}) {
   const payload = await client();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -49,6 +51,7 @@ const toBusiness = (d: Doc): Business => ({
   capabilities: (d.capabilities ?? []).map((c: Doc) => l(c.text)),
   notice: d.notice && (d.notice.en || d.notice.vi) ? l(d.notice) : undefined,
   image: src(d.image),
+  seo: seo(d.meta),
 });
 
 const toProduct = (d: Doc): Product => ({
@@ -62,6 +65,7 @@ const toProduct = (d: Doc): Product => ({
   image: src(d.image),
   gallery: (Array.isArray(d.gallery) ? d.gallery : []).map(src).filter(Boolean),
   featured: !!d.featured,
+  seo: seo(d.meta),
 });
 
 const toPost = (d: Doc): Post => ({
@@ -73,6 +77,7 @@ const toPost = (d: Doc): Post => ({
   content: d.content ?? undefined,
   image: src(d.image),
   featured: !!d.featured,
+  seo: seo(d.meta),
 });
 
 export const getBusinesses = cache(async () => (await findAll("businesses", { sort: "order" })).map(toBusiness));
@@ -91,7 +96,11 @@ export const getProjects = cache(async (): Promise<Project[]> =>
   })),
 );
 
-export const getPartners = cache(async () => (await findAll("partners", { sort: "order" })).map((d) => d.name as string));
+export const getPartners = cache(async (): Promise<Partner[]> =>
+  (await findAll("partners", { sort: "order" })).map((d) => ({
+    name: d.name, logo: src(d.logo) || undefined, website: /^https?:\/\//i.test(d.website ?? "") ? d.website : undefined,
+  })),
+);
 
 export const getPosts = cache(async () =>
   (await findAll("posts", { sort: "-publishedAt", where: { _status: { equals: "published" } } })).map(toPost),
@@ -114,7 +123,7 @@ export const getSettings = cache(async (): Promise<Settings> => {
     address: l(s.address),
     hours: l(s.hours),
     social: (s.social ?? []).map((x: Doc) => ({ label: x.label, name: x.name, href: x.href })),
-    heroSlides: (s.heroSlides ?? []).map((x: Doc) => ({ image: src(x.image), eyebrow: l(x.eyebrow), title: l(x.title), text: l(x.text) })),
+    heroSlides: (s.heroSlides ?? []).map((x: Doc) => ({ image: src(x.image), eyebrow: l(x.eyebrow), title: l(x.title), text: l(x.text), hasLogo: !!x.hasLogo })),
     stats: (s.stats ?? []).map((x: Doc) => ({ value: Number(x.value ?? 0), suffix: x.suffix ?? "", label: l(x.label) })),
     testimonial: { quote: l(s.testimonial?.quote), author: s.testimonial?.author ?? "", role: l(s.testimonial?.role) },
     ga4Id: /^G-[A-Z0-9]+$/i.test(s.ga4Id ?? "") ? s.ga4Id : undefined,
@@ -153,6 +162,13 @@ export const getAbout = cache(async (): Promise<AboutContent> => {
     cta: { ...head(g.cta), text: l(g.cta?.text), button: l(g.cta?.button) },
   };
 });
+
+/** Who gets an email when the contact form is sent (admin → site settings), else CONTACT_TO from the environment. */
+export async function contactRecipients(): Promise<string[]> {
+  const payload = await client();
+  const s = (await payload.findGlobal({ slug: "site-settings", depth: 0 })) as Doc;
+  return String(s.contactRecipients || process.env.CONTACT_TO || "").split(/[,;\s]+/).filter((x) => x.includes("@"));
+}
 
 /** Server-side create used by the contact API route. */
 export async function createInquiry(data: Doc) {

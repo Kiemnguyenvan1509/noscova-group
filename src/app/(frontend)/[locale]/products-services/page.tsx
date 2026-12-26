@@ -36,8 +36,8 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
         <div className="container-x">
           <SectionHeader ghost="SERVICES" eyebrow={tr(c.services.eyebrow, locale)} title={tr(c.services.title, locale)} />
           <Stagger className="mt-16 grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((s) => (
-              <RevealItem key={s.icon} className="group border-b border-r border-line p-10 transition-colors duration-700 hover:bg-raised">
+            {services.map((s, n) => (
+              <RevealItem key={n} className="group border-b border-r border-line p-10 transition-colors duration-700 hover:bg-raised">
                 <Icon name={s.icon} size={30} className="text-gold transition-transform duration-700 group-hover:-translate-y-1" />
                 <h3 className="mt-10 text-[26px] text-ivory">{tr(s.title, locale)}</h3>
                 <p className="mt-3 text-[15px] leading-7 text-silver">{tr(s.text, locale)}</p>

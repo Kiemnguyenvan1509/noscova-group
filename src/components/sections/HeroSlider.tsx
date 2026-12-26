@@ -30,7 +30,8 @@ export function HeroSlider({ slides: heroSlides, social }: { slides: Settings["h
 
   const slide = heroSlides[i] ?? heroSlides[0];
   if (!slide) return null;
-  const isBrand = i === 0; // the first slide shows the logo wall itself — keep the centre clear
+  const isBrand = slide.hasLogo; // the photo shows the logo itself — keep the centre clear
+  const Title = i === 0 ? motion.h1 : motion.h2;
 
   return (
     <section
@@ -81,13 +82,13 @@ export function HeroSlider({ slides: heroSlides, social }: { slides: Settings["h
               </motion.p>
             )}
             {isBrand ? (
-              <motion.h1 variants={item} className="font-display text-[clamp(26px,3vw,38px)] italic leading-tight text-ivory/95 [text-shadow:0_6px_18px_rgba(0,0,0,.5)]">
+              <Title variants={item} className="font-display text-[clamp(26px,3vw,38px)] italic leading-tight text-ivory/95 [text-shadow:0_6px_18px_rgba(0,0,0,.5)]">
                 {tr(slide.title, locale)}
-              </motion.h1>
+              </Title>
             ) : (
-              <motion.h2 variants={item} className="text-[clamp(44px,min(7vw,11.5svh),104px)] uppercase leading-[0.95] tracking-[0.02em] text-ivory">
+              <Title variants={item} className="text-[clamp(44px,min(7vw,11.5svh),104px)] uppercase leading-[0.95] tracking-[0.02em] text-ivory">
                 {tr(slide.title, locale)}
-              </motion.h2>
+              </Title>
             )}
             {!isBrand && (
               <motion.p variants={item} className="mt-6 max-w-xl text-[16px] font-light leading-7 text-silver">

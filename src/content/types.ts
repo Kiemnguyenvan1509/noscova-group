@@ -3,6 +3,11 @@
 
 export type L = { en: string; vi: string };
 
+/** Optional Google/Facebook texts typed in the admin; empty = use the title, short text and cover photo. */
+export type Seo = { title: L; description: L; image: L };
+
+export type Partner = { name: string; website?: string; logo?: string };
+
 export type Business = {
   slug: string;
   index: string;
@@ -13,6 +18,7 @@ export type Business = {
   /** Optional disclaimer shown on the business and its product pages. */
   notice?: L;
   image: string;
+  seo?: Seo;
 };
 
 export type Product = {
@@ -27,6 +33,7 @@ export type Product = {
   /** Extra photos shown after the cover in the product slider. */
   gallery?: string[];
   featured?: boolean;
+  seo?: Seo;
 };
 
 export type Service = { icon: "consult" | "train" | "shield" | "truck"; title: L; text: L };
@@ -51,6 +58,7 @@ export type Post = {
   content?: { en?: unknown; vi?: unknown };
   image: string;
   featured?: boolean;
+  seo?: Seo;
 };
 
 export type Settings = {
@@ -59,7 +67,7 @@ export type Settings = {
   address: L;
   hours: L;
   social: { label: string; name: string; href: string }[];
-  heroSlides: { image: string; eyebrow: L; title: L; text: L }[];
+  heroSlides: { image: string; eyebrow: L; title: L; text: L; hasLogo: boolean }[];
   stats: { value: number; suffix: string; label: L }[];
   testimonial: { quote: L; author: string; role: L };
   /** Analytics IDs — only loaded after the visitor accepts analytics cookies. */

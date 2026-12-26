@@ -19,9 +19,10 @@ export const site = {
   ],
 };
 
-export const heroSlides: { image: string; eyebrow: L; title: L; text: L }[] = [
+export const heroSlides: { image: string; eyebrow: L; title: L; text: L; hasLogo?: boolean }[] = [
   {
-    // Slide 1 is the brand slide: the logo wall stays clear, only this line shows.
+    // The photo shows the logo: it stays clear, only the title appears, in small letters.
+    hasLogo: true,
     image: "/images/hero-wall.webp",
     eyebrow: { en: "Noscova Group", vi: "Noscova Group" },
     title: { en: "Health · Industry · Beauty — Worldwide", vi: "Sức khoẻ · Công nghiệp · Làm đẹp — Vươn tầm quốc tế" },

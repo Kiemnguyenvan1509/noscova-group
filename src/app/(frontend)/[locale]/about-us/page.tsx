@@ -74,8 +74,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="container-x">
             <SectionHeader eyebrow={tr(journey.eyebrow, locale)} title={tr(journey.title, locale)} />
             <Stagger className="mt-20 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-              {milestones.map((m) => (
-                <RevealItem key={m.year} className="relative pr-8 pt-10">
+              {milestones.map((m, n) => (
+                <RevealItem key={n} className="relative pr-8 pt-10">
                   <span className="absolute -top-[6px] left-0 h-[11px] w-[11px] rounded-full bg-gold shadow-[0_0_20px_4px_rgba(205,190,163,.35)]" />
                   <p className="font-display text-[56px] leading-none text-gold">{m.year}</p>
                   <p className="mt-4 max-w-[240px] text-[15px] leading-7 text-silver">{tr(m.text, locale)}</p>
