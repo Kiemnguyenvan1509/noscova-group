@@ -209,14 +209,14 @@ export async function uploadImageAction(formData: FormData): Promise<ActionResul
 
 /* ───────── site settings ───────── */
 export async function saveSettingsAction(value: FormValue, slug: string = "site-settings"): Promise<ActionResult> {
-  await requireRole("admin");
   const def = GLOBALS[slug];
+  await (def?.staff ? requireAdmin() : requireRole("admin"));
   if (!def) return { ok: false, error: "Không tìm thấy trang cần lưu" };
   try {
     const errors = validate(def.sections, value);
     if (Object.keys(errors).length) return { ok: false, error: CHECK, fieldErrors: errors };
     const payload = await getPayloadClient();
-    const gslug = slug as "site-settings" | "legal";
+    const gslug = slug as "site-settings" | "about" | "legal";
     const before = await getSettingsDoc(slug);
     const saved = (await payload.updateGlobal({ slug: gslug, locale: "en", data: formToData(def.sections, value, "en", before), overrideAccess: true })) as Doc;
     await payload.updateGlobal({ slug: gslug, locale: "vi", data: formToData(def.sections, value, "vi", saved), overrideAccess: true });

@@ -312,7 +312,13 @@ export const COLLECTIONS: CollectionDef[] = [
   },
 ];
 
-type GlobalDef = { slug: string; title: string; description: string; sections: SectionDef[] };
+type GlobalDef = {
+  slug: string; title: string; description: string; sections: SectionDef[];
+  /** editors may change it too (default: only the "admin" role) */
+  staff?: boolean;
+  /** page on the website, for the "Xem trên web" button */
+  previewPath?: string;
+};
 
 export const SETTINGS: GlobalDef = {
   slug: "site-settings",
@@ -355,18 +361,6 @@ export const SETTINGS: GlobalDef = {
       }],
     },
     {
-      title: "Tầm nhìn · Sứ mệnh · Giá trị",
-      description: "3 thẻ ở trang Về chúng tôi.",
-      fields: [{
-        name: "values", label: "Thẻ", type: "repeater", itemLabel: "thẻ",
-        fields: [
-          { name: "numeral", label: "Số La Mã", type: "text", required: true, placeholder: "I", half: true },
-          { name: "title", label: "Tiêu đề", type: "text", localized: true, required: true, half: true },
-          { name: "text", label: "Nội dung", type: "textarea", localized: true, required: true },
-        ],
-      }],
-    },
-    {
       title: "Lời chứng thực",
       description: "Trích dẫn lớn ở trang Dự án & Đối tác.",
       fields: [
@@ -393,6 +387,84 @@ export const SETTINGS: GlobalDef = {
         { name: "contactRecipients", label: "Email nhận liên hệ", type: "text", hint: "Nhiều email cách nhau bằng dấu phẩy." },
         { name: "ga4Id", label: "Mã Google Analytics (GA4)", type: "text", placeholder: "G-XXXXXXX", half: true },
         { name: "gtmId", label: "Mã Google Tag Manager", type: "text", placeholder: "GTM-XXXXXX", half: true },
+      ],
+    },
+  ],
+};
+
+const eyebrow = (group: string): FieldDef => ({ name: `${group}.eyebrow`, label: "Dòng nhỏ phía trên", type: "text", localized: true, maxLength: 60 });
+const heading = (group: string, hint?: string): FieldDef => ({ name: `${group}.title`, label: "Tiêu đề", type: "textarea", localized: true, required: true, maxLength: 120, hint });
+const TWO_LINES = "Xuống dòng (Enter) để tách tiêu đề thành 2 dòng.";
+
+export const ABOUT: GlobalDef = {
+  slug: "about",
+  title: "Trang Về chúng tôi",
+  description: "Toàn bộ chữ và ảnh của trang Về chúng tôi, xếp theo đúng thứ tự trên website.",
+  staff: true,
+  previewPath: "/about-us",
+  sections: [
+    {
+      title: "1. Đầu trang",
+      description: "Phần khách thấy đầu tiên khi mở trang.",
+      fields: [
+        eyebrow("hero"),
+        heading("hero", TWO_LINES),
+        { name: "hero.text", label: "Đoạn giới thiệu", type: "textarea", localized: true, maxLength: 300 },
+        { name: "hero.image", label: "Ảnh ngang dưới tiêu đề", type: "image", aspect: "aspect-[21/9]", aspectLabel: "Tỉ lệ 21:9 (ngang, dài)", idealPx: [2400, 1030], minPx: [1400, 600], hint: "Bỏ ảnh đã tải lên thì website dùng ảnh mặc định." },
+      ],
+    },
+    {
+      title: "2. Câu chuyện",
+      description: "Ảnh bên trái, chữ và số liệu bên phải.",
+      fields: [
+        eyebrow("story"),
+        heading("story"),
+        { name: "story.text", label: "Nội dung câu chuyện", type: "textarea", localized: true, maxLength: 900 },
+        { name: "story.image", label: "Ảnh dọc", type: "image", aspect: "aspect-[4/5]", aspectLabel: "Tỉ lệ 4:5 (dọc)", idealPx: [1600, 2000], minPx: [900, 1125], hint: "Bỏ ảnh đã tải lên thì website dùng ảnh mặc định." },
+        {
+          name: "story.stats", label: "Số liệu", type: "repeater", itemLabel: "số liệu",
+          fields: [
+            { name: "value", label: "Giá trị", type: "number", required: true, half: true },
+            { name: "suffix", label: "Hậu tố", type: "text", placeholder: "+ hoặc K+", half: true },
+            { name: "label", label: "Nhãn", type: "text", localized: true, required: true },
+          ],
+        },
+      ],
+    },
+    {
+      title: "3. Tầm nhìn · Sứ mệnh · Giá trị",
+      description: "Tiêu đề và các thẻ bên dưới. Đẹp nhất khi có 3 thẻ.",
+      fields: [
+        eyebrow("vision"),
+        heading("vision"),
+        {
+          name: "values", label: "Thẻ", type: "repeater", itemLabel: "thẻ",
+          fields: [
+            { name: "numeral", label: "Số La Mã", type: "text", required: true, placeholder: "I", half: true },
+            { name: "title", label: "Tiêu đề", type: "text", localized: true, required: true, half: true },
+            { name: "text", label: "Nội dung", type: "textarea", localized: true, required: true },
+          ],
+        },
+      ],
+    },
+    {
+      title: "4. Cột mốc",
+      description: "Chỉ sửa tiêu đề ở đây. Thêm hoặc sửa từng năm ở mục “Cột mốc” trong menu.",
+      fields: [eyebrow("journey"), heading("journey")],
+    },
+    {
+      title: "5. Ban lãnh đạo",
+      description: "Chỉ sửa tiêu đề ở đây. Ảnh, tên và chức vụ sửa ở mục “Ban lãnh đạo” trong menu.",
+      fields: [eyebrow("team"), heading("team"), { name: "team.text", label: "Mô tả", type: "textarea", localized: true, maxLength: 300, hint: "Để trống cả hai ngôn ngữ thì không hiện." }],
+    },
+    {
+      title: "6. Lời mời cuối trang",
+      description: "Khối lớn cuối trang, nút bấm dẫn tới trang Liên hệ.",
+      fields: [
+        eyebrow("cta"),
+        heading("cta", TWO_LINES),
+        { name: "cta.text", label: "Mô tả", type: "textarea", localized: true, maxLength: 300 },
+        { name: "cta.button", label: "Chữ trên nút", type: "text", localized: true, required: true, maxLength: 30, half: true },
       ],
     },
   ],
@@ -426,7 +498,7 @@ export const LEGAL: GlobalDef = {
 };
 
 /** Single-document pages edited with the same form engine. */
-export const GLOBALS: Record<string, GlobalDef> = { [SETTINGS.slug]: SETTINGS, [LEGAL.slug]: LEGAL };
+export const GLOBALS: Record<string, GlobalDef> = { [SETTINGS.slug]: SETTINGS, [ABOUT.slug]: ABOUT, [LEGAL.slug]: LEGAL };
 
 export const findCollection = (key: string) => COLLECTIONS.find((c) => c.key === key);
 export const findCollectionBySlug = (slug: string) => COLLECTIONS.find((c) => c.slug === slug);

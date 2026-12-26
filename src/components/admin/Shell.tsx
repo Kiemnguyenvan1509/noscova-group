@@ -60,6 +60,7 @@ export function Shell({ user, inboxCount, children }: { user: { name: string; ro
       { href: "/admin/du-an", label: "Dự án", icon: "briefcase" },
     ] },
     { title: "Nội dung trang", items: [
+      { href: "/admin/ve-chung-toi", label: "Trang Về chúng tôi", icon: "globe" },
       { href: "/admin/linh-vuc", label: "Lĩnh vực kinh doanh", icon: "layers" },
       { href: "/admin/dich-vu", label: "Dịch vụ", icon: "wrench" },
       { href: "/admin/doi-tac", label: "Đối tác", icon: "handshake" },

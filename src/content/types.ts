@@ -62,10 +62,21 @@ export type Settings = {
   heroSlides: { image: string; eyebrow: L; title: L; text: L }[];
   stats: { value: number; suffix: string; label: L }[];
   testimonial: { quote: L; author: string; role: L };
-  values: { n: string; title: L; text: L }[];
   /** Analytics IDs — only loaded after the visitor accepts analytics cookies. */
   ga4Id?: string;
   gtmId?: string;
+};
+
+type Head = { eyebrow: L; title: L };
+/** "About us" page, edited in /admin/ve-chung-toi. */
+export type AboutContent = {
+  hero: Head & { text: L; image: string };
+  story: Head & { text: L; image: string; stats: { value: number; suffix: string; label: L }[] };
+  vision: Head;
+  values: { n: string; title: L; text: L }[];
+  journey: Head;
+  team: Head & { text: L };
+  cta: Head & { text: L; button: L };
 };
 
 export type Leader = { name: string; role: L; image: string };

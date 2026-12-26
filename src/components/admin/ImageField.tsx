@@ -91,7 +91,7 @@ export function ImageField({
         <button type="button" className="admin-btn admin-btn-ghost" onClick={() => input.current?.click()} disabled={busy}>
           {busy ? "Đang tải ảnh…" : value ? "Đổi ảnh" : "Chọn ảnh"}
         </button>
-        {removable && value && !busy && (
+        {removable && value?.id && !busy && (
           <button type="button" className="admin-btn admin-btn-danger" onClick={() => onChange(null)}>Xoá ảnh</button>
         )}
       </div>

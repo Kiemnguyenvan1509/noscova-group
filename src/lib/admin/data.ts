@@ -1,10 +1,12 @@
 import "server-only";
-import { getPayloadClient } from "@/lib/cms";
+import { getAbout, getPayloadClient } from "@/lib/cms";
+import { aboutDefaults } from "@/content/about";
+import type { AboutContent } from "@/content/types";
 import { COLLECTIONS, GLOBALS, type CollectionDef, type FieldDef, type SectionDef } from "./schema";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Doc = Record<string, any>;
-type Img = { id: number | string; url: string; width?: number; height?: number } | null;
+type Img = { id: number | string | null; url: string; width?: number; height?: number } | null;
 export type FormValue = Record<string, unknown>;
 
 /* ───────── helpers ───────── */
@@ -204,7 +206,23 @@ export async function relationOptions(slug: string) {
 export async function getSettingsDoc(slug: string = "site-settings") {
   if (!GLOBALS[slug]) throw new Error(`Unknown global ${slug}`);
   const payload = await getPayloadClient();
-  return (await payload.findGlobal({ slug: slug as "site-settings" | "legal", locale: "all", depth: 1, overrideAccess: true })) as Doc;
+  const doc = (await payload.findGlobal({ slug: slug as "site-settings" | "about" | "legal", locale: "all", depth: 1, overrideAccess: true })) as Doc;
+  return slug === "about" ? withAboutDefaults(doc, (await getAbout()).values) : doc;
+}
+
+/** First visit: show the text that is on the website now. Later: only stand in for photos that were never uploaded. */
+function withAboutDefaults(doc: Doc, values: AboutContent["values"]): Doc {
+  const pic = (url: string) => ({ id: null, url });
+  const { hero, story, ...rest } = aboutDefaults;
+  if (!isLoc(doc.hero?.title) || !(doc.hero.title.en || doc.hero.title.vi)) {
+    return {
+      ...rest,
+      hero: { ...hero, image: pic(hero.image) },
+      story: { ...story, image: pic(story.image) },
+      values: values.map(({ n, ...v }) => ({ numeral: n, ...v })),
+    };
+  }
+  return { ...doc, hero: { ...doc.hero, image: doc.hero.image ?? pic(hero.image) }, story: { ...doc.story, image: doc.story?.image ?? pic(story.image) } };
 }
 
 export async function counts() {
@@ -229,7 +247,7 @@ export async function cleanupMedia(ids: (number | string)[]) {
   const posts = await payload.find({ collection: "posts", locale: "all", depth: 0, limit: 500, trash: true, draft: true, overrideAccess: true });
   const legal = await payload.findGlobal({ slug: "legal", locale: "all", depth: 0, overrideAccess: true }).catch(() => ({})) as Doc;
   const bodies = JSON.stringify([...(posts.docs as Doc[]).map((p) => p.content), legal.privacy, legal.terms]);
-  const settings = JSON.stringify(await payload.findGlobal({ slug: "site-settings", locale: "all", depth: 0, overrideAccess: true }));
+  const settings = JSON.stringify(await Promise.all((["site-settings", "about"] as const).map((slug) => payload.findGlobal({ slug, locale: "all", depth: 0, overrideAccess: true }))));
   for (const id of ids) {
     try {
       let used = false;
@@ -260,7 +278,7 @@ export async function cleanupMedia(ids: (number | string)[]) {
 export const imageIdsOf = (sections: SectionDef[], doc: Doc | null): (number | string)[] => {
   if (!doc) return [];
   const ids: (number | string)[] = [];
-  const add = (v: unknown) => { const i = toImg(v); if (i) ids.push(i.id); else if (typeof v === "number") ids.push(v); };
+  const add = (v: unknown) => { const i = toImg(v); if (i?.id != null) ids.push(i.id); else if (typeof v === "number") ids.push(v); };
   for (const f of allFields(sections)) {
     if (f.type === "gallery") { (getPath(doc, f.name) as unknown[] ?? []).forEach(add); continue; }
     if (f.type !== "image") continue;

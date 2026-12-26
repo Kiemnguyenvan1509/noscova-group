@@ -107,10 +107,12 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'vi') | ('en' | 'vi')[];
   globals: {
     'site-settings': SiteSetting;
+    about: About;
     legal: Legal;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
     legal: LegalSelect<false> | LegalSelect<true>;
   };
   locale: 'en' | 'vi';
@@ -941,6 +943,62 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  hero?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    text?: string | null;
+    image?: (number | null) | Media;
+  };
+  story?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    text?: string | null;
+    image?: (number | null) | Media;
+    stats?:
+      | {
+          value: number;
+          suffix?: string | null;
+          label?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  vision?: {
+    eyebrow?: string | null;
+    title?: string | null;
+  };
+  values?:
+    | {
+        numeral: string;
+        title?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  journey?: {
+    eyebrow?: string | null;
+    title?: string | null;
+  };
+  team?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    text?: string | null;
+  };
+  cta?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    text?: string | null;
+    button?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "legal".
  */
 export interface Legal {
@@ -1020,6 +1078,74 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   contactRecipients?: T;
   ga4Id?: T;
   gtmId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        text?: T;
+        image?: T;
+      };
+  story?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        text?: T;
+        image?: T;
+        stats?:
+          | T
+          | {
+              value?: T;
+              suffix?: T;
+              label?: T;
+              id?: T;
+            };
+      };
+  vision?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+      };
+  values?:
+    | T
+    | {
+        numeral?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  journey?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+      };
+  team?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        text?: T;
+      };
+  cta?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        text?: T;
+        button?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

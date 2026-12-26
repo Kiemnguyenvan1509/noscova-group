@@ -1,7 +1,8 @@
 import { cache } from "react";
 import { getPayload } from "payload";
 import config from "@payload-config";
-import type { Business, L, Leader, Milestone, Post, Product, Project, Service, Settings } from "@/content/types";
+import { aboutDefaults } from "@/content/about";
+import type { AboutContent, Business, L, Leader, Milestone, Post, Product, Project, Service, Settings } from "@/content/types";
 
 /**
  * Data layer for the public website. Reads Payload with `locale: "all"`, so every
@@ -115,9 +116,33 @@ export const getSettings = cache(async (): Promise<Settings> => {
     heroSlides: (s.heroSlides ?? []).map((x: Doc) => ({ image: src(x.image), eyebrow: l(x.eyebrow), title: l(x.title), text: l(x.text) })),
     stats: (s.stats ?? []).map((x: Doc) => ({ value: Number(x.value ?? 0), suffix: x.suffix ?? "", label: l(x.label) })),
     testimonial: { quote: l(s.testimonial?.quote), author: s.testimonial?.author ?? "", role: l(s.testimonial?.role) },
-    values: (s.values ?? []).map((x: Doc) => ({ n: x.numeral, title: l(x.title), text: l(x.text) })),
     ga4Id: /^G-[A-Z0-9]+$/i.test(s.ga4Id ?? "") ? s.ga4Id : undefined,
     gtmId: /^GTM-[A-Z0-9]+$/i.test(s.gtmId ?? "") ? s.gtmId : undefined,
+  };
+});
+
+/** "About us" page: the saved content, or the default text while nothing has been saved yet. */
+export const getAbout = cache(async (): Promise<AboutContent> => {
+  const payload = await client();
+  const g = (await payload.findGlobal({ slug: "about", locale: "all", depth: 1 })) as Doc;
+  const cards = (rows: Doc[] = []) => rows.map((x) => ({ n: x.numeral, title: l(x.title), text: l(x.text) }));
+  if (!l(g.hero?.title).en) {
+    // the vision/mission/values cards used to be edited in the site settings
+    const s = (await payload.findGlobal({ slug: "site-settings", locale: "all", depth: 0 })) as Doc;
+    return s.values?.length ? { ...aboutDefaults, values: cards(s.values) } : aboutDefaults;
+  }
+  const head = (x: Doc = {}) => ({ eyebrow: l(x.eyebrow), title: l(x.title) });
+  return {
+    hero: { ...head(g.hero), text: l(g.hero.text), image: src(g.hero.image) || aboutDefaults.hero.image },
+    story: {
+      ...head(g.story), text: l(g.story?.text), image: src(g.story?.image) || aboutDefaults.story.image,
+      stats: (g.story?.stats ?? []).map((x: Doc) => ({ value: Number(x.value ?? 0), suffix: x.suffix ?? "", label: l(x.label) })),
+    },
+    vision: head(g.vision),
+    values: cards(g.values),
+    journey: head(g.journey),
+    team: { ...head(g.team), text: l(g.team?.text) },
+    cta: { ...head(g.cta), text: l(g.cta?.text), button: l(g.cta?.button) },
   };
 });
 

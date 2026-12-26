@@ -201,7 +201,8 @@ export function DocForm({
 
   const isNew = mode !== "settings" && !id;
   const published = status === "published";
-  const previewHref = def?.previewPath && slug && published ? `/vi${def.previewPath}/${slug}` : null;
+  const pagePath = mode === "settings" ? GLOBALS[globalSlug]?.previewPath : undefined;
+  const previewHref = pagePath ? `/vi${pagePath}` : def?.previewPath && slug && published ? `/vi${def.previewPath}/${slug}` : null;
   const lock = s.pending || !!busyAction;
 
   return (
