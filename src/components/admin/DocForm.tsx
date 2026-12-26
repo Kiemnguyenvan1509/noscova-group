@@ -48,7 +48,7 @@ function FieldInput({ f, value, onChange, lang, path, options, altText }: {
     case "image":
       return (
         <Field label={f.label + (f.localized ? ` (${LANG_LABEL[lang]})` : "")} name={path} required={f.required}>
-          <ImageField value={(v as Img) ?? null} onChange={set} name={path} aspect={f.aspect} aspectLabel={f.aspectLabel} removable={!f.required} alt={altText} />
+          <ImageField value={(v as Img) ?? null} onChange={set} name={path} aspect={f.aspect} aspectLabel={f.aspectLabel} idealPx={f.idealPx} minPx={f.minPx} removable={!f.required} alt={altText} />
           {f.hint && <span className="admin-hint">{f.hint}</span>}
         </Field>
       );

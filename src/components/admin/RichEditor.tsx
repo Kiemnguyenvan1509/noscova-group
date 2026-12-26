@@ -4,7 +4,7 @@ import { useEditor, EditorContent, useEditorState, type Editor } from "@tiptap/r
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import { useRef, useState } from "react";
-import { uploadFile } from "./ImageField";
+import { MIN_SIDE, SmallImageNote, isShort, uploadFile, type Img } from "./ImageField";
 import { Spinner } from "./ui";
 
 type Doc = Record<string, unknown> | null;
@@ -30,6 +30,7 @@ export function RichEditor({ value, onChange, placeholderAlt }: { value: Doc; on
   const replaceRef = useRef(false);
   const [uploading, setUploading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [smallPics, setSmallPics] = useState<Record<string, NonNullable<Img>>>({}); // small photos added in this session
   const [linkOpen, setLinkOpen] = useState(false);
   const [linkUrl, setLinkUrl] = useState("");
 
@@ -65,6 +66,7 @@ export function RichEditor({ value, onChange, placeholderAlt }: { value: Doc; on
     setErr(null);
     try {
       const img = await uploadFile(file, placeholderAlt);
+      if (isShort(img)) setSmallPics((m) => ({ ...m, [img.url]: img }));
       if (replaceRef.current && editor.isActive("image")) {
         const { title, alt } = editor.getAttributes("image");
         editor.chain().updateAttributes("image", { src: img.url, title, alt }).run();
@@ -93,6 +95,9 @@ export function RichEditor({ value, onChange, placeholderAlt }: { value: Doc; on
     }
     setLinkOpen(false);
   }
+
+  const body = JSON.stringify(value ?? "");
+  const small = Object.values(smallPics).filter((i) => body.includes(`"${i.url}"`));
 
   if (!editor) return <div className="admin-input min-h-72" />;
 
@@ -143,6 +148,10 @@ export function RichEditor({ value, onChange, placeholderAlt }: { value: Doc; on
           {s.external && <span className="admin-error w-full">Ảnh này dán từ trang khác và sẽ không hiện trên website — bấm “Đổi ảnh” để tải ảnh lên.</span>}
         </div>
       )}
+
+      {small.map((i) => (
+        <div key={i.id} className="border-b border-admin-border p-2"><SmallImageNote img={i} need={`${MIN_SIDE} px (cạnh dài)`} /></div>
+      ))}
 
       <EditorContent editor={editor} />
       <input ref={fileRef} type="file" accept="image/*" className="sr-only" onChange={(e) => onPick(e.target.files)} aria-label="Chọn ảnh chèn vào bài" />

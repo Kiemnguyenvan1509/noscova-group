@@ -182,7 +182,7 @@ export async function deleteForeverAction(slug: string, id: string): Promise<Act
 }
 
 /* ───────── media upload ───────── */
-export async function uploadImageAction(formData: FormData): Promise<ActionResult<{ id: number | string; url: string }>> {
+export async function uploadImageAction(formData: FormData): Promise<ActionResult<{ id: number | string; url: string; width?: number; height?: number }>> {
   await requireAdmin();
   const file = formData.get("file");
   const alt = String(formData.get("alt") ?? "").trim() || "Ảnh NOSCOVA";
@@ -200,7 +200,7 @@ export async function uploadImageAction(formData: FormData): Promise<ActionResul
     })) as Doc;
     await payload.update({ collection: "media", id: media.id, locale: "vi", data: { alt }, overrideAccess: true });
     const url = media.sizes?.card?.url || media.url;
-    return { ok: true, data: { id: media.id, url: new URL(url, "http://local").pathname } };
+    return { ok: true, data: { id: media.id, url: new URL(url, "http://local").pathname, width: media.width ?? undefined, height: media.height ?? undefined } };
   } catch (e) {
     console.error("[admin] upload failed", e);
     return { ok: false, error: "Không tải được ảnh lên — thử ảnh khác hoặc thử lại sau" };

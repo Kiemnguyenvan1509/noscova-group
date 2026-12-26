@@ -4,7 +4,7 @@ import { COLLECTIONS, GLOBALS, type CollectionDef, type FieldDef, type SectionDe
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Doc = Record<string, any>;
-type Img = { id: number | string; url: string } | null;
+type Img = { id: number | string; url: string; width?: number; height?: number } | null;
 export type FormValue = Record<string, unknown>;
 
 /* ───────── helpers ───────── */
@@ -20,7 +20,7 @@ export const relUrl = (u: unknown) => {
   if (!s) return "";
   try { return new URL(s, "http://local").pathname; } catch { return s; }
 };
-const toImg = (m: unknown): Img => (m && typeof m === "object" && "id" in m ? { id: (m as Doc).id, url: relUrl((m as Doc).sizes?.card?.url || (m as Doc).url) } : null);
+const toImg = (m: unknown): Img => (m && typeof m === "object" && "id" in m ? { id: (m as Doc).id, url: relUrl((m as Doc).sizes?.card?.url || (m as Doc).url), width: (m as Doc).width ?? undefined, height: (m as Doc).height ?? undefined } : null);
 const isLoc = (v: unknown): v is { en?: unknown; vi?: unknown } => !!v && typeof v === "object" && !Array.isArray(v) && ("en" in (v as Doc) || "vi" in (v as Doc));
 const loc = (v: unknown) => (isLoc(v) ? { en: v.en ?? null, vi: v.vi ?? null } : { en: v ?? null, vi: v ?? null });
 

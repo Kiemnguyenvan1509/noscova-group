@@ -21,6 +21,9 @@ export type FieldDef = {
   /** image preview ratio as shown on the website */
   aspect?: string;
   aspectLabel?: string;
+  /** image pixels [width, height]: what to ask for, and below which the site has to stretch it */
+  idealPx?: [number, number];
+  minPx?: [number, number];
   fields?: FieldDef[]; // repeater rows
   itemLabel?: string; // repeater: "Thông số"
   half?: boolean; // two per row on desktop
@@ -55,7 +58,7 @@ const seoSection: SectionDef = {
   fields: [
     { name: "meta.title", label: "Tiêu đề trên Google", type: "text", localized: true, maxLength: 60, placeholder: "Ví dụ: Máy oxy cao áp HPO · NOSCOVA GROUP" },
     { name: "meta.description", label: "Mô tả trên Google", type: "textarea", localized: true, maxLength: 160 },
-    { name: "meta.image", label: "Ảnh khi chia sẻ Facebook/Zalo", type: "image", localized: true, aspect: "aspect-[1200/630]", aspectLabel: "Tỉ lệ 1200×630", hint: "Để trống sẽ dùng ảnh đại diện." },
+    { name: "meta.image", label: "Ảnh khi chia sẻ Facebook/Zalo", type: "image", localized: true, aspect: "aspect-[1200/630]", aspectLabel: "Tỉ lệ 1.91:1", idealPx: [1200, 630], minPx: [1200, 630], hint: "Để trống sẽ dùng ảnh đại diện." },
   ],
 };
 
@@ -89,7 +92,7 @@ export const COLLECTIONS: CollectionDef[] = [
         title: "Ảnh",
         description: "Ảnh đại diện hiện trên thẻ sản phẩm và là ảnh đầu tiên của khung trượt. Thư viện ảnh là các ảnh tiếp theo khách vuốt để xem.",
         fields: [
-          { name: "image", label: "Ảnh đại diện (ảnh 1)", type: "image", required: true, aspect: "aspect-square", aspectLabel: "Tỉ lệ 1:1 (vuông)" },
+          { name: "image", label: "Ảnh đại diện (ảnh 1)", type: "image", required: true, aspect: "aspect-square", aspectLabel: "Tỉ lệ 1:1 (vuông)", idealPx: [2000, 2000], minPx: [1000, 1000] },
           { name: "gallery", label: "Thư viện ảnh (ảnh 2, 3, …)", type: "gallery", hint: "Ảnh góc khác, chi tiết, ảnh lắp đặt thực tế. Dùng ← → để đổi thứ tự." },
         ],
       },
@@ -151,7 +154,7 @@ export const COLLECTIONS: CollectionDef[] = [
           { name: "publishedAt", label: "Ngày đăng", type: "date", required: true, half: true },
         ],
       },
-      { title: "Ảnh bìa", fields: [{ name: "image", label: "Ảnh bìa", type: "image", required: true, aspect: "aspect-[16/10]", aspectLabel: "Tỉ lệ 16:10 (ngang)" }] },
+      { title: "Ảnh bìa", fields: [{ name: "image", label: "Ảnh bìa", type: "image", required: true, aspect: "aspect-[16/10]", aspectLabel: "Tỉ lệ 16:10 (ngang)", idealPx: [2000, 1250], minPx: [1200, 750] }] },
       { title: "Nội dung", description: "Soạn như Word: chọn chữ rồi bấm nút trên thanh công cụ.", fields: [{ name: "content", label: "Nội dung bài", type: "richtext", localized: true }] },
       {
         title: "Hiển thị",
@@ -186,7 +189,7 @@ export const COLLECTIONS: CollectionDef[] = [
           { name: "description", label: "Mô tả chi tiết", type: "textarea", localized: true, required: true },
         ],
       },
-      { title: "Ảnh", fields: [{ name: "image", label: "Ảnh lĩnh vực", type: "image", required: true, aspect: "aspect-[5/4]", aspectLabel: "Tỉ lệ 5:4" }] },
+      { title: "Ảnh", fields: [{ name: "image", label: "Ảnh lĩnh vực", type: "image", required: true, aspect: "aspect-[5/4]", aspectLabel: "Tỉ lệ 5:4", idealPx: [2000, 1600], minPx: [1250, 1000] }] },
       {
         title: "Năng lực",
         description: "3 dòng ngắn hiển thị dạng gạch đầu dòng.",
@@ -246,7 +249,7 @@ export const COLLECTIONS: CollectionDef[] = [
           orderField,
         ],
       },
-      { title: "Ảnh", fields: [{ name: "image", label: "Ảnh dự án", type: "image", required: true, aspect: "aspect-[4/3]", aspectLabel: "Tỉ lệ 4:3" }] },
+      { title: "Ảnh", fields: [{ name: "image", label: "Ảnh dự án", type: "image", required: true, aspect: "aspect-[4/3]", aspectLabel: "Tỉ lệ 4:3", idealPx: [2000, 1500], minPx: [1200, 900] }] },
     ],
   },
   {
@@ -285,7 +288,7 @@ export const COLLECTIONS: CollectionDef[] = [
         { name: "name", label: "Họ tên", type: "text", required: true },
         { name: "role", label: "Chức vụ", type: "text", localized: true, required: true, half: true },
         orderField,
-        { name: "photo", label: "Ảnh chân dung", type: "image", required: true, aspect: "aspect-[3/4]", aspectLabel: "Tỉ lệ 3:4 (dọc)" },
+        { name: "photo", label: "Ảnh chân dung", type: "image", required: true, aspect: "aspect-[3/4]", aspectLabel: "Tỉ lệ 3:4 (dọc)", idealPx: [1200, 1600], minPx: [750, 1000] },
       ],
     }],
   },
@@ -332,7 +335,7 @@ export const SETTINGS: GlobalDef = {
       fields: [{
         name: "heroSlides", label: "Slide", type: "repeater", itemLabel: "slide",
         fields: [
-          { name: "image", label: "Ảnh nền", type: "image", required: true, aspect: "aspect-[16/9]", aspectLabel: "Tỉ lệ 16:9, tối thiểu 1920px" },
+          { name: "image", label: "Ảnh nền", type: "image", required: true, aspect: "aspect-[16/9]", aspectLabel: "Tỉ lệ 16:9", idealPx: [2560, 1440], minPx: [1920, 1080] },
           { name: "eyebrow", label: "Dòng nhỏ phía trên", type: "text", localized: true, half: true },
           { name: "title", label: "Tiêu đề", type: "text", localized: true, required: true, half: true },
           { name: "text", label: "Mô tả", type: "textarea", localized: true },

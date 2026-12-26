@@ -4,7 +4,23 @@ import { useRef, useState } from "react";
 import { uploadImageAction } from "@/lib/admin/actions";
 import { Spinner, useFieldError } from "./ui";
 
-export type Img = { id: number | string; url: string } | null;
+export type Img = { id: number | string; url: string; width?: number; height?: number } | null;
+export type Px = [number, number];
+const px = ([w, h]: Px) => `${w} × ${h} px`;
+
+/** Longest side below which a free-shape photo (gallery, article) looks blurry on the site. */
+export const MIN_SIDE = 1000;
+export const isShort = (img: Img) => !!img?.width && !!img.height && Math.max(img.width, img.height) < MIN_SIDE;
+
+/** Yellow note: the photo can still be saved, but the site will stretch it. */
+export function SmallImageNote({ img, need }: { img: NonNullable<Img>; need: string }) {
+  return (
+    <div role="status" className="max-w-sm rounded-admin bg-admin-warning-soft px-3 py-2 text-[14px] leading-snug text-admin-warning">
+      <strong className="block font-semibold">Ảnh nhỏ, có thể bị mờ trên website</strong>
+      Ảnh này {px([img.width!, img.height!])}, nên dùng ảnh từ {need} trở lên. Bạn vẫn lưu được, nhưng nên đổi ảnh lớn hơn.
+    </div>
+  );
+}
 
 /** Resize in the browser before upload (phone photos 5–10 MB → ~1 MB). */
 async function shrink(file: File, maxSide = 2400): Promise<Blob> {
@@ -22,7 +38,7 @@ async function shrink(file: File, maxSide = 2400): Promise<Blob> {
   }
 }
 
-export async function uploadFile(file: File, alt: string): Promise<{ id: number | string; url: string }> {
+export async function uploadFile(file: File, alt: string): Promise<NonNullable<Img>> {
   const blob = await shrink(file);
   const fd = new FormData();
   const name = file.name.replace(/\.[^.]+$/, "") + (blob === file ? file.name.slice(file.name.lastIndexOf(".")) : ".jpg");
@@ -34,12 +50,13 @@ export async function uploadFile(file: File, alt: string): Promise<{ id: number 
 }
 
 export function ImageField({
-  value, onChange, name, aspect = "aspect-[4/3]", aspectLabel, removable = false, alt,
-}: { value: Img; onChange: (v: Img) => void; name?: string; aspect?: string; aspectLabel?: string; removable?: boolean; alt: string }) {
+  value, onChange, name, aspect = "aspect-[4/3]", aspectLabel, idealPx, minPx, removable = false, alt,
+}: { value: Img; onChange: (v: Img) => void; name?: string; aspect?: string; aspectLabel?: string; idealPx?: Px; minPx?: Px; removable?: boolean; alt: string }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const fieldError = useFieldError(name);
+  const small = !!minPx && !!value?.width && !!value.height && (value.width < minPx[0] || value.height < minPx[1]);
 
   async function pick(files: FileList | null) {
     const file = files?.[0];
@@ -67,7 +84,8 @@ export function ImageField({
         )}
         {busy && <div className="absolute inset-0 grid place-items-center bg-white/70"><Spinner className="size-6" /></div>}
       </div>
-      {aspectLabel && <span className="admin-hint">Khuyên dùng: {aspectLabel}. Ảnh lớn sẽ tự thu nhỏ khi tải lên.</span>}
+      {small && !busy && <SmallImageNote img={value!} need={px(minPx!)} />}
+      {aspectLabel && <span className="admin-hint">Khuyên dùng: {aspectLabel}{idealPx && `, khoảng ${px(idealPx)}`}. Ảnh lớn sẽ tự thu nhỏ khi tải lên.</span>}
       <input ref={input} type="file" accept="image/*" className="sr-only" onChange={(e) => pick(e.target.files)} aria-label="Chọn ảnh" />
       <div className="flex flex-wrap gap-2">
         <button type="button" className="admin-btn admin-btn-ghost" onClick={() => input.current?.click()} disabled={busy}>

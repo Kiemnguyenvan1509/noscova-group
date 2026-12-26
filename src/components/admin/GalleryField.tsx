@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { uploadFile, type Img } from "./ImageField";
+import { MIN_SIDE, isShort, uploadFile, type Img } from "./ImageField";
 import { useConfirm } from "./ui";
 import { AdminIcon } from "./icons";
 
@@ -57,6 +57,7 @@ export function GalleryField({ value, onChange, alt, max = 20 }: { value: Pic[];
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.url} alt="" className="absolute inset-0 size-full object-cover" />
                 <span className="absolute left-2 top-2 rounded-full bg-black/65 px-2 py-0.5 text-[12px] font-medium text-white">Ảnh {i + 2}</span>
+                {isShort(p) && <span className="admin-chip admin-chip-warning absolute bottom-2 left-2">Ảnh nhỏ · {p.width} × {p.height}</span>}
               </div>
               <div className="flex items-center justify-between gap-1 p-1.5">
                 <div className="flex gap-1">
@@ -79,12 +80,18 @@ export function GalleryField({ value, onChange, alt, max = 20 }: { value: Pic[];
           Chưa có ảnh thêm. Trang sản phẩm chỉ hiện ảnh đại diện.
         </p>
       )}
+      {list.some(isShort) && (
+        <p role="status" className="rounded-admin bg-admin-warning-soft px-3 py-2 text-[14px] leading-snug text-admin-warning">
+          <strong className="block font-semibold">Có ảnh nhỏ, có thể bị mờ trên website</strong>
+          Các ảnh có nhãn “Ảnh nhỏ” nên đổi sang ảnh có cạnh dài từ {MIN_SIDE} px trở lên. Bạn vẫn lưu được.
+        </p>
+      )}
       <input ref={input} type="file" accept="image/*" multiple className="sr-only" onChange={(e) => pick(e.target.files)} aria-label="Chọn nhiều ảnh" />
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" className="admin-btn admin-btn-ghost" onClick={() => input.current?.click()} disabled={!!progress || list.length >= max}>
           {progress ? `Đang tải ${progress.done + (progress.done < progress.total ? 1 : 0)}/${progress.total}…` : <><AdminIcon name="plus" className="size-4" /> Thêm ảnh</>}
         </button>
-        <span className="admin-hint">{list.length}/{max} ảnh · chọn được nhiều ảnh cùng lúc</span>
+        <span className="admin-hint">{list.length}/{max} ảnh · chọn được nhiều ảnh cùng lúc · nên dùng ảnh khoảng 2000 px</span>
       </div>
       {err && <span className="admin-error" role="alert">{err}</span>}
     </div>
