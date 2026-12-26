@@ -7,7 +7,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
 import { Link } from "@/i18n/navigation";
 import { Notice } from "@/components/sections/Notice";
-import { getBusinesses, getProducts } from "@/lib/cms";
+import { getBusinesses, getPages, getProducts } from "@/lib/cms";
 import { tr } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 import { routing } from "@/i18n/routing";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function BusinessDetail({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const [businesses, products] = await Promise.all([getBusinesses(), getProducts()]);
+  const [businesses, products, { businesses: c }] = await Promise.all([getBusinesses(), getProducts(), getPages()]);
   const b = businesses.find((x) => x.slug === slug);
   if (!b) notFound();
   const vi = locale === "vi";
@@ -44,7 +44,7 @@ export default async function BusinessDetail({ params }: { params: Promise<{ loc
       />
       <section className="py-28">
         <div className="container-x grid gap-16 lg:grid-cols-[1fr_1.2fr]">
-          <SectionHeader eyebrow={vi ? "Năng lực" : "Capabilities"} title={vi ? "Chúng tôi mang đến" : "What we deliver"} />
+          <SectionHeader eyebrow={tr(c.detail.eyebrow, locale)} title={tr(c.detail.title, locale)} />
           <Stagger className="border-t border-line">
             {b.capabilities.map((c, n) => (
               <RevealItem key={c.en} className="flex items-center gap-8 border-b border-line py-8">
@@ -59,7 +59,7 @@ export default async function BusinessDetail({ params }: { params: Promise<{ loc
       {list.length > 0 && (
         <section className="pb-28">
           <div className="container-x">
-            <SectionHeader eyebrow={vi ? "Sản phẩm tiêu biểu" : "Featured products"} title={vi ? "Danh mục trong lĩnh vực" : "In this business"} />
+            <SectionHeader eyebrow={tr(c.detail.productsEyebrow, locale)} title={tr(c.detail.productsTitle, locale)} />
             <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {list.map((p) => (
                 <Reveal key={p.slug}>
@@ -73,7 +73,7 @@ export default async function BusinessDetail({ params }: { params: Promise<{ loc
           </div>
         </section>
       )}
-      <CtaBlock eyebrow={vi ? "Tư vấn" : "Enquire"} title={vi ? "Trao đổi cùng chuyên gia." : "Talk to a specialist."} text={vi ? "Đội ngũ của chúng tôi sẽ giúp bạn tìm giải pháp phù hợp." : "Our team will help you find the right solution."} primary={vi ? "Yêu cầu báo giá" : "Request a quote"} href={{ pathname: "/contact", query: { interest: b.slug } }} />
+      <CtaBlock eyebrow={tr(c.detailCta.eyebrow, locale)} title={tr(c.detailCta.title, locale)} text={tr(c.detailCta.text, locale)} primary={tr(c.detailCta.button, locale)} href={{ pathname: "/contact", query: { interest: b.slug } }} />
     </>
   );
 }

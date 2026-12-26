@@ -5,7 +5,7 @@ import { NewsList } from "@/components/sections/NewsList";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
-import { getPosts } from "@/lib/cms";
+import { getPages, getPosts } from "@/lib/cms";
 import { formatDate, tr } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 
@@ -20,16 +20,16 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations();
   const vi = locale === "vi";
-  const posts = await getPosts();
+  const [posts, { news: c }] = await Promise.all([getPosts(), getPages()]);
   const f = posts.find((p) => p.featured) ?? posts[0];
   return (
     <>
       <PageHero
         crumbs={[{ label: vi ? "Trang chủ" : "Home", href: "/" }, { label: vi ? "Tin tức" : "News" }]}
         ghost={vi ? "TIN TỨC" : "STORIES"}
-        eyebrow={vi ? "Tin tức & Hoạt động" : "News & activities"}
-        title={vi ? "Câu chuyện từ Noscova." : "Stories from Noscova."}
-        text={vi ? "Tin công ty, ra mắt sản phẩm, sự kiện và góc nhìn từ các lĩnh vực của chúng tôi." : "Company news, product launches, events and insights from across our businesses."}
+        eyebrow={tr(c.hero.eyebrow, locale)}
+        title={tr(c.hero.title, locale)}
+        text={tr(c.hero.text, locale)}
       />
       {f && <section className="pb-24">
         <div className="container-x">
@@ -53,9 +53,9 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
       </section>
       <section className="spotlight-center border-t border-line py-28 text-center">
         <div className="container-x">
-          <p className="eyebrow mb-6">{vi ? "Cập nhật" : "Stay informed"}</p>
-          <h2 className="text-[clamp(36px,4.5vw,60px)] text-gold">{vi ? "Đăng ký nhận tin từ Noscova." : "Subscribe to Noscova insights."}</h2>
-          <div className="mt-10"><Button href="/contact" variant="outline">{vi ? "Liên hệ để đăng ký" : "Get in touch"}</Button></div>
+          <p className="eyebrow mb-6">{tr(c.cta.eyebrow, locale)}</p>
+          <h2 className="whitespace-pre-line text-[clamp(36px,4.5vw,60px)] text-gold">{tr(c.cta.title, locale)}</h2>
+          <div className="mt-10"><Button href="/contact" variant="outline">{tr(c.cta.button, locale)}</Button></div>
         </div>
       </section>
     </>

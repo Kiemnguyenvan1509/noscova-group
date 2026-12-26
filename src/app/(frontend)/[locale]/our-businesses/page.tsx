@@ -5,7 +5,7 @@ import { ParallaxImage } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { ArrowLink } from "@/components/ui/Button";
-import { getBusinesses } from "@/lib/cms";
+import { getBusinesses, getPages } from "@/lib/cms";
 import { tr, cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 
@@ -19,15 +19,15 @@ export default async function BusinessesPage({ params }: { params: Promise<{ loc
   const { locale } = await params;
   setRequestLocale(locale);
   const vi = locale === "vi";
-  const businesses = await getBusinesses();
+  const [businesses, { businesses: c }] = await Promise.all([getBusinesses(), getPages()]);
   return (
     <>
       <PageHero
         crumbs={[{ label: vi ? "Trang chủ" : "Home", href: "/" }, { label: vi ? "Lĩnh vực" : "Our Businesses" }]}
         ghost={vi ? "LĨNH VỰC" : "SECTORS"}
-        eyebrow={vi ? "Lĩnh vực kinh doanh" : "Our businesses"}
-        title={vi ? "Ba lĩnh vực.\nMột tầm nhìn." : "Three businesses.\nOne vision."}
-        text={vi ? "Công nghệ sức khoẻ, vật liệu công nghiệp và làm đẹp — thống nhất bởi chất lượng được kiểm chứng và chuẩn mực dịch vụ không thoả hiệp." : "Health technology, industrial materials and beauty — united by proven quality and an uncompromising standard of service."}
+        eyebrow={tr(c.hero.eyebrow, locale)}
+        title={tr(c.hero.title, locale)}
+        text={tr(c.hero.text, locale)}
       />
       {businesses.map((b, i) => (
         <section key={b.slug} className="py-16 md:py-24">
@@ -49,7 +49,7 @@ export default async function BusinessesPage({ params }: { params: Promise<{ loc
           </div>
         </section>
       ))}
-      <CtaBlock eyebrow={vi ? "Hợp tác" : "Work with us"} title={vi ? "Tìm kiếm đối tác tin cậy?" : "Looking for a trusted partner?"} text={vi ? "Trao đổi với đội ngũ kinh doanh về máy HPO, cung ứng vật liệu thép hoặc sản phẩm làm đẹp." : "Talk to our business team about HPO machines, steel supply or beauty products."} primary={vi ? "Liên hệ" : "Contact our team"} />
+      <CtaBlock eyebrow={tr(c.cta.eyebrow, locale)} title={tr(c.cta.title, locale)} text={tr(c.cta.text, locale)} primary={tr(c.cta.button, locale)} />
     </>
   );
 }

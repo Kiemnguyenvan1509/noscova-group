@@ -4,6 +4,8 @@
  * Shared by server and client — keep it free of server-only imports.
  */
 
+import { PAGE_FORMS } from "./pages";
+
 export type FieldType =
   | "text" | "textarea" | "number" | "select" | "toggle" | "image" | "gallery" | "relation" | "date" | "repeater" | "richtext" | "slug" | "email";
 
@@ -312,7 +314,7 @@ export const COLLECTIONS: CollectionDef[] = [
   },
 ];
 
-type GlobalDef = {
+export type GlobalDef = {
   slug: string; title: string; description: string; sections: SectionDef[];
   /** editors may change it too (default: only the "admin" role) */
   staff?: boolean;
@@ -498,7 +500,11 @@ export const LEGAL: GlobalDef = {
 };
 
 /** Single-document pages edited with the same form engine. */
-export const GLOBALS: Record<string, GlobalDef> = { [SETTINGS.slug]: SETTINGS, [ABOUT.slug]: ABOUT, [LEGAL.slug]: LEGAL };
+export const GLOBALS: Record<string, GlobalDef> = {
+  [SETTINGS.slug]: SETTINGS, [ABOUT.slug]: ABOUT, [LEGAL.slug]: LEGAL,
+  // several forms, one document: key = the path under /admin
+  ...Object.fromEntries(Object.entries(PAGE_FORMS).map(([k, d]) => [`trang/${k}`, d])),
+};
 
 export const findCollection = (key: string) => COLLECTIONS.find((c) => c.key === key);
 export const findCollectionBySlug = (slug: string) => COLLECTIONS.find((c) => c.slug === slug);

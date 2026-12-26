@@ -2,6 +2,7 @@ import { cache } from "react";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { aboutDefaults } from "@/content/about";
+import { overlay, pageDefaults, type PagesContent } from "@/content/pages";
 import type { AboutContent, Business, L, Leader, Milestone, Post, Product, Project, Service, Settings } from "@/content/types";
 
 /**
@@ -119,6 +120,13 @@ export const getSettings = cache(async (): Promise<Settings> => {
     ga4Id: /^G-[A-Z0-9]+$/i.test(s.ga4Id ?? "") ? s.ga4Id : undefined,
     gtmId: /^GTM-[A-Z0-9]+$/i.test(s.gtmId ?? "") ? s.gtmId : undefined,
   };
+});
+
+/** Text and photos of the other pages, edited in /admin/trang/*. */
+export const getPages = cache(async (): Promise<PagesContent> => {
+  const payload = await client();
+  const g = await payload.findGlobal({ slug: "pages", locale: "all", depth: 1 });
+  return overlay(pageDefaults, g, (v, fallback) => src(v) || fallback) as PagesContent;
 });
 
 /** "About us" page: the saved content, or the default text while nothing has been saved yet. */

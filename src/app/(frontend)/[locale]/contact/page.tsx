@@ -5,7 +5,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
 import { Icon } from "@/components/ui/Icon";
-import { getBusinesses, getSettings } from "@/lib/cms";
+import { getBusinesses, getPages, getSettings } from "@/lib/cms";
 import { tr } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 
@@ -20,7 +20,8 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const t = await getTranslations("contact");
   const vi = locale === "vi";
-  const [site, businesses] = await Promise.all([getSettings(), getBusinesses()]);
+  const [site, businesses, { contact: c }] = await Promise.all([getSettings(), getBusinesses(), getPages()]);
+  const mapUrl = /^https:\/\//.test(c.map.url) ? c.map.url : null;
   const items = [
     { icon: "pin" as const, label: t("headquarters"), value: tr(site.address, locale) },
     { icon: "phone" as const, label: t("hotline"), value: site.hotline, href: `tel:${site.hotline.replace(/[^+\d]/g, "")}` },
@@ -32,9 +33,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       <PageHero
         crumbs={[{ label: vi ? "Trang chủ" : "Home", href: "/" }, { label: vi ? "Liên hệ" : "Contact" }]}
         ghost={vi ? "LIÊN HỆ" : "CONTACT"}
-        eyebrow={vi ? "Liên hệ" : "Contact"}
-        title={vi ? "Hãy bắt đầu\ncuộc trò chuyện." : "Let’s start\na conversation."}
-        text={vi ? "Hợp tác, tư vấn sản phẩm hay truyền thông — đội ngũ của chúng tôi sẽ phản hồi trong vòng một ngày làm việc." : "Partnerships, product enquiries or media — our team will respond within one business day."}
+        eyebrow={tr(c.hero.eyebrow, locale)}
+        title={tr(c.hero.title, locale)}
+        text={tr(c.hero.text, locale)}
       />
       <section className="pb-28">
         <div className="container-x grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -60,13 +61,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       </section>
       <section className="pb-32">
         <Reveal className="container-x">
-          <div className="relative aspect-[21/8] overflow-hidden rounded-[28px] border border-line">
-            <Image src="/images/map-hcmc.webp" alt={vi ? "Bản đồ TP. Hồ Chí Minh" : "Map of Ho Chi Minh City"} fill sizes="100vw" className="object-cover opacity-80" />
+          <div className="relative aspect-[5/4] overflow-hidden md:aspect-[21/8] rounded-[28px] border border-line">
+            <Image src={c.map.image} alt={vi ? "Bản đồ TP. Hồ Chí Minh" : "Map of Ho Chi Minh City"} fill sizes="100vw" className="object-cover opacity-80" />
             <div className="absolute inset-0 grid place-items-center">
               <div className="flex flex-col items-center gap-3 rounded-[18px] border border-line bg-base/80 px-8 py-6 text-center backdrop-blur">
                 <span className="relative grid h-12 w-12 place-items-center rounded-full bg-gold text-ink"><Icon name="pin" size={20} /><span className="absolute inset-0 animate-ping rounded-full bg-gold/40" /></span>
-                <p className="font-display text-[24px] text-ivory">Noscova Group · Ho Chi Minh City</p>
-                <p className="text-[12px] text-gold-muted">{vi ? "Sẽ nhúng Google Maps (giao diện tối)" : "Google Maps (dark style) to be embedded"}</p>
+                <p className="font-display text-[24px] text-ivory">{tr(c.map.title, locale)}</p>
+                {mapUrl && <a href={mapUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-[14px] text-gold underline underline-offset-4 hover:text-gold-light">{vi ? "Xem trên Google Maps" : "Open in Google Maps"}</a>}
               </div>
             </div>
           </div>

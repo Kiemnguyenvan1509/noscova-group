@@ -5,7 +5,7 @@ import { Marquee, ProjectCard } from "@/components/sections/Cards";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
-import { getPartners, getProjects, getSettings } from "@/lib/cms";
+import { getPages, getPartners, getProjects, getSettings } from "@/lib/cms";
 import { tr } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 
@@ -20,16 +20,16 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   const vi = locale === "vi";
   const label = vi ? "Khám phá" : "Discover";
-  const [partners, projects, settings] = await Promise.all([getPartners(), getProjects(), getSettings()]);
+  const [{ projects: c }, partners, projects, settings] = await Promise.all([getPages(), getPartners(), getProjects(), getSettings()]);
   const testimonial = settings.testimonial;
   return (
     <>
       <PageHero
         crumbs={[{ label: vi ? "Trang chủ" : "Home", href: "/" }, { label: vi ? "Dự án & Đối tác" : "Projects & Partners" }]}
         ghost={vi ? "DỰ ÁN" : "PROJECTS"}
-        eyebrow={vi ? "Dự án & Đối tác" : "Projects & Partners"}
-        title={vi ? "Hợp tác kiến tạo\ndiện mạo ngành." : "Partnerships that\nshape the industry."}
-        text={vi ? "Từ không gian HPO cho tư gia đến cung ứng vật liệu cho dự án công nghiệp — một số dự án tiêu biểu cùng khách hàng và đối tác." : "From HPO suites in private homes to material supply for industrial projects — a selection of the work we do with customers and partners."}
+        eyebrow={tr(c.hero.eyebrow, locale)}
+        title={tr(c.hero.title, locale)}
+        text={tr(c.hero.text, locale)}
       />
       <section className="pb-28">
         <div className="container-x grid gap-14 md:grid-cols-2 md:gap-10">
@@ -42,7 +42,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
       </section>
       <section className="py-24">
         <div className="container-x mb-14">
-          <SectionHeader ghost="PARTNERS" eyebrow={vi ? "Đối tác" : "Our partners"} title={vi ? "Được tin chọn bởi các thương hiệu hàng đầu" : "Trusted by leading brands"} text={vi ? "Tên đối tác minh hoạ — sẽ thay bằng logo chính thức." : "Illustrative partner names — to be replaced with official logos."} />
+          <SectionHeader ghost="PARTNERS" eyebrow={tr(c.partners.eyebrow, locale)} title={tr(c.partners.title, locale)} text={tr(c.partners.text, locale)} />
         </div>
         <Marquee items={partners} />
         <div className="container-x mt-14">
@@ -60,7 +60,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           <Reveal delay={0.3}><p className="eyebrow mt-10">{testimonial.author} · {tr(testimonial.role, locale)}</p></Reveal>
         </div>
       </section>
-      <CtaBlock eyebrow={vi ? "Trở thành đối tác" : "Become a partner"} title={vi ? "Cùng tạo nên tác động." : "Let’s create impact together."} text={vi ? "Chúng tôi chào đón nhà sản xuất, doanh nghiệp và nhà phân phối cùng chung cam kết về chất lượng." : "We welcome manufacturers, businesses and distributors who share our commitment to quality."} primary={vi ? "Trở thành đối tác" : "Become a partner"} />
+      <CtaBlock eyebrow={tr(c.cta.eyebrow, locale)} title={tr(c.cta.title, locale)} text={tr(c.cta.text, locale)} primary={tr(c.cta.button, locale)} />
     </>
   );
 }

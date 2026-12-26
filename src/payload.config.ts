@@ -17,6 +17,7 @@ import { ContactSubmissions } from "./payload/collections/ContactSubmissions";
 import { SiteSettings } from "./payload/globals/SiteSettings";
 import { Legal } from "./payload/globals/Legal";
 import { About } from "./payload/globals/About";
+import { Pages } from "./payload/globals/Pages";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -39,7 +40,7 @@ export default buildConfig({
     fallback: true,
   },
   collections: [ContactSubmissions, Products, Businesses, Services, Posts, Projects, Partners, Leadership, Milestones, Media, Users],
-  globals: [SiteSettings, About, Legal],
+  globals: [SiteSettings, Pages, About, Legal],
   editor: lexicalEditor(),
   // Production: shared self-hosted Supabase Postgres, isolated in its own schema.
   // Local fallback without DATABASE_URI: a SQLite file so the CMS can run immediately.

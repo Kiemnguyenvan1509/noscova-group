@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getBusinesses, getSettings } from "@/lib/cms";
+import { getBusinesses, getPages, getSettings } from "@/lib/cms";
 import { tr } from "@/lib/utils";
 import { Reveal } from "@/components/motion/Reveal";
 import { LegalLink } from "@/components/layout/LegalModal";
@@ -10,7 +10,7 @@ import { CookieSettingsLink } from "@/components/layout/CookieConsent";
 export async function Footer() {
   const t = await getTranslations();
   const locale = await getLocale();
-  const [businesses, site] = await Promise.all([getBusinesses(), getSettings()]);
+  const [businesses, site, { footer }] = await Promise.all([getBusinesses(), getSettings(), getPages()]);
   const year = new Date().getFullYear();
   const col = "flex flex-col gap-3.5 text-[14px] text-silver";
   const a = "w-fit transition-colors duration-300 hover:text-gold";
@@ -22,8 +22,8 @@ export async function Footer() {
         <div className="grid gap-14 lg:grid-cols-[1fr_2.3fr]">
           <Reveal>
             <Image src="/images/logo.png" alt="NOSCOVA" width={168} height={48} className="h-11 w-auto" />
-            <p className="mt-7 max-w-sm text-[15px] leading-7 text-silver">{t("footer.tagline")}</p>
-            <p className="mt-5 text-[13px] text-gold-muted">{t("footer.address")}</p>
+            <p className="mt-7 max-w-sm text-[15px] leading-7 text-silver">{tr(footer.tagline, locale)}</p>
+            <p className="mt-5 text-[13px] text-gold-muted">{tr(site.address, locale)}</p>
           </Reveal>
           <Reveal delay={0.1} className="grid grid-cols-2 gap-10 sm:grid-cols-4">
             <div className={col}>

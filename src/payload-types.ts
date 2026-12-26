@@ -107,11 +107,13 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'vi') | ('en' | 'vi')[];
   globals: {
     'site-settings': SiteSetting;
+    pages: Page;
     about: About;
     legal: Legal;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
     legal: LegalSelect<false> | LegalSelect<true>;
   };
@@ -943,6 +945,160 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  home?: {
+    intro?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+    };
+    businesses?: {
+      title?: string | null;
+      text?: string | null;
+    };
+    story?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+      image?: (number | null) | Media;
+      year?: number | null;
+      yearText?: string | null;
+    };
+    products?: {
+      title?: string | null;
+    };
+    feature?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+      link?: string | null;
+      image?: (number | null) | Media;
+    };
+    services?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+    };
+    vision?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+      image?: (number | null) | Media;
+    };
+    projects?: {
+      title?: string | null;
+    };
+    partners?: {
+      title?: string | null;
+    };
+    news?: {
+      eyebrow?: string | null;
+      title?: string | null;
+    };
+    cta?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+    };
+  };
+  businesses?: {
+    hero?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+    };
+    cta?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+    };
+    detail?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      productsEyebrow?: string | null;
+      productsTitle?: string | null;
+    };
+    detailCta?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+    };
+  };
+  products?: {
+    hero?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+    };
+    services?: {
+      eyebrow?: string | null;
+      title?: string | null;
+    };
+    cta?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+    };
+  };
+  projects?: {
+    hero?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+    };
+    partners?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+    };
+    cta?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+      button?: string | null;
+    };
+  };
+  news?: {
+    hero?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+    };
+    cta?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      button?: string | null;
+    };
+  };
+  contact?: {
+    hero?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      text?: string | null;
+    };
+    map?: {
+      title?: string | null;
+      image?: (number | null) | Media;
+      url?: string | null;
+    };
+  };
+  footer?: {
+    tagline?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "about".
  */
 export interface About {
@@ -1078,6 +1234,224 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   contactRecipients?: T;
   ga4Id?: T;
   gtmId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  home?:
+    | T
+    | {
+        intro?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        businesses?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+            };
+        story?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              image?: T;
+              year?: T;
+              yearText?: T;
+            };
+        products?:
+          | T
+          | {
+              title?: T;
+            };
+        feature?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+              link?: T;
+              image?: T;
+            };
+        services?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        vision?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+              image?: T;
+            };
+        projects?:
+          | T
+          | {
+              title?: T;
+            };
+        partners?:
+          | T
+          | {
+              title?: T;
+            };
+        news?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+            };
+        cta?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+            };
+      };
+  businesses?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        cta?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+            };
+        detail?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              productsEyebrow?: T;
+              productsTitle?: T;
+            };
+        detailCta?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+            };
+      };
+  products?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        services?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+            };
+        cta?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+            };
+      };
+  projects?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        partners?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        cta?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+              button?: T;
+            };
+      };
+  news?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        cta?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              button?: T;
+            };
+      };
+  contact?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              text?: T;
+            };
+        map?:
+          | T
+          | {
+              title?: T;
+              image?: T;
+              url?: T;
+            };
+      };
+  footer?:
+    | T
+    | {
+        tagline?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

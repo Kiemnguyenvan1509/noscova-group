@@ -59,8 +59,16 @@ export function Shell({ user, inboxCount, children }: { user: { name: string; ro
       { href: "/admin/tin-tuc", label: "Tin tức", icon: "news" },
       { href: "/admin/du-an", label: "Dự án", icon: "briefcase" },
     ] },
-    { title: "Nội dung trang", items: [
+    { title: "Chữ & ảnh từng trang", items: [
+      { href: "/admin/trang/trang-chu", label: "Trang chủ", icon: "globe" },
       { href: "/admin/ve-chung-toi", label: "Trang Về chúng tôi", icon: "globe" },
+      { href: "/admin/trang/linh-vuc", label: "Trang Lĩnh vực", icon: "globe" },
+      { href: "/admin/trang/san-pham", label: "Trang Sản phẩm", icon: "globe" },
+      { href: "/admin/trang/du-an", label: "Trang Dự án", icon: "globe" },
+      { href: "/admin/trang/tin-tuc", label: "Trang Tin tức", icon: "globe" },
+      { href: "/admin/trang/lien-he", label: "Trang Liên hệ", icon: "globe" },
+    ] },
+    { title: "Danh sách khác", items: [
       { href: "/admin/linh-vuc", label: "Lĩnh vực kinh doanh", icon: "layers" },
       { href: "/admin/dich-vu", label: "Dịch vụ", icon: "wrench" },
       { href: "/admin/doi-tac", label: "Đối tác", icon: "handshake" },

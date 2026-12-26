@@ -1,12 +1,14 @@
 import "server-only";
 import { getAbout, getPayloadClient } from "@/lib/cms";
 import { aboutDefaults } from "@/content/about";
+import { overlay, pageDefaults } from "@/content/pages";
 import type { AboutContent } from "@/content/types";
 import { COLLECTIONS, GLOBALS, type CollectionDef, type FieldDef, type SectionDef } from "./schema";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Doc = Record<string, any>;
 type Img = { id: number | string | null; url: string; width?: number; height?: number } | null;
+export type GlobalSlug = "site-settings" | "about" | "pages" | "legal";
 export type FormValue = Record<string, unknown>;
 
 /* ───────── helpers ───────── */
@@ -203,10 +205,13 @@ export async function relationOptions(slug: string) {
   return (res.docs as Doc[]).map((d) => ({ value: String(d.id), label: String(d.title ?? d.name ?? d.id) }));
 }
 
-export async function getSettingsDoc(slug: string = "site-settings") {
-  if (!GLOBALS[slug]) throw new Error(`Unknown global ${slug}`);
+/** `key` = a key of GLOBALS; several forms can edit the same document. */
+export async function getSettingsDoc(key: string = "site-settings") {
+  const slug = GLOBALS[key]?.slug;
+  if (!slug) throw new Error(`Unknown global ${key}`);
   const payload = await getPayloadClient();
-  const doc = (await payload.findGlobal({ slug: slug as "site-settings" | "about" | "legal", locale: "all", depth: 1, overrideAccess: true })) as Doc;
+  const doc = (await payload.findGlobal({ slug: slug as GlobalSlug, locale: "all", depth: 1, overrideAccess: true })) as Doc;
+  if (slug === "pages") return overlay(pageDefaults, doc, (v, url) => v ?? { id: null, url }) as Doc;
   return slug === "about" ? withAboutDefaults(doc, (await getAbout()).values) : doc;
 }
 
@@ -247,7 +252,7 @@ export async function cleanupMedia(ids: (number | string)[]) {
   const posts = await payload.find({ collection: "posts", locale: "all", depth: 0, limit: 500, trash: true, draft: true, overrideAccess: true });
   const legal = await payload.findGlobal({ slug: "legal", locale: "all", depth: 0, overrideAccess: true }).catch(() => ({})) as Doc;
   const bodies = JSON.stringify([...(posts.docs as Doc[]).map((p) => p.content), legal.privacy, legal.terms]);
-  const settings = JSON.stringify(await Promise.all((["site-settings", "about"] as const).map((slug) => payload.findGlobal({ slug, locale: "all", depth: 0, overrideAccess: true }))));
+  const settings = JSON.stringify(await Promise.all((["site-settings", "about", "pages"] as const).map((slug) => payload.findGlobal({ slug, locale: "all", depth: 0, overrideAccess: true }))));
   for (const id of ids) {
     try {
       let used = false;

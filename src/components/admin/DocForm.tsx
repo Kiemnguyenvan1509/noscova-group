@@ -152,7 +152,7 @@ export function DocForm({
   collectionKey, id, initial, initialStatus, slug, options = {}, mode = "doc", globalSlug = "site-settings",
 }: {
   collectionKey?: string; id?: string | null; initial: Value; initialStatus?: string; slug?: string; options?: Record<string, Opt[]>; mode?: "doc" | "settings";
-  /** settings mode: which single-document page (site-settings, legal) */
+  /** settings mode: key of GLOBALS (site-settings, about, legal, trang/…) */
   globalSlug?: string;
 }) {
   const def = collectionKey ? findCollection(collectionKey) : undefined;
@@ -202,7 +202,7 @@ export function DocForm({
   const isNew = mode !== "settings" && !id;
   const published = status === "published";
   const pagePath = mode === "settings" ? GLOBALS[globalSlug]?.previewPath : undefined;
-  const previewHref = pagePath ? `/vi${pagePath}` : def?.previewPath && slug && published ? `/vi${def.previewPath}/${slug}` : null;
+  const previewHref = pagePath !== undefined ? `/vi${pagePath}` : def?.previewPath && slug && published ? `/vi${def.previewPath}/${slug}` : null;
   const lock = s.pending || !!busyAction;
 
   return (

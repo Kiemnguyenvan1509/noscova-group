@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getPayloadClient } from "@/lib/cms";
 import { clearTokenCookie, requireAdmin, requireRole, setTokenCookie } from "./auth";
-import { cleanupMedia, formToData, getDoc, getSettingsDoc, imageIdsOf, validate, type Doc, type FormValue } from "./data";
+import { cleanupMedia, formToData, getDoc, getSettingsDoc, imageIdsOf, validate, type Doc, type FormValue, type GlobalSlug } from "./data";
 import { COLLECTIONS, findCollection, findCollectionBySlug, GLOBALS } from "./schema";
 
 export type ActionResult<T = undefined> =
@@ -208,16 +208,16 @@ export async function uploadImageAction(formData: FormData): Promise<ActionResul
 }
 
 /* ───────── site settings ───────── */
-export async function saveSettingsAction(value: FormValue, slug: string = "site-settings"): Promise<ActionResult> {
-  const def = GLOBALS[slug];
+export async function saveSettingsAction(value: FormValue, key: string = "site-settings"): Promise<ActionResult> {
+  const def = GLOBALS[key];
   await (def?.staff ? requireAdmin() : requireRole("admin"));
   if (!def) return { ok: false, error: "Không tìm thấy trang cần lưu" };
   try {
     const errors = validate(def.sections, value);
     if (Object.keys(errors).length) return { ok: false, error: CHECK, fieldErrors: errors };
     const payload = await getPayloadClient();
-    const gslug = slug as "site-settings" | "about" | "legal";
-    const before = await getSettingsDoc(slug);
+    const gslug = def.slug as GlobalSlug;
+    const before = await getSettingsDoc(key);
     const saved = (await payload.updateGlobal({ slug: gslug, locale: "en", data: formToData(def.sections, value, "en", before), overrideAccess: true })) as Doc;
     await payload.updateGlobal({ slug: gslug, locale: "vi", data: formToData(def.sections, value, "vi", saved), overrideAccess: true });
     refreshSite();

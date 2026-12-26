@@ -26,14 +26,12 @@
     "backToTop": "Up"
   },
   "footer": {
-    "tagline": "A diversified group in HPO machines, steel materials, and peptides & skin boosters.",
     "company": "Company",
     "businesses": "Businesses",
     "explore": "Explore",
     "connect": "Connect",
     "privacy": "Privacy Policy",
-    "terms": "Terms of Use",
-    "address": "Ho Chi Minh City, Vietnam"
+    "terms": "Terms of Use"
   },
   "contact": {
     "title": "Send us a message",
