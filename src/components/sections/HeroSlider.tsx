@@ -85,7 +85,7 @@ export function HeroSlider({ slides: heroSlides, social }: { slides: Settings["h
                 {tr(slide.title, locale)}
               </motion.h1>
             ) : (
-              <motion.h2 variants={item} className="text-[clamp(44px,7vw,104px)] uppercase leading-[0.95] tracking-[0.02em] text-ivory">
+              <motion.h2 variants={item} className="text-[clamp(44px,min(7vw,11.5svh),104px)] uppercase leading-[0.95] tracking-[0.02em] text-ivory">
                 {tr(slide.title, locale)}
               </motion.h2>
             )}
