@@ -24,7 +24,7 @@ export default function LanguageGate() {
               key={code}
               href={`/${code}`}
               lang={code}
-              className="flex h-[50px] w-32 items-center justify-center rounded-full border border-gold/60 bg-base/55 text-base text-ivory transition-colors duration-500 hover:border-gold hover:bg-gold hover:text-ink sm:h-16 sm:w-[220px] sm:text-lg"
+              className="flex h-[50px] w-32 items-center justify-center rounded-full border border-gold/60 bg-base/55 text-base text-ivory gate-button sm:h-16 sm:w-[220px] sm:text-lg"
             >
               {label}
             </a>

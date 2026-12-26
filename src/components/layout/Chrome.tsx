@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useSpring, useMotionValueEvent } from "motion/react";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -55,7 +54,7 @@ export function BackToTop() {
   );
 }
 
-/** Welcome screen: logo and greeting on the spotlit wall, then the curtain lifts. */
+/** Welcome screen: greeting on the spotlit wall, then the curtain lifts. */
 export function Preloader() {
   const t = useTranslations("common");
   const [show, setShow] = useState(true);
@@ -74,23 +73,15 @@ export function Preloader() {
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
         >
-          <div className="relative flex flex-col items-center gap-7">
-            {/* Out of the flow, so the logo stays centred. nowrap is forced: .font-display sets text-wrap. */}
-            <motion.div
-              className="absolute bottom-full mb-9 whitespace-nowrap! font-display text-[clamp(19px,6vw,30px)] leading-snug text-ivory"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
-            >
-              {t("welcome")}
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 14, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 1.1, ease: EASE }}>
-              <Image src="/images/logo.png" alt="" width={260} height={75} priority className="h-auto w-[220px] sm:w-[260px]" />
-            </motion.div>
-            <div className="h-px w-40 overflow-hidden bg-line">
-              <motion.div className="h-full bg-gold" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.5, ease: EASE }} style={{ originX: 0 }} />
-            </div>
-          </div>
+          {/* nowrap is forced: .font-display sets text-wrap. */}
+          <motion.div
+            className="whitespace-nowrap! font-display text-[clamp(16px,5.4vw,44px)] leading-snug text-ivory"
+            initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 1.1, ease: EASE }}
+          >
+            {t("welcome")}
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

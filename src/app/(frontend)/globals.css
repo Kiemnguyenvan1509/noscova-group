@@ -143,6 +143,27 @@ html.lenis, html.lenis body { height: auto; }
 .animate-breathe { animation: breathe 6s ease-in-out infinite; }
 .animate-scroll-cue { animation: scroll-cue 2.2s var(--ease-in-out-soft) infinite; }
 
+/* Language buttons: the border lights up softly on hover, keyboard focus and tap */
+.gate-button {
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.45s ease, box-shadow 0.45s ease, color 0.45s ease;
+}
+@media (hover: hover) {
+  .gate-button:hover {
+    border-color: var(--color-gold-light);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgb(227 214 191 / 0.35), 0 0 22px rgb(227 214 191 / 0.3), inset 0 0 14px rgb(227 214 191 / 0.12);
+  }
+}
+.gate-button:focus-visible,
+.gate-button:active {
+  border-color: var(--color-gold-light);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgb(227 214 191 / 0.5), 0 0 28px rgb(227 214 191 / 0.42), inset 0 0 16px rgb(227 214 191 / 0.18);
+}
+.gate-button:focus-visible { outline: none; }
+.gate-button:active { transition-duration: 0.12s; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
