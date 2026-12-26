@@ -59,7 +59,7 @@ export const PAGE_FORMS: Record<string, GlobalDef> = {
       { title: "Đối tác", description: "Dòng chữ phía trên dải tên đối tác.", fields: [title("home.partners")] },
       { title: "Tin tức", description: "Hiện 3 bài mới nhất trong mục “Tin tức”.", fields: [eyebrow("home.news"), title("home.news")] },
       cta("home"),
-      { title: "Chân trang", description: "Hiện ở cuối mọi trang, dưới logo. Email và mạng xã hội sửa ở “Cài đặt website”.", fields: [{ name: "footer.tagline", label: "Câu giới thiệu ngắn", type: "textarea", localized: true, maxLength: 200, hint: "Để trống cả hai ngôn ngữ thì không hiện." }] },
+      { title: "Chân trang", description: "Hiện ở cuối mọi trang, phía trên các cột link. Email và mạng xã hội sửa ở “Cài đặt website”.", fields: [{ name: "footer.tagline", label: "Câu giới thiệu ngắn", type: "textarea", localized: true, maxLength: 200, hint: "Để trống cả hai ngôn ngữ thì không hiện." }] },
     ],
   }),
   "linh-vuc": page({
