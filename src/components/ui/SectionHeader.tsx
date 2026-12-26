@@ -18,15 +18,15 @@ export function SectionHeader({
         {eyebrow && (
           <Reveal y={12}>
             <p className={cn("eyebrow mb-6 flex items-center gap-4", center && "justify-center", large && "text-[18px]")}>
-              <span className={cn("h-px", large ? "w-12 bg-gold" : "w-8 bg-gold-muted")} />
+              <span className={cn("h-px bg-gold-muted", large ? "w-12" : "w-8")} />
               {eyebrow}
             </p>
           </Reveal>
         )}
-        <SplitText as={as} text={title} className={cn("text-[clamp(38px,5.2vw,68px)] leading-[1.04] tracking-[-0.01em]", light ? "text-gold-deep" : "text-ivory", center && "mx-auto max-w-4xl")} />
+        <SplitText as={as} text={title} className={cn("text-[clamp(38px,5.2vw,68px)] leading-[1.04] tracking-[-0.01em]", light ? "text-ink" : "text-ivory", center && "mx-auto max-w-4xl")} />
         {text && (
           <Reveal delay={0.15}>
-            <p className={cn("mt-7 max-w-xl text-[17px] font-light leading-[1.8]", light ? "text-gold-deep" : "text-silver", center && "mx-auto")}>{text}</p>
+            <p className={cn("mt-7 max-w-xl text-[17px] font-light leading-[1.8]", light ? "text-ink/70" : "text-silver", center && "mx-auto")}>{text}</p>
           </Reveal>
         )}
       </div>
