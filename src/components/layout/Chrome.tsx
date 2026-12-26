@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion, useScroll, useSpring, useMotionValueEvent } from "motion/react";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { EASE } from "@/lib/utils";
 
@@ -54,14 +54,16 @@ export function BackToTop() {
   );
 }
 
-/** Welcome screen: greeting on the spotlit wall, then the curtain lifts. */
+/** Welcome screen: the greeting appears word by word, a gold light sweeps across it, then the curtain lifts. */
 export function Preloader() {
   const t = useTranslations("common");
   const [show, setShow] = useState(true);
+  const skip = useRef<boolean | null>(null);
   useEffect(() => {
-    const skip = sessionStorage.getItem("nv-loaded") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!skip) sessionStorage.setItem("nv-loaded", "1");
-    const id = setTimeout(() => setShow(false), skip ? 0 : 1900);
+    // Decided once: in development React runs effects twice, and the second run would see the flag set by the first.
+    skip.current ??= !!sessionStorage.getItem("nv-loaded") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!skip.current) sessionStorage.setItem("nv-loaded", "1");
+    const id = setTimeout(() => setShow(false), skip.current ? 0 : 3500);
     return () => clearTimeout(id);
   }, []);
   return (
@@ -74,14 +76,14 @@ export function Preloader() {
           transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
         >
           {/* nowrap is forced: .font-display sets text-wrap. */}
-          <motion.div
-            className="whitespace-nowrap! font-display text-[clamp(16px,5.4vw,44px)] leading-snug text-ivory"
-            initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 1.1, ease: EASE }}
-          >
-            {t("welcome")}
-          </motion.div>
+          <div className="whitespace-nowrap! font-display text-[clamp(16px,5.4vw,44px)] leading-snug text-ivory">
+            {t("welcome").split(" ").map((word, i, all) => (
+              <Fragment key={i}>
+                {i > 0 && " "}
+                <span className="nv-word" style={{ "--at": i / Math.max(1, all.length - 1) } as CSSProperties}>{word}</span>
+              </Fragment>
+            ))}
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

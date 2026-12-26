@@ -123,8 +123,24 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Preloader: hidden instantly for returning sessions, and auto-fades even if JS fails */
 .nv-loaded .nv-preloader { display: none; }
-.nv-preloader { animation: nv-preloader-out 0.6s ease 3s forwards; }
+.nv-preloader { animation: nv-preloader-out 0.6s ease 5.5s forwards; }
 @keyframes nv-preloader-out { to { opacity: 0; visibility: hidden; } }
+
+/* Greeting: words rise out of a blur one by one over 3s, then a gold light runs across them.
+   --at goes from 0 (first word) to 1 (last), so both languages take the same time. */
+.nv-word {
+  display: inline-block;
+  padding-block: 0.2em; /* room for Vietnamese accents inside the text-clipped background */
+  background: linear-gradient(100deg, var(--color-ivory) 40%, #c9a45c 46%, #fff 50%, #c9a45c 54%, var(--color-ivory) 60%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    nv-word-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--at) * 1.6s) both,
+    nv-word-shine 1s ease-in-out calc(1.8s + var(--at) * 0.7s) both;
+}
+@keyframes nv-word-in { from { opacity: 0; transform: translateY(0.7em); filter: blur(10px); } }
+@keyframes nv-word-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 @keyframes marquee {
   from { transform: translateX(0); }
