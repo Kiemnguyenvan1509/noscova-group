@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { BackToTop, GridLines, Preloader, ScrollProgress } from "@/components/layout/Chrome";
+import { GridLines, Preloader, ScrollProgress } from "@/components/layout/Chrome";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { SITE_URL } from "@/lib/utils";
 import { getLegal, getSettings } from "@/lib/cms";
@@ -79,7 +79,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             terms={pick(legal.terms) ? <RichContent doc={pick(legal.terms)} className={legalClass} /> : null}
           />
           <CookieConsent text={locale === "vi" ? legal.cookieText.vi : legal.cookieText.en} ga4Id={settings.ga4Id} gtmId={settings.gtmId} />
-          <BackToTop />
         </NextIntlClientProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>

@@ -144,7 +144,7 @@ export const pageDefaults = {
     },
   },
   footer: {
-    tagline: t("Tập đoàn đa ngành: máy oxy cao áp HPO, vật liệu thép & kim loại, peptide & skin booster.", "A diversified group in HPO machines, steel materials, and peptides & skin boosters."),
+    tagline: t("", ""),
   },
 };
 

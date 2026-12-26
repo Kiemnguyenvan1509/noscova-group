@@ -1,8 +1,7 @@
 "use client";
-import { AnimatePresence, motion, useScroll, useSpring, useMotionValueEvent } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
-import { EASE } from "@/lib/utils";
 
 /** Thin gold reading-progress line at the very top. */
 export function ScrollProgress() {
@@ -21,36 +20,6 @@ export function GridLines() {
         ))}
       </div>
     </div>
-  );
-}
-
-/** Boxed "UP" button with a progress fill. */
-export function BackToTop() {
-  const t = useTranslations("common");
-  const { scrollY, scrollYProgress } = useScroll();
-  const [show, setShow] = useState(false);
-  const h = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-  useMotionValueEvent(scrollY, "change", (y) => setShow(y > 700));
-  const up = () => (window.__lenis ? window.__lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: "smooth" }));
-  return (
-    <AnimatePresence>
-      {show && (
-        <motion.button
-          type="button"
-          onClick={up}
-          aria-label={t("backToTop")}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 20 }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="group fixed bottom-6 right-6 z-40 flex h-14 w-14 flex-col items-center justify-end overflow-hidden border border-gold/50 bg-base/60 pb-2 text-[10px] tracking-[0.2em] text-gold backdrop-blur-md transition-colors hover:border-gold"
-        >
-          <motion.span aria-hidden style={{ scaleY: h }} className="absolute inset-0 origin-bottom bg-gold/10" />
-          <span className="absolute top-0 h-5 w-px bg-gold transition-transform duration-500 group-hover:-translate-y-1" />
-          <span className="relative">{t("backToTop").toUpperCase()}</span>
-        </motion.button>
-      )}
-    </AnimatePresence>
   );
 }
 

@@ -11,21 +11,21 @@ export async function Footer() {
   const t = await getTranslations();
   const locale = await getLocale();
   const [businesses, site, { footer }] = await Promise.all([getBusinesses(), getSettings(), getPages()]);
+  const tagline = tr(footer.tagline, locale);
   const year = new Date().getFullYear();
   const col = "flex flex-col gap-3.5 text-[14px] text-silver";
-  const a = "w-fit transition-colors duration-300 hover:text-gold";
+  const a = "w-fit md:whitespace-nowrap transition-colors duration-300 hover:text-gold";
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-deep">
       <div aria-hidden className="ghost-text pointer-events-none absolute -bottom-[0.18em] left-1/2 -translate-x-1/2 text-[clamp(120px,22vw,360px)]">NOSCOVA</div>
       <div className="container-x relative pb-10 pt-24">
-        <div className="grid gap-14 lg:grid-cols-[1fr_2.3fr]">
+        <div className="grid gap-14 lg:grid-cols-[auto_1fr] xl:gap-32">
           <Reveal>
-            <Image src="/images/logo.png" alt="NOSCOVA" width={168} height={48} className="h-11 w-auto" />
-            <p className="mt-7 max-w-sm text-[15px] leading-7 text-silver">{tr(footer.tagline, locale)}</p>
-            <p className="mt-5 text-[13px] text-gold-muted">{tr(site.address, locale)}</p>
+            <Image src="/images/logo.png" alt="NOSCOVA" width={168} height={48} className="h-12 w-auto lg:h-14" />
+            {tagline && <p className="mt-7 max-w-sm text-[15px] leading-7 text-silver">{tagline}</p>}
           </Reveal>
-          <Reveal delay={0.1} className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+          <Reveal delay={0.1} className="grid grid-cols-[0.8fr_1fr] gap-x-6 gap-y-10 md:flex md:justify-between">
             <div className={col}>
               <p className="eyebrow mb-2 !text-gold">{t("footer.company")}</p>
               <Link className={a} href="/about-us">{t("nav.about")}</Link>
