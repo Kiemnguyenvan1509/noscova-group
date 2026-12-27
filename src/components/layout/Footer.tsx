@@ -19,7 +19,7 @@ export async function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-deep">
       <div aria-hidden className="ghost-text pointer-events-none absolute -bottom-[0.18em] left-1/2 -translate-x-1/2 text-[clamp(120px,22vw,360px)]">NOSCOVA</div>
       <div className="container-x relative pb-10 pt-20">
-        {tagline && <Reveal><p className="mb-14 max-w-xl text-[15px] leading-7 text-gold">{tagline}</p></Reveal>}
+        {tagline && <Reveal><p className="copy mb-14 max-w-xl text-[15px] leading-7 text-gold">{tagline}</p></Reveal>}
         <Reveal delay={0.1} className="grid grid-cols-[0.8fr_1fr] gap-x-6 gap-y-10 md:flex md:justify-between">
           <div className={col}>
             <p className="eyebrow mb-2 !text-gold">{t("footer.company")}</p>

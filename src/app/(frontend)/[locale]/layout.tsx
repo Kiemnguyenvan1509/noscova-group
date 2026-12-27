@@ -44,7 +44,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   setRequestLocale(locale);
   const [messages, settings, legal, t] = await Promise.all([getMessages(), getSettings(), getLegal(), getTranslations("nav")]);
   const pick = (d: { en?: unknown; vi?: unknown }) => (locale === "vi" ? d.vi ?? d.en : d.en ?? d.vi);
-  const legalClass = "space-y-5 text-[15.5px] leading-7 text-silver [&_a]:text-gold [&_a]:underline [&_h2]:pt-4 [&_h2]:text-[26px] [&_h2]:leading-tight [&_h2]:text-ivory [&_h3]:text-[21px] [&_h3]:text-ivory [&_li]:mt-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-ivory [&_ul]:list-disc [&_ul]:pl-6 [&_li::marker]:text-gold";
+  const legalClass = "copy space-y-5 text-[15.5px] leading-7 text-silver [&_a]:text-gold [&_a]:underline [&_h2]:pt-4 [&_h2]:text-[26px] [&_h2]:leading-tight [&_h2]:text-ivory [&_h3]:text-[21px] [&_h3]:text-ivory [&_li]:mt-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-ivory [&_ul]:list-disc [&_ul]:pl-6 [&_li::marker]:text-gold";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",

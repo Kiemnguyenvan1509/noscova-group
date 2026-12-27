@@ -67,7 +67,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               title={tr(c.businesses.title, locale)}
             />
             <Reveal delay={0.2}>
-              <p className="max-w-sm text-[15px] leading-7 text-silver">
+              <p className="copy max-w-sm text-[15px] leading-7 text-silver">
                 {tr(c.businesses.text, locale)}
               </p>
             </Reveal>
@@ -109,7 +109,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <Reveal y={12}><p className="eyebrow !text-[#6E5F48]">{tr(c.feature.eyebrow, locale)}</p></Reveal>
           <SplitText text={tr(c.feature.title, locale)} className="mt-6 text-[clamp(46px,7.5vw,112px)] leading-[0.98] tracking-[-0.02em] text-ink" />
           <Reveal delay={0.2}>
-            <p className="mx-auto mt-8 max-w-2xl text-[18px] font-light leading-8 text-ink/65">
+            <p className="copy-center mx-auto mt-8 max-w-2xl text-[18px] font-light leading-8 text-ink/65">
               {tr(c.feature.text, locale)}
             </p>
           </Reveal>
@@ -148,7 +148,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <Reveal y={12}><p className="eyebrow mb-6">{tr(c.vision.eyebrow, locale)}</p></Reveal>
           <SplitText text={tr(c.vision.title, locale)} className="max-w-2xl text-[clamp(46px,7vw,100px)] leading-[0.98] text-ivory" />
           <Reveal delay={0.25}>
-            <p className="mt-7 max-w-md text-[16px] leading-7 text-silver">
+            <p className="copy mt-7 max-w-md text-[16px] leading-7 text-silver">
               {tr(c.vision.text, locale)}
             </p>
           </Reveal>

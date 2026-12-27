@@ -1,4 +1,4 @@
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBlock } from "@/components/sections/CtaBlock";
 import { Marquee, PartnerMark, ProjectCard } from "@/components/sections/Cards";
@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations("nav");
   const vi = locale === "vi";
   const label = vi ? "Khám phá" : "Discover";
   const [{ projects: c }, partners, projects, settings] = await Promise.all([getPages(), getPartners(), getProjects(), getSettings()]);
@@ -64,7 +65,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           </div>
         </section>
       )}
-      <CtaBlock eyebrow={tr(c.cta.eyebrow, locale)} title={tr(c.cta.title, locale)} text={tr(c.cta.text, locale)} primary={tr(c.cta.button, locale)} />
+      <CtaBlock eyebrow={tr(c.cta.eyebrow, locale)} title={tr(c.cta.title, locale)} text={tr(c.cta.text, locale)} primary={tr(c.cta.button, locale)} secondary={t("contactUs")} secondaryHref="/contact" />
     </>
   );
 }

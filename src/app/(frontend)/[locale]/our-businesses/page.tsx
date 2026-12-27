@@ -36,7 +36,7 @@ export default async function BusinessesPage({ params }: { params: Promise<{ loc
             <div className="relative">
               <span aria-hidden className="outline-num block text-[clamp(110px,14vw,200px)]">{b.index}</span>
               <SplitText text={tr(b.title, locale)} className="-mt-6 text-[clamp(38px,4.6vw,60px)] leading-[1.05] text-ivory" />
-              <Reveal delay={0.15}><p className="mt-6 max-w-lg text-[17px] font-light leading-8 text-silver">{tr(b.description, locale)}</p></Reveal>
+              <Reveal delay={0.15}><p className="copy mt-6 max-w-lg text-[17px] font-light leading-8 text-silver">{tr(b.description, locale)}</p></Reveal>
               <Reveal delay={0.25}>
                 <ul className="mt-8 space-y-4">
                   {b.capabilities.map((c, n) => (

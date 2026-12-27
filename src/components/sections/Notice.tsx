@@ -7,7 +7,7 @@ export function Notice({ title, text, className = "" }: { title: string; text: s
       <Icon name="shield" size={20} className="mt-0.5 shrink-0 text-gold" />
       <div>
         <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-gold">{title}</p>
-        <p className="mt-2 text-[14px] leading-7 text-silver">{text}</p>
+        <p className="copy mt-2 text-[14px] leading-7 text-silver">{text}</p>
       </div>
     </aside>
   );

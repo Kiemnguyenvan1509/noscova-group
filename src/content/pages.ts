@@ -113,7 +113,7 @@ export const pageDefaults = {
       text: t("Tên đối tác minh hoạ — sẽ thay bằng logo chính thức.", "Illustrative partner names — to be replaced with official logos."),
     },
     cta: {
-      eyebrow: t("Trở thành đối tác", "Become a partner"),
+      eyebrow: t("", ""),
       title: t("Cùng tạo nên tác động.", "Let’s create impact together."),
       text: t("Chúng tôi chào đón nhà sản xuất, doanh nghiệp và nhà phân phối cùng chung cam kết về chất lượng.", "We welcome manufacturers, businesses and distributors who share our commitment to quality."),
       button: t("Trở thành đối tác", "Become a partner"),

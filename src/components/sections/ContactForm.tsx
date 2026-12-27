@@ -78,7 +78,7 @@ export function ContactForm({ businesses }: { businesses: Business[] }) {
         </>
       )}
       <p className="mt-5 text-[13px] leading-6 text-silver/80">{t.rich("consent", { link: (c) => <LegalLink kind="privacy" className="text-gold underline underline-offset-4 hover:text-gold-light">{c}</LegalLink> })}</p>
-      <button type="submit" disabled={status === "sending"} className="group relative mt-8 inline-flex min-h-12 items-center gap-3 overflow-hidden rounded-full bg-gold px-8 text-[14px] font-medium text-ink disabled:opacity-60">
+      <button type="submit" disabled={status === "sending"} className="group relative mt-8 inline-flex min-h-12 min-w-[220px] items-center justify-center gap-3 overflow-hidden rounded-full bg-gold px-8 text-[14px] font-medium text-ink disabled:opacity-60">
         <span className="absolute inset-0 translate-y-full rounded-full bg-gold-light transition-transform duration-500 group-hover:translate-y-0" />
         <span className="relative">{status === "sending" ? t("sending") : t("submit")}</span>
         <Icon name="arrow" size={16} className="relative transition-transform duration-500 group-hover:translate-x-1" />

@@ -7,7 +7,7 @@ type Variant = "primary" | "outline" | "dark";
 type Href = ComponentProps<typeof Link>["href"];
 
 const base =
-  "group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-full px-7 text-[14px] font-medium tracking-wide transition-colors duration-500";
+  "group relative inline-flex min-h-12 min-w-[220px] items-center justify-center gap-3 overflow-hidden rounded-full px-7 text-[14px] font-medium tracking-wide transition-colors duration-500";
 const styles: Record<Variant, string> = {
   primary: "bg-gold text-ink",
   outline: "border border-gold/60 text-gold hover:text-ink",
@@ -19,7 +19,7 @@ const fill: Record<Variant, string> = {
   dark: "bg-gold",
 };
 
-/** Pill button with a soft fill that rises from below on hover. */
+/** Pill button with a soft fill that rises from below on hover. The minimum width keeps it the same size in both languages. */
 export function Button({ href, children, variant = "primary", className, arrow = false }: { href: Href; children: React.ReactNode; variant?: Variant; className?: string; arrow?: boolean }) {
   return (
     <Link href={href} className={cn(base, styles[variant], className)}>

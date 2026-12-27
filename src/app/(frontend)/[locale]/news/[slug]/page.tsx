@@ -48,11 +48,11 @@ export default async function PostPage({ params }: { params: Promise<{ locale: s
           </Reveal>
         </header>
         <div className="container-x max-w-[760px] py-24">
-          <Reveal><p className="text-[22px] font-light leading-9 text-ivory">{tr(p.excerpt, locale)}</p></Reveal>
+          <Reveal><p className="copy text-[22px] font-light leading-9 text-ivory">{tr(p.excerpt, locale)}</p></Reveal>
           <Reveal delay={0.05}>
             <RichContent
               doc={locale === "vi" ? p.content?.vi ?? p.content?.en : p.content?.en ?? p.content?.vi}
-              className="rich mt-7 space-y-7 text-[17px] leading-8 text-silver [&_a]:text-gold [&_a]:underline [&_blockquote]:border-l [&_blockquote]:border-gold/50 [&_blockquote]:pl-6 [&_blockquote]:italic [&_figcaption]:mt-3 [&_figcaption]:text-center [&_figcaption]:text-[13px] [&_h2]:mt-12 [&_h2]:text-[36px] [&_h2]:text-ivory [&_h3]:text-[28px] [&_h3]:text-ivory [&_img]:rounded-[20px] [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-ivory [&_ul]:list-disc [&_ul]:pl-6"
+              className="rich copy mt-7 space-y-7 text-[17px] leading-8 text-silver [&_a]:text-gold [&_a]:underline [&_blockquote]:border-l [&_blockquote]:border-gold/50 [&_blockquote]:pl-6 [&_blockquote]:italic [&_figcaption]:mt-3 [&_figcaption]:text-center [&_figcaption]:text-[13px] [&_h2]:mt-12 [&_h2]:text-[36px] [&_h2]:text-ivory [&_h3]:text-[28px] [&_h3]:text-ivory [&_img]:rounded-[20px] [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-ivory [&_ul]:list-disc [&_ul]:pl-6"
             />
           </Reveal>
         </div>

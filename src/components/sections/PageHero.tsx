@@ -23,7 +23,7 @@ export function PageHero({ eyebrow, title, text, ghost, image, crumbs }: { eyebr
         <SplitText as="h1" trigger="mount" delay={0.2} text={title} className="mx-auto max-w-5xl text-[clamp(44px,7vw,96px)] leading-[1] tracking-[-0.01em] text-ivory" />
         {text && (
           <Reveal delay={0.5}>
-            <p className="mx-auto mt-8 max-w-2xl text-[17px] font-light leading-8 text-silver">{text}</p>
+            <p className="copy-center mx-auto mt-8 max-w-2xl text-[17px] font-light leading-8 text-silver">{text}</p>
           </Reveal>
         )}
       </div>

@@ -11,7 +11,7 @@ type Props = {
   trigger?: "view" | "mount";
 };
 
-/** Word-by-word masked rise — reserved for short headlines. */
+/** Word-by-word masked rise — reserved for short headlines. The mask is padded so accents and descenders are never cut. */
 export function SplitText({ text, className, as = "h2", delay = 0, trigger = "view" }: Props) {
   const reduce = useReducedMotion();
   const Comp = motion[as];
@@ -29,10 +29,10 @@ export function SplitText({ text, className, as = "h2", delay = 0, trigger = "vi
         <span key={li} className="block" aria-hidden>
           {line.split(" ").map((word, wi) => {
             return (
-              <span key={wi} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              <span key={wi} className="-mx-[0.08em] -mb-[0.14em] -mt-[0.12em] inline-block overflow-hidden px-[0.08em] pb-[0.22em] pt-[0.12em] align-bottom">
                 <motion.span
                   className="inline-block will-change-transform"
-                  variants={{ hidden: { y: "110%" }, show: { y: "0%", transition: { duration: 1, ease: EASE } } }}
+                  variants={{ hidden: { y: "140%" }, show: { y: "0%", transition: { duration: 1, ease: EASE } } }}
                 >
                   {word}
                   {wi < line.split(" ").length - 1 ? "\u00a0" : ""}

@@ -26,7 +26,7 @@ export function SectionHeader({
         <SplitText as={as} text={title} className={cn("text-[clamp(38px,5.2vw,68px)] leading-[1.04] tracking-[-0.01em]", light ? "text-ink" : "text-ivory", center && "mx-auto max-w-4xl")} />
         {text && (
           <Reveal delay={0.15}>
-            <p className={cn("mt-7 max-w-xl text-[17px] font-light leading-[1.8]", light ? "text-ink/70" : "text-silver", center && "mx-auto")}>{text}</p>
+            <p className={cn("mt-7 max-w-xl text-[17px] font-light leading-[1.8]", light ? "text-ink/70" : "text-silver", center ? "copy-center mx-auto" : "copy")}>{text}</p>
           </Reveal>
         )}
       </div>

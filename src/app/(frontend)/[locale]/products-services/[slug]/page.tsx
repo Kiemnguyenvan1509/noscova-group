@@ -53,7 +53,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ loca
             </Reveal>
             <Reveal y={10}><p className="eyebrow">{tr(p.category, locale)}</p></Reveal>
             <SplitText as="h1" trigger="mount" delay={0.15} text={p.name} className="mt-5 text-[clamp(42px,5.5vw,76px)] leading-[1.02] text-ivory" />
-            <Reveal delay={0.3}><p className="mt-7 text-[17px] font-light leading-8 text-silver">{tr(p.description, locale)}</p></Reveal>
+            <Reveal delay={0.3}><p className="copy mt-7 text-[17px] font-light leading-8 text-silver">{tr(p.description, locale)}</p></Reveal>
             <Reveal delay={0.4}>
               <h2 className="mt-12 text-[13px] font-medium uppercase tracking-[0.24em] text-gold" style={{ fontFamily: "var(--font-sans)" }}>{t("products.specs")}</h2>
               <dl className="mt-4 border-t border-line">

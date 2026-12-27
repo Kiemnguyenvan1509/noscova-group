@@ -91,7 +91,7 @@ export function HeroSlider({ slides: heroSlides, social }: { slides: Settings["h
               </Title>
             )}
             {!isBrand && (
-              <motion.p variants={item} className="mt-6 max-w-xl text-[16px] font-light leading-7 text-silver">
+              <motion.p variants={item} className="copy mt-6 max-w-xl text-[16px] font-light leading-7 text-silver">
                 {tr(slide.text, locale)}
               </motion.p>
             )}

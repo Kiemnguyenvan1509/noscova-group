@@ -62,7 +62,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 <span aria-hidden className="outline-num absolute -right-2 -top-4 text-[150px] opacity-40 transition-opacity duration-700 group-hover:opacity-100">{v.n}</span>
                 <span className="grid h-14 w-14 place-items-center rounded-full border border-gold/50 font-display text-[22px] text-gold">{v.n}</span>
                 <h3 className="mt-8 text-[36px] text-ivory">{tr(v.title, locale)}</h3>
-                <p className="mt-4 text-[15px] leading-7 text-silver">{tr(v.text, locale)}</p>
+                <p className="mt-4 text-[15px] leading-7 text-silver xl:text-justify">{tr(v.text, locale)}</p>
               </RevealItem>
             ))}
           </Stagger>

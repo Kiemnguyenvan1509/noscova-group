@@ -83,7 +83,7 @@ export function Header({ social }: { social: Settings["social"] }) {
             </Link>
             <Link
               href="/contact"
-              className="group relative hidden min-h-11 items-center overflow-hidden rounded-full border border-gold/60 px-6 text-[13px] font-medium text-gold transition-colors duration-500 hover:text-ink md:inline-flex"
+              className="group relative hidden min-h-11 min-w-[120px] items-center justify-center overflow-hidden rounded-full border border-gold/60 px-6 text-[13px] font-medium text-gold transition-colors duration-500 hover:text-ink md:inline-flex"
             >
               <span className="absolute inset-0 translate-y-full rounded-full bg-gold transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0" />
               <span className="relative">{t("contactUs")}</span>

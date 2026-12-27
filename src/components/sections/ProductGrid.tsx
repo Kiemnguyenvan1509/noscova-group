@@ -16,14 +16,14 @@ export function ProductGrid({ products, businesses }: { products: Product[]; bus
   const filters = [{ slug: "all", label: t("products.all") }, ...businesses.map((b) => ({ slug: b.slug, label: tr(b.title, locale) }))];
   return (
     <div>
-      <div role="tablist" className="mb-14 flex flex-wrap justify-center gap-3">
+      <div role="tablist" className="mb-14 grid grid-cols-2 gap-3 md:flex md:flex-wrap md:justify-center">
         {filters.map((f) => (
           <button
             key={f.slug}
             role="tab"
             aria-selected={active === f.slug}
             onClick={() => setActive(f.slug)}
-            className={cn("relative min-h-11 rounded-full border px-6 text-[13px] tracking-wide transition-colors duration-500", active === f.slug ? "border-gold text-ink" : "border-line text-silver hover:border-gold/50 hover:text-ivory")}
+            className={cn("relative min-h-11 rounded-full border px-3 leading-tight md:min-w-[212px] md:px-6 text-[13px] tracking-wide transition-colors duration-500", active === f.slug ? "border-gold text-ink" : "border-line text-silver hover:border-gold/50 hover:text-ivory")}
           >
             {active === f.slug && <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-gold" transition={{ duration: 0.6, ease: EASE }} />}
             <span className="relative">{f.label}</span>

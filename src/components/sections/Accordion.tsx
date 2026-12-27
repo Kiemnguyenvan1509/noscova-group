@@ -36,7 +36,7 @@ export function Accordion({ items }: { items: { title: string; text: string; ico
                   transition={{ duration: 0.6, ease: EASE }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-lg pb-8 text-[15px] leading-7 text-silver">{it.text}</p>
+                  <p className="copy max-w-lg pb-8 text-[15px] leading-7 text-silver">{it.text}</p>
                 </motion.div>
               )}
             </AnimatePresence>
