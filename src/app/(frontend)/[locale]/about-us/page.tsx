@@ -78,7 +78,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 <RevealItem key={n} className="relative pr-8 pt-10">
                   <span className="absolute -top-[6px] left-0 h-[11px] w-[11px] rounded-full bg-gold shadow-[0_0_20px_4px_rgba(205,190,163,.35)]" />
                   <p className="font-display text-[56px] leading-none text-gold">{m.year}</p>
-                  <p className="mt-4 max-w-[240px] text-[15px] leading-7 text-silver">{tr(m.text, locale)}</p>
+                  <p className="copy mt-4 max-w-[240px] text-[15px] leading-7 text-silver">{tr(m.text, locale)}</p>
                 </RevealItem>
               ))}
             </Stagger>

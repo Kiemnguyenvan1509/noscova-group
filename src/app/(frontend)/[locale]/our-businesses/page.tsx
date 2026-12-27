@@ -40,7 +40,7 @@ export default async function BusinessesPage({ params }: { params: Promise<{ loc
               <Reveal delay={0.25}>
                 <ul className="mt-8 space-y-4">
                   {b.capabilities.map((c, n) => (
-                    <li key={n} className="flex items-center gap-4 text-[15px] text-ivory"><span className="h-px w-6 bg-gold" />{tr(c, locale)}</li>
+                    <li key={n} className="copy flex items-center gap-4 text-[15px] text-ivory"><span className="h-px w-6 shrink-0 bg-gold" />{tr(c, locale)}</li>
                   ))}
                 </ul>
               </Reveal>

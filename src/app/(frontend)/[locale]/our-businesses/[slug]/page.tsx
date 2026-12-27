@@ -49,7 +49,7 @@ export default async function BusinessDetail({ params }: { params: Promise<{ loc
             {b.capabilities.map((c, n) => (
               <RevealItem key={n} className="flex items-center gap-8 border-b border-line py-8">
                 <span className="font-display text-[40px] text-gold">0{n + 1}</span>
-                <span className="text-[20px] text-ivory">{tr(c, locale)}</span>
+                <span className="copy text-[20px] text-ivory">{tr(c, locale)}</span>
               </RevealItem>
             ))}
           </Stagger>

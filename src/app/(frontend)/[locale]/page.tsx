@@ -83,7 +83,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <ParallaxImage src={c.story.image} alt={tr(c.story.title, locale)} className="aspect-[4/5] rounded-[28px] border border-line" sizes="(min-width:1024px) 50vw, 100vw" />
             <Reveal delay={0.2} className="absolute -bottom-10 -right-4 w-[62%] rounded-[20px] border border-line bg-raised/95 p-7 backdrop-blur md:-right-10">
               <p className="font-display text-[56px] leading-none text-gold"><Counter value={c.story.year} /></p>
-              <p className="mt-3 text-[14px] leading-6 text-silver">{tr(c.story.yearText, locale)}</p>
+              <p className="copy mt-3 text-[14px] leading-6 text-silver">{tr(c.story.yearText, locale)}</p>
             </Reveal>
           </div>
           <div>

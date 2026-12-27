@@ -129,7 +129,7 @@ export function CookieConsent({ text, ga4Id, gtmId }: { text: string; ga4Id?: st
           >
             <p className="eyebrow">{t("eyebrow")}</p>
             <h2 id="cookie-title" className="mt-3 text-[26px] leading-tight text-ivory">{t("title")}</h2>
-            <p className="mt-3 text-[14px] leading-6 text-silver">
+            <p className="copy mt-3 text-[14px] leading-6 text-silver">
               {text}{" "}
               <LegalLink kind="privacy" className="text-gold underline underline-offset-4 hover:text-gold-light">{t("policy")}</LegalLink>
             </p>
@@ -139,14 +139,14 @@ export function CookieConsent({ text, ga4Id, gtmId }: { text: string; ga4Id?: st
                 <li className="flex items-start justify-between gap-4 p-4">
                   <div>
                     <p className="text-[14px] font-medium text-ivory">{t("essential")}</p>
-                    <p className="mt-1 text-[12.5px] leading-5 text-silver">{t("essentialText")}</p>
+                    <p className="copy mt-1 text-[12.5px] leading-5 text-silver">{t("essentialText")}</p>
                   </div>
                   <span className="shrink-0 pt-0.5 text-[12px] uppercase tracking-[0.14em] text-gold-muted">{t("alwaysOn")}</span>
                 </li>
                 <li className="flex items-start justify-between gap-4 p-4">
                   <label htmlFor="cookie-analytics" className="cursor-pointer">
                     <span className="block text-[14px] font-medium text-ivory">{t("analytics")}</span>
-                    <span className="mt-1 block text-[12.5px] leading-5 text-silver">{t("analyticsText")}</span>
+                    <span className="copy mt-1 block text-[12.5px] leading-5 text-silver">{t("analyticsText")}</span>
                   </label>
                   <button
                     id="cookie-analytics"
