@@ -66,7 +66,7 @@ h1, h2, h3, .font-display {
 }
 
 p { text-wrap: pretty; }
-p:is(.copy, .copy-center, .xl\:text-justify), .copy p { text-wrap: wrap; }
+p:is(.copy, .copy-center), .copy p { text-wrap: wrap; }
 
 /* Lenis smooth scroll */
 html.lenis, html.lenis body { height: auto; }
@@ -77,14 +77,11 @@ html.lenis, html.lenis body { height: auto; }
 @layer base { p, dd { white-space: pre-line; } }
 
 @layer components {
-  /* Running text: both edges straight, like Justify in Word. The last line stays left, or centred in centred blocks.
-     Only where lines are long enough: on phones and in narrow cards the words would be pulled far apart.
-     Same rule for both languages. text-wrap must not be "pretty": it ends lines early, which widens the gaps. */
-  .copy, .copy-center { hyphens: auto; hyphenate-limit-chars: 8 4 4; }
-  @media (min-width: 48rem) {
-    .copy, .copy-center { text-align: justify; }
-    .copy-center { text-align-last: center; }
-  }
+  /* Running text: both edges straight on every screen, like Justify in Word. The last line stays left, or centred in
+     centred blocks. Long English words may be hyphenated, and text-wrap must not be "pretty" (it ends lines early):
+     both keep the gaps between words small in narrow columns. */
+  .copy, .copy-center { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
+  .copy-center { text-align-last: center; }
   .copy :is(h2, h3) { text-align: start; }
 
   .container-x {

@@ -13,7 +13,7 @@ export function NewsCard({ post, locale, readMore }: { post: Post; locale: strin
         {tr(post.category, locale)} <span className="mx-2">·</span> {formatDate(post.date, locale)}
       </p>
       <h3 className="mt-3 text-[24px] leading-[1.25] text-ivory transition-colors duration-300 group-hover:text-gold">{tr(post.title, locale)}</h3>
-      <p className="mt-3 line-clamp-2 text-[15px] leading-7 text-silver">{tr(post.excerpt, locale)}</p>
+      <p className="copy mt-3 line-clamp-2 text-[15px] leading-7 text-silver">{tr(post.excerpt, locale)}</p>
       <span className="mt-5 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.2em] text-gold">
         {readMore}
         <span className="h-px w-6 bg-gold transition-all duration-500 group-hover:w-10" />
@@ -33,7 +33,7 @@ export function ProjectCard({ project, locale, label, tall = false }: { project:
       <div className="relative -mt-20 ml-6 mr-10 rounded-[18px] border border-line bg-raised/95 p-7 backdrop-blur-md transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-2 md:ml-10">
         <p className="eyebrow">{tr(project.category, locale)} · {project.year}</p>
         <h3 className="mt-3 text-[24px] leading-[1.25] text-ivory">{tr(project.title, locale)}</h3>
-        {tr(project.excerpt, locale) && <p className="mt-3 text-[15px] leading-7 text-silver">{tr(project.excerpt, locale)}</p>}
+        {tr(project.excerpt, locale) && <p className="copy mt-3 text-[15px] leading-7 text-silver">{tr(project.excerpt, locale)}</p>}
         <span className="mt-5 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.2em] text-gold">
           {label}
           <span className="h-px w-6 bg-gold transition-all duration-500 group-hover:w-10" />

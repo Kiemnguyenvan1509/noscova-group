@@ -28,7 +28,7 @@ export function ProductRail({ eyebrow, title, products }: { eyebrow: string; tit
         <div className="absolute inset-x-6 bottom-6">
           <p className="eyebrow">{tr(p.category, locale)}</p>
           <h3 className="mt-3 text-[28px] leading-tight text-ivory">{p.name}</h3>
-          <p className="mt-2 line-clamp-2 text-[14px] leading-6 text-silver">{tr(p.short, locale)}</p>
+          <p className="copy mt-2 line-clamp-2 text-[14px] leading-6 text-silver">{tr(p.short, locale)}</p>
         </div>
       </div>
     </Link>

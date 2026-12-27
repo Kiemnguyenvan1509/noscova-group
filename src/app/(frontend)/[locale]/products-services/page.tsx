@@ -40,7 +40,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
               <RevealItem key={n} className="group border-b border-r border-line p-10 transition-colors duration-700 hover:bg-raised">
                 <Icon name={s.icon} size={30} className="text-gold transition-transform duration-700 group-hover:-translate-y-1" />
                 <h3 className="mt-10 text-[26px] text-ivory">{tr(s.title, locale)}</h3>
-                <p className="mt-3 text-[15px] leading-7 text-silver">{tr(s.text, locale)}</p>
+                <p className="copy mt-3 text-[15px] leading-7 text-silver">{tr(s.text, locale)}</p>
               </RevealItem>
             ))}
           </Stagger>

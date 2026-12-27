@@ -41,7 +41,7 @@ export function ProductGrid({ products, businesses }: { products: Product[]; bus
                 <div className="p-7">
                   <p className="eyebrow">{tr(p.category, locale)}</p>
                   <h3 className="mt-3 text-[26px] leading-tight text-ivory transition-colors group-hover:text-gold">{p.name}</h3>
-                  <p className="mt-3 text-[15px] leading-7 text-silver">{tr(p.short, locale)}</p>
+                  <p className="copy mt-3 text-[15px] leading-7 text-silver">{tr(p.short, locale)}</p>
                   <span className="mt-6 inline-flex items-center gap-3 whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.2em] text-gold">
                     {t("common.requestInfo")}<span className="h-px w-6 bg-gold transition-all duration-500 group-hover:w-10" />
                   </span>
