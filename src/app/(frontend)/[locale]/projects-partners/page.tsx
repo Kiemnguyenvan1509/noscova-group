@@ -4,8 +4,7 @@ import { CtaBlock } from "@/components/sections/CtaBlock";
 import { Marquee, PartnerMark, ProjectCard } from "@/components/sections/Cards";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
-import { SplitText } from "@/components/motion/SplitText";
-import { getPages, getPartners, getProjects, getSettings } from "@/lib/cms";
+import { getPages, getPartners, getProjects } from "@/lib/cms";
 import { tr } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 
@@ -21,8 +20,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   const t = await getTranslations("nav");
   const vi = locale === "vi";
   const label = vi ? "Khám phá" : "Discover";
-  const [{ projects: c }, partners, projects, settings] = await Promise.all([getPages(), getPartners(), getProjects(), getSettings()]);
-  const testimonial = settings.testimonial;
+  const [{ projects: c }, partners, projects] = await Promise.all([getPages(), getPartners(), getProjects()]);
   return (
     <>
       <PageHero
@@ -53,15 +51,6 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
                 <RevealItem key={n} className="grid h-32 place-items-center border-b border-r border-line font-display text-[20px] tracking-[0.14em] text-silver/70 transition-colors duration-500 hover:bg-raised hover:text-gold"><PartnerMark partner={p} className="grid size-full place-items-center px-4 text-center" /></RevealItem>
               ))}
             </Stagger>
-          </div>
-        </section>
-      )}
-      {tr(testimonial.quote, locale) && (
-        <section className="spotlight-center py-32 md:py-44">
-          <div className="container-x text-center">
-            <span aria-hidden className="font-display text-[140px] leading-none text-gold/80">“</span>
-            <SplitText text={tr(testimonial.quote, locale)} className="mx-auto -mt-10 max-w-4xl font-display text-[clamp(28px,3.6vw,48px)] italic leading-[1.3] text-ivory" />
-            <Reveal delay={0.3}><p className="eyebrow mt-10">{[testimonial.author, tr(testimonial.role, locale)].filter(Boolean).join(" · ")}</p></Reveal>
           </div>
         </section>
       )}

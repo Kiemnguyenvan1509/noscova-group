@@ -54,6 +54,7 @@ export const SiteSettings: GlobalConfig = {
               ] }],
             },
             {
+              // no longer used (replaced by the "reviews" collection); kept so the database columns stay as they are
               name: "testimonial", type: "group", label: L("Testimonial", "Lời chứng thực"),
               fields: [
                 { name: "quote", type: "textarea", localized: true, label: L("Quote", "Trích dẫn") },

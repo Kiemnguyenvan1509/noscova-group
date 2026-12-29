@@ -3,7 +3,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { aboutDefaults } from "@/content/about";
 import { overlay, pageDefaults, type PagesContent } from "@/content/pages";
-import type { AboutContent, Business, L, Leader, Milestone, Partner, Post, Product, Project, Seo, Service, Settings } from "@/content/types";
+import type { AboutContent, Business, L, Leader, Milestone, Partner, Post, Product, Project, Review, Seo, Service, Settings } from "@/content/types";
 
 /**
  * Data layer for the public website. Reads Payload with `locale: "all"`, so every
@@ -104,6 +104,16 @@ export const getPartners = cache(async (): Promise<Partner[]> =>
   })),
 );
 
+export const getReviews = cache(async (): Promise<Review[]> =>
+  (await findAll("reviews", { sort: "order", where: { _status: { equals: "published" } } })).map((d) => {
+    const p = d.product && typeof d.product === "object" ? (d.product as Doc) : null;
+    return {
+      id: String(d.id), name: d.name, role: l(d.role), quote: l(d.quote), rating: Number(d.rating) || undefined, photo: src(d.photo) || undefined,
+      product: p ? { name: p.name, slug: p._status === "published" && !p.deletedAt ? p.slug : undefined } : undefined,
+    };
+  }),
+);
+
 export const getPosts = cache(async () =>
   (await findAll("posts", { sort: "-publishedAt", where: { _status: { equals: "published" } } })).map(toPost),
 );
@@ -127,7 +137,6 @@ export const getSettings = cache(async (): Promise<Settings> => {
     social: (s.social ?? []).map((x: Doc) => ({ label: x.label, name: x.name, href: x.href })),
     heroSlides: (s.heroSlides ?? []).map((x: Doc) => ({ image: src(x.image), eyebrow: l(x.eyebrow), title: l(x.title), text: l(x.text), hasLogo: !!x.hasLogo })),
     stats: (s.stats ?? []).map((x: Doc) => ({ value: Number(x.value ?? 0), suffix: x.suffix ?? "", label: l(x.label) })),
-    testimonial: { quote: l(s.testimonial?.quote), author: s.testimonial?.author ?? "", role: l(s.testimonial?.role) },
     ga4Id: /^G-[A-Z0-9]+$/i.test(s.ga4Id ?? "") ? s.ga4Id : undefined,
     gtmId: /^GTM-[A-Z0-9]+$/i.test(s.gtmId ?? "") ? s.gtmId : undefined,
   };

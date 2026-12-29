@@ -7,7 +7,7 @@ import path from "node:path";
 import { getPayload, type Payload } from "payload";
 import config from "@payload-config";
 import {
-  businesses, heroSlides, leaders, milestones, partners, posts, products, projects, services, site, stats, testimonial, values,
+  businesses, heroSlides, leaders, milestones, partners, posts, products, projects, services, site, stats, values,
 } from "../content/data";
 import type { L } from "../content/types";
 import { seedLegal } from "./legal";
@@ -132,7 +132,6 @@ async function run() {
       email: site.email, hotline: site.hotline, address: site.address.en, hours: site.hours.en,
       social: site.social, heroSlides: slides,
       stats: stats.map((s) => ({ value: s.value, suffix: s.suffix, label: s.label.en })),
-      testimonial: { quote: testimonial.quote.en, author: testimonial.author, role: testimonial.role.en },
       values: values.map((v) => ({ numeral: v.n, title: v.title.en, text: v.text.en })),
     },
   })) as Doc;
@@ -142,7 +141,6 @@ async function run() {
       address: site.address.vi, hours: site.hours.vi,
       heroSlides: g.heroSlides.map((r: Doc, k: number) => ({ id: r.id, image: r.image?.id ?? r.image, eyebrow: heroSlides[k].eyebrow.vi, title: heroSlides[k].title.vi, text: heroSlides[k].text.vi, hasLogo: r.hasLogo })),
       stats: g.stats.map((r: Doc, k: number) => ({ id: r.id, value: r.value, suffix: r.suffix, label: stats[k].label.vi })),
-      testimonial: { quote: testimonial.quote.vi, author: testimonial.author, role: testimonial.role.vi },
       values: g.values.map((r: Doc, k: number) => ({ id: r.id, numeral: r.numeral, title: values[k].title.vi, text: values[k].text.vi })),
     },
   });

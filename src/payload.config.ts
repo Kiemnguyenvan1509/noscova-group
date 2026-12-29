@@ -12,7 +12,7 @@ import sharp from "sharp";
 
 import { Users } from "./payload/collections/Users";
 import { Media } from "./payload/collections/Media";
-import { Businesses, Leadership, Milestones, Partners, Posts, Products, Projects, Services } from "./payload/collections/content";
+import { Businesses, Leadership, Milestones, Partners, Posts, Products, Projects, Reviews, Services } from "./payload/collections/content";
 import { ContactSubmissions } from "./payload/collections/ContactSubmissions";
 import { SiteSettings } from "./payload/globals/SiteSettings";
 import { Legal } from "./payload/globals/Legal";
@@ -39,7 +39,7 @@ export default buildConfig({
     defaultLocale: "en",
     fallback: true,
   },
-  collections: [ContactSubmissions, Products, Businesses, Services, Posts, Projects, Partners, Leadership, Milestones, Media, Users],
+  collections: [ContactSubmissions, Products, Businesses, Services, Posts, Projects, Reviews, Partners, Leadership, Milestones, Media, Users],
   globals: [SiteSettings, Pages, About, Legal],
   editor: lexicalEditor(),
   // Production: shared self-hosted Supabase Postgres, isolated in its own schema.

@@ -47,6 +47,7 @@ export const pageDefaults = {
       image: "/images/atrium.webp",
     },
     projects: { title: t("Dự án tiêu biểu", "Selected work") },
+    reviews: { eyebrow: t("Khách hàng nói gì", "What customers say"), title: t("Niềm tin từ khách hàng.", "Trusted by our customers.") },
     partners: { title: t("Đối tác tin cậy trên toàn cầu", "Trusted by partners worldwide") },
     news: {
       eyebrow: t("Tin tức & Hoạt động", "News & activities"),

@@ -20,6 +20,8 @@ export type FieldDef = {
   maxLength?: number;
   options?: { value: string; label: string }[];
   relationTo?: string;
+  /** select/relation: text of the empty choice */
+  emptyLabel?: string;
   /** image preview ratio as shown on the website */
   aspect?: string;
   aspectLabel?: string;
@@ -61,7 +63,7 @@ export type CollectionDef = {
 };
 
 export type IconName =
-  | "home" | "inbox" | "box" | "layers" | "wrench" | "news" | "briefcase" | "handshake" | "users" | "flag" | "settings" | "trash" | "image" | "user" | "globe" | "shield";
+  | "home" | "inbox" | "box" | "layers" | "wrench" | "news" | "briefcase" | "handshake" | "users" | "flag" | "settings" | "trash" | "image" | "user" | "globe" | "shield" | "star";
 
 const seoSection: SectionDef = {
   title: "SEO & chia sẻ (không bắt buộc)",
@@ -289,6 +291,38 @@ export const COLLECTIONS: CollectionDef[] = [
     ],
   },
   {
+    key: "nhan-xet",
+    slug: "reviews",
+    noun: "nhận xét",
+    title: "Nhận xét khách hàng",
+    description: "Hiện ở dải thẻ trượt ngang gần cuối trang chủ. Chưa có nhận xét nào được đăng thì phần này tự ẩn.",
+    icon: "star",
+    titleField: "name",
+    imageField: "photo",
+    drafts: true,
+    defaultSort: "order",
+    sections: [
+      {
+        title: "Nhận xét",
+        description: "Chỉ đăng nhận xét thật, và người được nêu tên đã đồng ý.",
+        fields: [
+          { name: "quote", label: "Nội dung nhận xét", type: "textarea", localized: true, required: true, maxLength: 800, hint: "Nên 2–4 câu. Dài hơn 6 dòng thì web hiện nút “Xem thêm”." },
+          { name: "product", label: "Nhận xét về", type: "relation", relationTo: "products", emptyLabel: "Thương hiệu Noscova", half: true, hint: "Chọn sản phẩm thì tên sản phẩm hiện trên thẻ, bấm vào mở trang sản phẩm." },
+          { name: "rating", label: "Số sao", type: "select", emptyLabel: "Không hiện sao", half: true, options: ["5", "4", "3", "2", "1"].map((n) => ({ value: n, label: `${n} sao` })) },
+        ],
+      },
+      {
+        title: "Người nhận xét",
+        fields: [
+          { name: "name", label: "Tên khách hàng", type: "text", required: true, maxLength: 60, placeholder: "Ví dụ: Nguyễn Văn A", half: true, hint: "Tên giữ nguyên ở cả hai ngôn ngữ." },
+          { name: "role", label: "Chức vụ hoặc công ty", type: "text", localized: true, maxLength: 80, placeholder: "Ví dụ: Chủ spa tại TP. HCM", half: true },
+          { name: "photo", label: "Ảnh đại diện", type: "image", aspect: "aspect-square", aspectLabel: "Tỉ lệ 1:1 (vuông)", idealPx: [400, 400], minPx: [150, 150], hint: "Không có ảnh thì web hiện chữ cái đầu của tên." },
+        ],
+      },
+      { title: "Hiển thị", fields: [orderField] },
+    ],
+  },
+  {
     key: "doi-tac",
     slug: "partners",
     noun: "đối tác",
@@ -396,15 +430,6 @@ export const SETTINGS: GlobalDef = {
           { name: "label", label: "Nhãn", type: "text", localized: true, required: true },
         ],
       }],
-    },
-    {
-      title: "Lời chứng thực",
-      description: "Trích dẫn lớn ở trang Dự án & Đối tác.",
-      fields: [
-        { name: "testimonial.quote", label: "Trích dẫn", type: "textarea", localized: true },
-        { name: "testimonial.author", label: "Người nói", type: "text", half: true },
-        { name: "testimonial.role", label: "Chức vụ", type: "text", localized: true, half: true },
-      ],
     },
     {
       title: "Mạng xã hội",

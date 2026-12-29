@@ -77,7 +77,7 @@ function FieldInput({ f, value, onChange, lang, path, options, altText }: {
       return (
         <Field label={f.label} name={path} required={f.required} hint={f.hint} htmlFor={id}>
           <select id={id} className="admin-input" value={String(v ?? "")} onChange={(e) => set(e.target.value)}>
-            <option value="">— Chọn {f.label.toLowerCase()} —</option>
+            <option value="">{f.emptyLabel ?? `— Chọn ${f.label.toLowerCase()} —`}</option>
             {opts.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
         </Field>

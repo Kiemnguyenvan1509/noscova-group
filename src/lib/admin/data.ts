@@ -78,6 +78,7 @@ function fieldToData(f: FieldDef, v: unknown, locale: "en" | "vi", prevRows?: Do
     }
     case "gallery": return (Array.isArray(v) ? (v as Img[]) : []).map((i) => i?.id).filter((id) => id !== undefined && id !== null);
     case "relation": return v === "" || v === undefined ? null : Number.isNaN(Number(v)) ? v : Number(v);
+    case "select": return v || null;
     case "toggle": return !!v;
     case "number": return v === "" || v === null || v === undefined ? null : Number(v);
     case "date": return v ? new Date(String(v)).toISOString() : null;
@@ -173,6 +174,7 @@ export async function listDocs(def: CollectionDef): Promise<ListRow[]> {
     if (def.slug === "leadership") sub = String(loc(d.role).vi ?? "");
     if (def.slug === "milestones") sub = String(loc(d.text).vi ?? "");
     if (def.slug === "services" || def.slug === "businesses") sub = String(loc(d.short ?? d.text).vi ?? "");
+    if (def.slug === "reviews") sub = String(loc(d.quote).vi || loc(d.quote).en || "");
     if (def.slug === "partners") sub = String(d.website ?? "");
     return {
       id: d.id,

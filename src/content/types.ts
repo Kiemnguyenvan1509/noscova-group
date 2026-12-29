@@ -39,6 +39,17 @@ export type Product = {
   seo?: Seo;
 };
 
+export type Review = {
+  id: string;
+  name: string;
+  role: L;
+  quote: L;
+  rating?: number; // 1–5
+  /** the reviewed product; none = the brand. No slug while the product is not on the website. */
+  product?: { name: string; slug?: string };
+  photo?: string;
+};
+
 export type Service = { icon: "consult" | "train" | "shield" | "truck"; title: L; text: L };
 
 export type Project = {
@@ -72,7 +83,6 @@ export type Settings = {
   social: { label: string; name: string; href: string }[];
   heroSlides: { image: string; eyebrow: L; title: L; text: L; hasLogo: boolean }[];
   stats: { value: number; suffix: string; label: L }[];
-  testimonial: { quote: L; author: string; role: L };
   /** Analytics IDs — only loaded after the visitor accepts analytics cookies. */
   ga4Id?: string;
   gtmId?: string;

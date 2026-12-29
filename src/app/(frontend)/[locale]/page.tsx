@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HeroSlider } from "@/components/sections/HeroSlider";
 import { BusinessGrid } from "@/components/sections/BusinessGrid";
 import { ProductRail } from "@/components/sections/ProductRail";
+import { ReviewRail } from "@/components/sections/ReviewRail";
 import { Accordion } from "@/components/sections/Accordion";
 import { Marquee, NewsCard, ProjectCard } from "@/components/sections/Cards";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -12,7 +13,7 @@ import { Counter } from "@/components/motion/Counter";
 import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
 import { ParallaxImage } from "@/components/motion/Parallax";
 import { SplitText } from "@/components/motion/SplitText";
-import { getBusinesses, getPages, getPartners, getPosts, getProducts, getProjects, getServices, getSettings } from "@/lib/cms";
+import { getBusinesses, getPages, getPartners, getPosts, getProducts, getProjects, getReviews, getServices, getSettings } from "@/lib/cms";
 import { alternates } from "@/lib/seo";
 import { tr } from "@/lib/utils";
 import { CtaBlock } from "@/components/sections/CtaBlock";
@@ -26,8 +27,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const t = await getTranslations();
   const vi = locale === "vi";
-  const [pages, settings, businesses, products, services, projects, partners, posts] = await Promise.all([
-    getPages(), getSettings(), getBusinesses(), getProducts(), getServices(), getProjects(), getPartners(), getPosts(),
+  const [pages, settings, businesses, products, services, projects, partners, posts, reviews] = await Promise.all([
+    getPages(), getSettings(), getBusinesses(), getProducts(), getServices(), getProjects(), getPartners(), getPosts(), getReviews(),
   ]);
   const stats = settings.stats;
   const c = pages.home;
@@ -196,6 +197,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
+
+      {/* ─── Customer reviews ─── */}
+      {reviews.length > 0 && <ReviewRail eyebrow={tr(c.reviews.eyebrow, locale)} title={tr(c.reviews.title, locale)} reviews={reviews} />}
 
       {/* ─── CTA ─── */}
       <CtaBlock

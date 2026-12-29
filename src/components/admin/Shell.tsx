@@ -58,6 +58,7 @@ export function Shell({ user, inboxCount, children }: { user: { name: string; ro
       { href: "/admin/san-pham", label: "Sản phẩm", icon: "box" },
       { href: "/admin/tin-tuc", label: "Tin tức", icon: "news" },
       { href: "/admin/du-an", label: "Dự án", icon: "briefcase" },
+      { href: "/admin/nhan-xet", label: "Nhận xét khách hàng", icon: "star" },
     ] },
     { title: "Chữ & ảnh từng trang", items: [
       { href: "/admin/trang/trang-chu", label: "Trang chủ", icon: "globe" },

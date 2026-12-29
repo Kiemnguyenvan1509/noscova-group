@@ -73,6 +73,7 @@ export interface Config {
     services: Service;
     posts: Post;
     projects: Project;
+    reviews: Review;
     partners: Partner;
     leadership: Leadership;
     milestones: Milestone;
@@ -91,6 +92,7 @@ export interface Config {
     services: ServicesSelect<false> | ServicesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
     leadership: LeadershipSelect<false> | LeadershipSelect<true>;
     milestones: MilestonesSelect<false> | MilestonesSelect<true>;
@@ -443,6 +445,26 @@ export interface Project {
   deletedAt?: string | null;
 }
 /**
+ * Reviews in the row above the last block of the homepage.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews".
+ */
+export interface Review {
+  id: number;
+  name: string;
+  role?: string | null;
+  quote: string;
+  rating?: string | null;
+  product?: (number | null) | Product;
+  photo?: (number | null) | Media;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Partner names/logos in the partner strip and grid.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -536,6 +558,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'reviews';
+        value: number | Review;
       } | null)
     | ({
         relationTo: 'partners';
@@ -758,6 +784,23 @@ export interface ProjectsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   deletedAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews_select".
+ */
+export interface ReviewsSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  quote?: T;
+  rating?: T;
+  product?: T;
+  photo?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1019,6 +1062,10 @@ export interface Page {
       image?: (number | null) | Media;
     };
     projects?: {
+      title?: string | null;
+    };
+    reviews?: {
+      eyebrow?: string | null;
       title?: string | null;
     };
     partners?: {
@@ -1332,6 +1379,12 @@ export interface PagesSelect<T extends boolean = true> {
         projects?:
           | T
           | {
+              title?: T;
+            };
+        reviews?:
+          | T
+          | {
+              eyebrow?: T;
               title?: T;
             };
         partners?:

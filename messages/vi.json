@@ -95,5 +95,13 @@
     "prev": "Ảnh trước",
     "next": "Ảnh tiếp theo",
     "close": "Đóng"
+  },
+  "reviews": {
+    "prev": "Nhận xét trước",
+    "next": "Nhận xét tiếp theo",
+    "more": "Xem thêm",
+    "less": "Thu gọn",
+    "brand": "Thương hiệu Noscova",
+    "rating": "{n} trên 5 sao"
   }
 }

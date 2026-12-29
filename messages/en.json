@@ -95,5 +95,13 @@
     "prev": "Previous photo",
     "next": "Next photo",
     "close": "Close"
+  },
+  "reviews": {
+    "prev": "Previous review",
+    "next": "Next review",
+    "more": "Read more",
+    "less": "Show less",
+    "brand": "Noscova brand",
+    "rating": "{n} out of 5 stars"
   }
 }

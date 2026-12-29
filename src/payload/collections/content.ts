@@ -169,6 +169,29 @@ export const Partners: CollectionConfig = {
   ],
 };
 
+export const Reviews: CollectionConfig = {
+  slug: "reviews",
+  trash: true,
+  labels: { singular: L("Customer review", "Nhận xét"), plural: L("Customer reviews", "Nhận xét khách hàng") },
+  admin: { useAsTitle: "name", defaultColumns: ["name", "product", "_status", "order"], group: G.content, description: L("Reviews in the row above the last block of the homepage.", "Nhận xét ở dải trượt ngang gần cuối trang chủ.") },
+  defaultSort: "order",
+  versions: { drafts: true, maxPerDoc: 20 },
+  access: { read: publishedOrStaff, ...staffWrite },
+  hooks: revalidateHooks,
+  fields: [
+    { name: "name", type: "text", required: true, label: L("Customer name", "Tên khách hàng") },
+    { name: "role", type: "text", localized: true, label: L("Position or company", "Chức vụ hoặc công ty") },
+    { name: "quote", type: "textarea", required: true, localized: true, label: L("Review", "Nội dung nhận xét") },
+    {
+      name: "rating", type: "text", label: L("Stars (1–5)", "Số sao (1–5)"),
+      validate: (v: unknown) => v === null || v === undefined || v === "" || /^[1-5]$/.test(String(v)) || "1–5",
+    },
+    { name: "product", type: "relationship", relationTo: "products", label: L("About product (empty = the brand)", "Về sản phẩm (trống = thương hiệu)") },
+    { name: "photo", type: "upload", relationTo: "media", label: L("Portrait", "Ảnh đại diện") },
+    orderField,
+  ],
+};
+
 export const Posts: CollectionConfig = {
   slug: "posts",
   trash: true,

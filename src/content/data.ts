@@ -282,15 +282,6 @@ export const projects: Project[] = [
 
 export const partners = ["AURELIA MED", "DERMA LAB", "VITALIS", "LUMEN", "NORDIC CARE", "SEOUL BIO", "MEDIVA", "PURE SKIN", "HELIX", "ORIGIN"];
 
-export const testimonial = {
-  quote: {
-    en: "Noscova brings more than products. They bring the guidance, service and long-term commitment that a partnership truly needs.",
-    vi: "Noscova mang đến nhiều hơn sản phẩm. Họ mang đến sự tư vấn, dịch vụ và cam kết lâu dài mà một mối quan hệ hợp tác thực sự cần.",
-  } as L,
-  author: "Partner name",
-  role: { en: "Director, Partner Company", vi: "Giám đốc, Doanh nghiệp đối tác" } as L,
-};
-
 export const posts: Post[] = [
   {
     slug: "introducing-hpo-machines",
