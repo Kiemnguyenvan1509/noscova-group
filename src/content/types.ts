@@ -32,6 +32,9 @@ export type Product = {
   image: string;
   /** Extra photos shown after the cover in the product slider. */
   gallery?: string[];
+  /** Choices on the product page; empty = the block is hidden. */
+  variants?: { name: L; image?: string }[];
+  colors?: { name: L; hex: string; image?: string }[];
   featured?: boolean;
   seo?: Seo;
 };

@@ -132,33 +132,28 @@ const control = spec("Control", "Điều khiển", "Touch panel — O₂, temper
 
 export const products: Product[] = [
   {
-    slug: "hpo-chamber-onyx-black",
+    slug: "hpo-chamber-onyx-black", // kept from when each colour was its own product, so shared links still work
     business: "hpo-machines",
-    name: "HPO Chamber — Onyx Black",
+    name: "HPO Chamber",
     category: { en: "Seated chamber", vi: "Buồng dạng ngồi" },
-    short: { en: "A sculpted seated chamber with a gloss black shell and separate oxygen unit.", vi: "Buồng ngồi vỏ đen bóng, thiết kế điêu khắc cùng bộ cấp oxy rời." },
+    short: { en: "A sculpted seated chamber with a separate oxygen unit, in gloss black or pearl white.", vi: "Buồng ngồi thiết kế điêu khắc cùng bộ cấp oxy rời, màu đen bóng hoặc trắng ngọc." },
     description: {
-      en: "A seated hyperbaric oxygen chamber with a gloss black shell, wide panoramic window and premium reclining seat. Pressure, oxygen concentration and session time are managed from an intuitive touch panel, while the separate oxygen unit keeps the chamber quiet.",
-      vi: "Buồng oxy cao áp dạng ngồi với vỏ đen bóng, ô kính toàn cảnh rộng và ghế ngả cao cấp. Áp suất, nồng độ oxy và thời gian được điều khiển trên màn hình cảm ứng trực quan; bộ cấp oxy đặt rời giúp buồng vận hành êm.",
+      en: "A seated hyperbaric oxygen chamber with a wide panoramic window and premium reclining seat, finished in gloss black or pearl white. Pressure, oxygen concentration and session time are managed from an intuitive touch panel, while the separate oxygen unit keeps the chamber quiet.",
+      vi: "Buồng oxy cao áp dạng ngồi với ô kính toàn cảnh rộng và ghế ngả cao cấp, có màu đen bóng hoặc trắng ngọc. Áp suất, nồng độ oxy và thời gian được điều khiển trên màn hình cảm ứng trực quan; bộ cấp oxy đặt rời giúp buồng vận hành êm.",
     },
-    specs: [spec("Type", "Loại", "Seated hyperbaric chamber", "Buồng oxy cao áp dạng ngồi"), pressure, control, spec("Finish", "Màu hoàn thiện", "Onyx black", "Đen Onyx")],
+    specs: [spec("Type", "Loại", "Seated hyperbaric chamber", "Buồng oxy cao áp dạng ngồi"), pressure, control, spec("Finish", "Màu hoàn thiện", "Onyx black · Pearl white", "Đen Onyx · Trắng ngọc")],
+    // placeholder photos, to be replaced in the admin
+    variants: [
+      { name: { en: "Single person", vi: "Loại 1 người" }, image: "/images/hpo-version-1.webp" },
+      { name: { en: "Double person", vi: "Loại 2 người" }, image: "/images/hpo-version-2.webp" },
+      { name: { en: "High-tech version", vi: "Bản công nghệ cao" }, image: "/images/hpo-version-3.webp" },
+    ],
+    colors: [
+      { name: { en: "Onyx black", vi: "Đen Onyx" }, hex: "#16171B", image: "/images/hpo-black.webp" },
+      { name: { en: "Pearl white", vi: "Trắng ngọc" }, hex: "#F2EFE9", image: "/images/hpo-white.webp" },
+    ],
     image: "/images/hpo-black.webp",
-    gallery: ["/images/hpo-black-blue.webp", "/images/hpo-black-glow.webp", "/images/hpo-seat.webp", "/images/hpo-panel.webp", "/images/hpo-models.webp", "/images/hpo-terrace-night.webp"],
-    featured: true,
-  },
-  {
-    slug: "hpo-chamber-pearl-white",
-    business: "hpo-machines",
-    name: "HPO Chamber — Pearl White",
-    category: { en: "Seated chamber", vi: "Buồng dạng ngồi" },
-    short: { en: "A bright, minimal chamber that sits naturally in homes and private suites.", vi: "Buồng màu trắng ngọc tối giản, hài hoà với không gian sống và phòng riêng." },
-    description: {
-      en: "The Pearl White chamber pairs a soft white shell with a quilted leather seat and integrated touch control — designed to blend into residences, private suites and boutique wellness spaces.",
-      vi: "Buồng Pearl White kết hợp vỏ trắng mềm mại với ghế da chần cao cấp và màn hình điều khiển tích hợp — thiết kế để hoà vào tư gia, phòng riêng và không gian wellness boutique.",
-    },
-    specs: [spec("Type", "Loại", "Seated hyperbaric chamber", "Buồng oxy cao áp dạng ngồi"), pressure, control, spec("Finish", "Màu hoàn thiện", "Pearl white", "Trắng ngọc")],
-    image: "/images/hpo-white.webp",
-    gallery: ["/images/hpo-white-blue.webp", "/images/hpo-white-red.webp", "/images/hpo-study.webp", "/images/hpo-skyline.webp", "/images/hpo-theater.webp", "/images/hpo-bedroom.webp", "/images/hpo-closet.webp"],
+    gallery: ["/images/hpo-white.webp", "/images/hpo-black-blue.webp", "/images/hpo-black-glow.webp", "/images/hpo-seat.webp", "/images/hpo-panel.webp", "/images/hpo-models.webp", "/images/hpo-terrace-night.webp", "/images/hpo-white-blue.webp", "/images/hpo-white-red.webp", "/images/hpo-study.webp", "/images/hpo-skyline.webp"],
     featured: true,
   },
   {

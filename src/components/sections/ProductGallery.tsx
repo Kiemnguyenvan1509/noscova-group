@@ -9,11 +9,19 @@ import { Icon } from "@/components/ui/Icon";
  * Product photos: swipe / scroll-snap slider with arrows, counter and thumbnails,
  * plus a full-screen viewer (native <dialog>) to inspect details.
  */
-export function ProductGallery({ images, alt }: { images: string[]; alt: string }) {
+export function ProductGallery({ images, alt, index: i, onIndex: setI }: { images: string[]; alt: string; index: number; onIndex: (n: number) => void }) {
   const t = useTranslations("gallery");
-  const [i, setI] = useState(0);
   const [zoom, setZoom] = useState(false);
   const many = images.length > 1;
+  const thumbs = useRef<HTMLDivElement>(null);
+
+  // keep the active thumbnail in view (moves the strip only, never the page)
+  useEffect(() => {
+    const strip = thumbs.current;
+    const el = strip?.children[i] as HTMLElement | undefined;
+    if (!strip || !el) return;
+    strip.scrollTo({ left: el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [i]);
 
   if (!images.length) return null;
   return (
@@ -35,7 +43,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
       </div>
 
       {many && (
-        <div className="no-scrollbar mt-4 flex gap-3 overflow-x-auto pb-1" role="tablist" aria-label={t("thumbs")}>
+        <div ref={thumbs} className="no-scrollbar relative mt-4 flex gap-3 overflow-x-auto pb-1" role="tablist" aria-label={t("thumbs")}>
           {images.map((src, n) => (
             <button
               key={src + n}

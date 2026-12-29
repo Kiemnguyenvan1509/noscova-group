@@ -131,6 +131,7 @@ export function validate(sections: SectionDef[], value: FormValue): Record<strin
     if (f.maxLength && typeof v === "string" && v.length > f.maxLength) errors[key] = `${f.label} tối đa ${f.maxLength} ký tự`;
     if (f.type === "email" && typeof v === "string" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) errors[key] = "Email chưa đúng định dạng";
     if (f.type === "number" && v !== "" && v !== null && v !== undefined && Number.isNaN(Number(v))) errors[key] = "Nhập một con số";
+    if (f.type === "color" && typeof v === "string" && v.trim() && !/^#[0-9a-f]{6}$/i.test(v.trim())) errors[key] = "Mã màu gồm dấu # và 6 ký tự, ví dụ #F2EFE9";
     if (f.type === "slug" && typeof v === "string" && v && !/^[a-z0-9-]+$/.test(v)) errors[key] = "Chỉ dùng chữ thường không dấu, số và dấu gạch ngang";
   };
   for (const f of allFields(sections)) check(f, value[f.name], f.name);
@@ -202,7 +203,7 @@ export async function relationOptions(slug: string) {
   const payload = await getPayloadClient();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const res = await payload.find({ collection: slug as any, locale: "vi", depth: 0, limit: 200, overrideAccess: true });
-  return (res.docs as Doc[]).map((d) => ({ value: String(d.id), label: String(d.title ?? d.name ?? d.id) }));
+  return (res.docs as Doc[]).map((d) => ({ value: String(d.id), label: String(d.title ?? d.name ?? d.id), slug: d.slug ? String(d.slug) : undefined }));
 }
 
 /** `key` = a key of GLOBALS; several forms can edit the same document. */
@@ -257,7 +258,8 @@ export async function cleanupMedia(ids: (number | string)[]) {
     try {
       let used = false;
       for (const def of COLLECTIONS) {
-        const own = allFields(def.sections).filter((f) => f.type === "image" || f.type === "gallery").map((f) => f.name);
+        const own = allFields(def.sections).flatMap((f) =>
+          f.type === "repeater" ? (f.fields ?? []).filter((sf) => sf.type === "image").map((sf) => `${f.name}.${sf.name}`) : f.type === "image" || f.type === "gallery" ? [f.name] : []);
         const fields = [...new Set([def.imageField, "meta.image", ...own].filter(Boolean) as string[])];
         for (const field of fields) {
           const gallery = allFields(def.sections).some((f) => f.name === field && f.type === "gallery");
@@ -286,6 +288,11 @@ export const imageIdsOf = (sections: SectionDef[], doc: Doc | null): (number | s
   const add = (v: unknown) => { const i = toImg(v); if (i?.id != null) ids.push(i.id); else if (typeof v === "number") ids.push(v); };
   for (const f of allFields(sections)) {
     if (f.type === "gallery") { (getPath(doc, f.name) as unknown[] ?? []).forEach(add); continue; }
+    if (f.type === "repeater") {
+      const pics = (f.fields ?? []).filter((sf) => sf.type === "image");
+      for (const row of (getPath(doc, f.name) as Doc[] | undefined) ?? []) pics.forEach((sf) => add(row[sf.name]));
+      continue;
+    }
     if (f.type !== "image") continue;
     const v = getPath(doc, f.name);
     if (f.localized && isLoc(v)) { add(v.en); add(v.vi); } else add(v);

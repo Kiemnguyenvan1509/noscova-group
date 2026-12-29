@@ -12,7 +12,7 @@ import { AdminIcon } from "./icons";
 
 type Lang = "vi" | "en";
 type Value = Record<string, unknown>;
-type Opt = { value: string; label: string };
+type Opt = { value: string; label: string; slug?: string };
 const LANG_LABEL: Record<Lang, string> = { vi: "Tiếng Việt", en: "English" };
 
 const isEmptyVal = (f: FieldDef, v: unknown) =>
@@ -83,6 +83,18 @@ function FieldInput({ f, value, onChange, lang, path, options, altText }: {
         </Field>
       );
     }
+    case "color": {
+      const hex = String(v ?? "");
+      return (
+        <Field label={f.label} name={path} required={f.required} hint={f.hint} htmlFor={id}>
+          <div className="flex gap-2">
+            <input type="color" aria-label={`Chọn ${f.label.toLowerCase()}`} className="h-12 w-14 shrink-0 cursor-pointer rounded-admin border border-admin-border bg-admin-surface p-1"
+              value={/^#[0-9a-f]{6}$/i.test(hex) ? hex : "#000000"} onChange={(e) => set(e.target.value.toUpperCase())} />
+            <input id={id} className="admin-input min-w-0" type="text" spellCheck={false} maxLength={7} placeholder="#F2EFE9" value={hex} onChange={(e) => set(e.target.value.trim())} />
+          </div>
+        </Field>
+      );
+    }
     default: {
       const type = f.type === "number" ? "number" : f.type === "date" ? "date" : f.type === "email" ? "email" : "text";
       return (
@@ -110,7 +122,7 @@ function Repeater({ f, value, onChange, lang, path, options, altText }: {
   const rows = (Array.isArray(value) ? value : []) as Value[];
   const confirm = useConfirm();
   const move = (i: number, d: number) => { const n = [...rows]; [n[i], n[i + d]] = [n[i + d], n[i]]; onChange(n); };
-  const blank = (): Value => Object.fromEntries((f.fields ?? []).map((sf) => [sf.name, sf.localized && sf.type !== "image" ? { en: "", vi: "" } : sf.type === "image" ? null : sf.type === "toggle" ? false : ""]));
+  const blank = (): Value => Object.fromEntries((f.fields ?? []).map((sf) => [sf.name, sf.localized && sf.type !== "image" ? { en: "", vi: "" } : sf.type === "image" ? null : sf.type === "toggle" ? false : sf.type === "color" ? "#000000" : ""]));
   return (
     <div className="flex flex-col gap-3" data-error={undefined}>
       {rows.length === 0 && <p className="rounded-admin border border-dashed border-admin-border p-4 text-center text-admin-muted">Chưa có {f.itemLabel}. Bấm “Thêm {f.itemLabel}” bên dưới.</p>}
@@ -156,10 +168,15 @@ export function DocForm({
   globalSlug?: string;
 }) {
   const def = collectionKey ? findCollection(collectionKey) : undefined;
-  const sections = (mode === "settings" ? GLOBALS[globalSlug]?.sections : def?.sections) ?? NO_SECTIONS;
+  const allSections = (mode === "settings" ? GLOBALS[globalSlug]?.sections : def?.sections) ?? NO_SECTIONS;
   const router = useRouter();
   const confirm = useConfirm();
   const s = useSaver<Value>(initial);
+  const businessSlug = options.businesses?.find((o) => o.value === String(s.value.business ?? ""))?.slug;
+  const sections = useMemo(
+    () => allSections.filter((sec) => !sec.onlyBusiness || sec.onlyBusiness === businessSlug || sec.fields.some((f) => Array.isArray(s.value[f.name]) && (s.value[f.name] as unknown[]).length > 0)),
+    [allSections, businessSlug, s.value],
+  );
   const [lang, setLang] = useState<Lang>("vi");
   const [status, setStatus] = useState(initialStatus);
   const [busyAction, setBusyAction] = useState<string | null>(null);

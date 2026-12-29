@@ -66,6 +66,30 @@ export const Products: CollectionConfig = {
                 ] },
               ],
             },
+            {
+              name: "variants",
+              type: "array",
+              label: L("Versions", "Phiên bản"),
+              labels: { singular: L("Version", "Phiên bản"), plural: L("Versions", "Phiên bản") },
+              fields: [
+                { name: "name", type: "text", required: true, localized: true, label: L("Name", "Tên phiên bản") },
+                { name: "image", type: "upload", relationTo: "media", label: L("Photo of this version", "Ảnh phiên bản này") },
+              ],
+            },
+            {
+              name: "colors",
+              type: "array",
+              label: L("Colours", "Màu sắc"),
+              labels: { singular: L("Colour", "Màu"), plural: L("Colours", "Màu sắc") },
+              fields: [
+                { name: "name", type: "text", required: true, localized: true, label: L("Name", "Tên màu") },
+                {
+                  name: "hex", type: "text", required: true, label: L("Colour code", "Mã màu"),
+                  validate: (v: unknown) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)) || "#RRGGBB",
+                },
+                { name: "image", type: "upload", relationTo: "media", label: L("Photo in this colour", "Ảnh máy màu này") },
+              ],
+            },
           ],
         },
         {

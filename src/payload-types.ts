@@ -216,6 +216,21 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
+  variants?:
+    | {
+        name: string;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  colors?:
+    | {
+        name: string;
+        hex: string;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
   image: number | Media;
   gallery?: (number | Media)[] | null;
   brochure?: (number | null) | Media;
@@ -617,6 +632,21 @@ export interface ProductsSelect<T extends boolean = true> {
     | {
         label?: T;
         value?: T;
+        id?: T;
+      };
+  variants?:
+    | T
+    | {
+        name?: T;
+        image?: T;
+        id?: T;
+      };
+  colors?:
+    | T
+    | {
+        name?: T;
+        hex?: T;
+        image?: T;
         id?: T;
       };
   image?: T;

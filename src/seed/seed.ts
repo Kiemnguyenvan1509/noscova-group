@@ -85,9 +85,13 @@ async function run() {
     const image = await img(p.image, { en: p.name, vi: p.name });
     const gallery: number[] = [];
     for (const [k, g] of (p.gallery ?? []).entries()) gallery.push(await img(g, { en: `${p.name} — photo ${k + 2}`, vi: `${p.name} — ảnh ${k + 2}` }));
+    const variants: { name: string; image: number | null }[] = [];
+    for (const v of p.variants ?? []) variants.push({ name: v.name.en, image: v.image ? await img(v.image, { en: `${p.name}, ${v.name.en}`, vi: `${p.name}, ${v.name.vi}` }) : null });
+    const colors: { name: string; hex: string; image: number | null }[] = [];
+    for (const c of p.colors ?? []) colors.push({ name: c.name.en, hex: c.hex, image: c.image ? await img(c.image, { en: `${p.name}, ${c.name.en}`, vi: `${p.name}, ${c.name.vi}` }) : null });
     await createBilingual(payload, "products",
-      { name: p.name, slug: p.slug, order: i, business: bizIds[p.business], featured: !!p.featured, gallery, category: p.category.en, short: p.short.en, description: p.description.en, specs: p.specs.map((s) => ({ label: s.label.en, value: s.value.en })), image, _status: "published" },
-      (cr) => ({ category: p.category.vi, short: p.short.vi, description: p.description.vi, specs: cr.specs.map((row: Doc, k: number) => ({ id: row.id, label: p.specs[k].label.vi, value: p.specs[k].value.vi })), _status: "published" }),
+      { name: p.name, slug: p.slug, order: i, business: bizIds[p.business], featured: !!p.featured, gallery, category: p.category.en, short: p.short.en, description: p.description.en, specs: p.specs.map((s) => ({ label: s.label.en, value: s.value.en })), variants, colors, image, _status: "published" },
+      (cr) => ({ category: p.category.vi, short: p.short.vi, description: p.description.vi, specs: cr.specs.map((row: Doc, k: number) => ({ id: row.id, label: p.specs[k].label.vi, value: p.specs[k].value.vi })), variants: (cr.variants ?? []).map((row: Doc, k: number) => ({ ...row, name: p.variants![k].name.vi })), colors: (cr.colors ?? []).map((row: Doc, k: number) => ({ ...row, name: p.colors![k].name.vi })), _status: "published" }),
     );
   }
 

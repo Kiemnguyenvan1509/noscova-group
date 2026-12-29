@@ -63,6 +63,8 @@ const toProduct = (d: Doc): Product => ({
   description: l(d.description),
   specs: (d.specs ?? []).map((s: Doc) => ({ label: l(s.label), value: l(s.value) })),
   image: src(d.image),
+  variants: (d.variants ?? []).map((v: Doc) => ({ name: l(v.name), image: src(v.image) || undefined })),
+  colors: (d.colors ?? []).map((c: Doc) => ({ name: l(c.name), hex: c.hex, image: src(c.image) || undefined })),
   gallery: (Array.isArray(d.gallery) ? d.gallery : []).map(src).filter(Boolean),
   featured: !!d.featured,
   seo: seo(d.meta),

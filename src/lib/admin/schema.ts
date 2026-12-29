@@ -7,7 +7,7 @@
 import { PAGE_FORMS } from "./pages";
 
 export type FieldType =
-  | "text" | "textarea" | "number" | "select" | "toggle" | "image" | "gallery" | "relation" | "date" | "repeater" | "richtext" | "slug" | "email";
+  | "text" | "textarea" | "number" | "select" | "toggle" | "image" | "gallery" | "relation" | "date" | "repeater" | "richtext" | "slug" | "email" | "color";
 
 export type FieldDef = {
   name: string;
@@ -31,7 +31,16 @@ export type FieldDef = {
   half?: boolean; // two per row on desktop
 };
 
-export type SectionDef = { title: string; description?: string; fields: FieldDef[] };
+export type SectionDef = {
+  title: string;
+  description?: string;
+  fields: FieldDef[];
+  /** products: shown only for the business with this slug (or when the product already has data here) */
+  onlyBusiness?: string;
+};
+
+/** Hyperbaric machines: the one business whose products have versions and colours. */
+const HPO_BUSINESS = "hpo-machines";
 
 export type CollectionDef = {
   key: string; // URL segment under /admin
@@ -83,7 +92,7 @@ export const COLLECTIONS: CollectionDef[] = [
       {
         title: "Thông tin cơ bản",
         fields: [
-          { name: "name", label: "Tên sản phẩm", type: "text", required: true, placeholder: "Ví dụ: HPO Chamber — Onyx Black", hint: "Tên giữ nguyên ở cả hai ngôn ngữ." },
+          { name: "name", label: "Tên sản phẩm", type: "text", required: true, placeholder: "Ví dụ: HPO Chamber", hint: "Tên giữ nguyên ở cả hai ngôn ngữ." },
           { name: "business", label: "Thuộc lĩnh vực", type: "relation", relationTo: "businesses", required: true, half: true },
           { name: "category", label: "Nhãn danh mục", type: "text", localized: true, required: true, placeholder: "Ví dụ: Buồng dạng ngồi", half: true },
           { name: "short", label: "Mô tả ngắn", type: "textarea", localized: true, required: true, maxLength: 160, hint: "1–2 câu, hiện trên thẻ sản phẩm." },
@@ -97,6 +106,31 @@ export const COLLECTIONS: CollectionDef[] = [
           { name: "image", label: "Ảnh đại diện (ảnh 1)", type: "image", required: true, aspect: "aspect-square", aspectLabel: "Tỉ lệ 1:1 (vuông)", idealPx: [2000, 2000], minPx: [1000, 1000] },
           { name: "gallery", label: "Thư viện ảnh (ảnh 2, 3, …)", type: "gallery", hint: "Ảnh góc khác, chi tiết, ảnh lắp đặt thực tế. Dùng ← → để đổi thứ tự." },
         ],
+      },
+      {
+        title: "Phiên bản (không bắt buộc)",
+        onlyBusiness: HPO_BUSINESS,
+        description: "Khách bấm vào phiên bản nào thì ảnh chuyển sang phiên bản đó. Để trống thì phần này không hiện trên website.",
+        fields: [{
+          name: "variants", label: "Phiên bản", type: "repeater", itemLabel: "phiên bản",
+          fields: [
+            { name: "name", label: "Tên phiên bản", type: "text", localized: true, required: true, maxLength: 60, placeholder: "Loại 2 người" },
+            { name: "image", label: "Ảnh phiên bản này", type: "image", aspect: "aspect-square", aspectLabel: "Tỉ lệ 1:1 (vuông)", idealPx: [2000, 2000], minPx: [1000, 1000], hint: "Không có ảnh thì khách vẫn chọn được phiên bản, ảnh giữ nguyên." },
+          ],
+        }],
+      },
+      {
+        title: "Màu sắc (không bắt buộc)",
+        onlyBusiness: HPO_BUSINESS,
+        description: "Khách bấm vào màu thì ảnh chuyển sang máy màu đó. Để trống thì phần này không hiện trên website.",
+        fields: [{
+          name: "colors", label: "Màu sắc", type: "repeater", itemLabel: "màu",
+          fields: [
+            { name: "name", label: "Tên màu", type: "text", localized: true, required: true, maxLength: 40, placeholder: "Trắng ngọc", half: true },
+            { name: "hex", label: "Màu hiển thị", type: "color", required: true, half: true, hint: "Bấm ô màu để chọn, hoặc nhập mã như #F2EFE9." },
+            { name: "image", label: "Ảnh máy màu này", type: "image", aspect: "aspect-square", aspectLabel: "Tỉ lệ 1:1 (vuông)", idealPx: [2000, 2000], minPx: [1000, 1000], hint: "Không có ảnh thì khách vẫn chọn được màu, ảnh giữ nguyên." },
+          ],
+        }],
       },
       {
         title: "Thông số kỹ thuật",
