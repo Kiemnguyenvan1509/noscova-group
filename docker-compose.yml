@@ -12,6 +12,9 @@ services:
       context: .
       network: host
       secrets: [env]
+      args: # read from .env
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        NOINDEX: ${NOINDEX:-}
     image: noscova-web:latest
     container_name: noscova-web
     restart: unless-stopped
