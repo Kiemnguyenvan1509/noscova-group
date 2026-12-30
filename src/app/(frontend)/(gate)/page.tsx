@@ -32,7 +32,7 @@ export default function LanguageGate() {
         </nav>
       </div>
 
-      <footer className="row-start-3 self-end px-[clamp(20px,5vw,60px)] pb-8 text-[12.5px] text-gold sm:justify-self-start"><p>© {new Date().getFullYear()} NOSCOVA GROUP</p></footer>
+      <footer className="row-start-3 self-end px-[clamp(20px,5vw,60px)] pb-8 text-[12.5px] text-gold sm:justify-self-start">{/* 8px right of the exact centre on phones: the client finds it better balanced */}<p className="translate-x-2 sm:translate-x-0">© {new Date().getFullYear()} NOSCOVA GROUP</p></footer>
     </main>
   );
 }
