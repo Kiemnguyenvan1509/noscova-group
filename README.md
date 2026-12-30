@@ -105,7 +105,7 @@ sh scripts/vps-seed.sh          # lần đầu: tạo bảng trong schema noscov
 docker compose up -d --build    # .env được mount dạng build secret, không lưu vào image
 ```
 
-- Cập nhật code: đẩy lên nhánh `main` là web tự cập nhật (GitHub gọi webhook "NOSCOVA deploy" trong aaPanel → `scripts/deploy.sh`). Bản mới được chạy thử trước, lỗi thì web giữ bản cũ. Nhật ký: `.git/deploy.log`.
+- Cập nhật code: đẩy lên nhánh `main` là web tự cập nhật (GitHub gọi webhook "noscova-deploy" trong aaPanel (App Store → WebHook) → `scripts/deploy.sh`). Bản mới được chạy thử trước, lỗi thì web giữ bản cũ. Nhật ký: `.git/deploy.log`.
 - Sửa `.env` xong thì chạy tay: `FORCE=1 bash scripts/deploy.sh`.
 - File SQL mới trong `scripts/sql` tự chạy một lần trước khi dựng, sau khi đã sao lưu.
 - Trong aaPanel, tạo reverse proxy cho domain trỏ tới `http://127.0.0.1:3020`, rồi bật SSL.
