@@ -49,7 +49,7 @@ main() {
   docker compose build > /tmp/noscova-build.log 2>&1 || { grep -iE 'error|cause' /tmp/noscova-build.log | head -8; fail "dựng bản mới (chi tiết: /tmp/noscova-build.log)"; }
 
   docker rm -f noscova-test > /dev/null 2>&1
-  docker run -d --rm --name noscova-test --network host --env-file .env -e NODE_ENV=production -e PORT=$TEST_PORT -e HOSTNAME=127.0.0.1 \
+  docker run -d --name noscova-test --network host --env-file .env -e NODE_ENV=production -e PORT=$TEST_PORT -e HOSTNAME=127.0.0.1 \
     -v "$APP/media:/app/media:ro" noscova-web:latest > /dev/null || { docker tag noscova-web:running noscova-web:latest; fail "không chạy thử được bản mới"; }
   if ! wait_healthy $TEST_PORT; then
     docker logs --tail 15 noscova-test; docker rm -f noscova-test > /dev/null; docker tag noscova-web:running noscova-web:latest
