@@ -7,7 +7,7 @@ export PATH=/usr/local/bin:/usr/bin:/bin:$PATH HOME=/root
 
 APP=/www/wwwroot/noscova
 LOG=$APP/.git/deploy.log
-TEST_PORT=3029
+TEST_PORT=${TEST_PORT:-3029}
 
 say() { echo "$(date '+%F %T') $*"; }
 fail() { say "LỖI: $* — website vẫn chạy bản cũ"; exit 1; }
@@ -26,7 +26,7 @@ main() {
   flock -w 1200 9 || fail "lần cập nhật trước chạy quá 20 phút"
 
   git fetch -q origin main || fail "không lấy được code từ GitHub"
-  local new deployed current sql
+  local new deployed sql
   new=$(git rev-parse origin/main)
   deployed=$(cat .git/deployed 2>/dev/null || git rev-parse HEAD)
   if [ "$new" = "$deployed" ] && [ -z "${FORCE:-}" ]; then say "Không có code mới (${new:0:7})"; exit 0; fi
@@ -44,24 +44,26 @@ main() {
     echo "$sql" >> .git/sql-applied
   done
 
-  current=$(docker inspect -f '{{.Image}}' noscova-web) || fail "không thấy container noscova-web"
+  # "latest" is always the version that is running; keep it under its own name while the new one is built and tested.
+  docker tag noscova-web:latest noscova-web:running || fail "không thấy bản đang chạy"
   docker compose build > /tmp/noscova-build.log 2>&1 || { grep -iE 'error|cause' /tmp/noscova-build.log | head -8; fail "dựng bản mới (chi tiết: /tmp/noscova-build.log)"; }
 
   docker rm -f noscova-test > /dev/null 2>&1
   docker run -d --rm --name noscova-test --network host --env-file .env -e NODE_ENV=production -e PORT=$TEST_PORT -e HOSTNAME=127.0.0.1 \
-    -v "$APP/media:/app/media:ro" noscova-web:latest > /dev/null || { docker tag "$current" noscova-web:latest; fail "không chạy thử được bản mới"; }
+    -v "$APP/media:/app/media:ro" noscova-web:latest > /dev/null || { docker tag noscova-web:running noscova-web:latest; fail "không chạy thử được bản mới"; }
   if ! wait_healthy $TEST_PORT; then
-    docker logs --tail 15 noscova-test; docker rm -f noscova-test > /dev/null; docker tag "$current" noscova-web:latest
+    docker logs --tail 15 noscova-test; docker rm -f noscova-test > /dev/null; docker tag noscova-web:running noscova-web:latest
     fail "bản mới không qua được bước chạy thử"
   fi
   docker rm -f noscova-test > /dev/null
 
-  docker tag "$current" noscova-web:previous
   docker compose up -d > /dev/null 2>&1
   if ! wait_healthy 3020; then
-    docker tag noscova-web:previous noscova-web:latest; docker compose up -d > /dev/null 2>&1
+    docker tag noscova-web:running noscova-web:latest; docker compose up -d > /dev/null 2>&1
     fail "bản mới lỗi khi chạy thật, đã quay lại bản trước"
   fi
+  docker tag noscova-web:running noscova-web:previous # to go back by hand: tag it as latest, then docker compose up -d
+  docker rmi noscova-web:running > /dev/null 2>&1
   echo "$new" > .git/deployed
   # Free the disk: older images of this site and the build step's cache (installed packages stay cached). Other projects are not touched.
   docker image prune -f --filter label=com.docker.compose.project=noscova > /dev/null 2>&1
