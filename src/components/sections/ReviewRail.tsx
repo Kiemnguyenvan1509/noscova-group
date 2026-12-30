@@ -118,15 +118,14 @@ function ReviewCard({ review: r }: { review: Review }) {
     return () => watch.disconnect();
   }, [open, locale]);
 
-  const about = r.product?.name ?? t("brand");
   const tag = "inline-flex min-h-8 items-center rounded-full border border-line px-3.5 text-[12px] tracking-[0.04em] text-silver";
   const role = tr(r.role, locale);
   return (
     <li className="flex w-[84%] shrink-0 snap-start flex-col rounded-[24px] border border-line bg-raised p-7 md:w-[calc((100%-24px)/2)] md:p-8 lg:w-[calc((100%-48px)/3)]">
-      <div className="flex min-h-8 flex-wrap items-center justify-between gap-3">
-        {r.product?.slug
-          ? <Link href={`/products-services/${r.product.slug}`} draggable={false} className={cn(tag, "transition-colors duration-300 hover:border-gold/60 hover:text-gold")}>{about}</Link>
-          : <span className={tag}>{about}</span>}
+      {(r.product || r.rating) && <div className="mb-6 flex min-h-8 flex-wrap items-center justify-between gap-3">
+        {r.product && (r.product.slug
+          ? <Link href={`/products-services/${r.product.slug}`} draggable={false} className={cn(tag, "transition-colors duration-300 hover:border-gold/60 hover:text-gold")}>{r.product.name}</Link>
+          : <span className={tag}>{r.product.name}</span>)}
         {r.rating && (
           <span role="img" aria-label={t("rating", { n: r.rating })} className="flex gap-1">
             {[1, 2, 3, 4, 5].map((n) => (
@@ -134,8 +133,8 @@ function ReviewCard({ review: r }: { review: Review }) {
             ))}
           </span>
         )}
-      </div>
-      <blockquote className="mt-6 flex-1">
+      </div>}
+      <blockquote className="flex-1">
         <p ref={quote} className={cn("copy whitespace-pre-line text-[16px] font-light leading-[1.8] text-ivory/90", !open && "line-clamp-6")}>{tr(r.quote, locale)}</p>
         {long && (
           <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="mt-2 min-h-11 text-[14px] text-gold underline-offset-4 hover:underline">

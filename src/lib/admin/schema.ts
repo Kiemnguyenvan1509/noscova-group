@@ -307,7 +307,7 @@ export const COLLECTIONS: CollectionDef[] = [
         description: "Chỉ đăng nhận xét thật, và người được nêu tên đã đồng ý.",
         fields: [
           { name: "quote", label: "Nội dung nhận xét", type: "textarea", localized: true, required: true, maxLength: 800, hint: "Nên 2–4 câu. Dài hơn 6 dòng thì web hiện nút “Xem thêm”." },
-          { name: "product", label: "Nhận xét về", type: "relation", relationTo: "products", emptyLabel: "Thương hiệu Noscova", half: true, hint: "Chọn sản phẩm thì tên sản phẩm hiện trên thẻ, bấm vào mở trang sản phẩm." },
+          { name: "product", label: "Nhận xét về", type: "relation", relationTo: "products", emptyLabel: "Không gắn sản phẩm", half: true, hint: "Chọn sản phẩm thì tên sản phẩm hiện trên thẻ, bấm vào mở trang sản phẩm. Không chọn thì thẻ không hiện ô này." },
           { name: "rating", label: "Số sao", type: "select", emptyLabel: "Không hiện sao", half: true, options: ["5", "4", "3", "2", "1"].map((n) => ({ value: n, label: `${n} sao` })) },
         ],
       },
