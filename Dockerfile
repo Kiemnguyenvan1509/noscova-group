@@ -16,7 +16,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ARG NEXT_PUBLIC_SITE_URL NOINDEX
 # The build pre-renders pages from the CMS, so it needs the database.
 # The .env is mounted as a BuildKit secret: it is never stored in an image layer.
-RUN --mount=type=secret,id=env,target=/app/.env npm run build
+# "noscova-build" marks this step so that scripts/deploy.sh can clear its cache.
+RUN --mount=type=secret,id=env,target=/app/.env echo noscova-build && npm run build
 
 FROM base AS runner
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0

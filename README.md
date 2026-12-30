@@ -105,10 +105,26 @@ sh scripts/vps-seed.sh          # lần đầu: tạo bảng trong schema noscov
 docker compose up -d --build    # .env được mount dạng build secret, không lưu vào image
 ```
 
-- Cập nhật code: `git pull && docker compose up -d --build`.
+- Cập nhật code: đẩy lên nhánh `main` là web tự cập nhật (GitHub gọi webhook "NOSCOVA deploy" trong aaPanel → `scripts/deploy.sh`). Bản mới được chạy thử trước, lỗi thì web giữ bản cũ. Nhật ký: `.git/deploy.log`.
+- Sửa `.env` xong thì chạy tay: `FORCE=1 bash scripts/deploy.sh`.
+- File SQL mới trong `scripts/sql` tự chạy một lần trước khi dựng, sau khi đã sao lưu.
 - Trong aaPanel, tạo reverse proxy cho domain trỏ tới `http://127.0.0.1:3020`, rồi bật SSL.
-- Ảnh upload nằm trong thư mục `media/` của dự án (nhớ đưa vào lịch sao lưu).
+- Ảnh upload nằm trong thư mục `media/` của dự án (đã nằm trong bản sao lưu hằng ngày).
 - Bản test trên subdomain: đặt `NOINDEX=1` để Google không index; xoá biến này khi lên tên miền chính.
+
+### Sao lưu và khôi phục
+
+aaPanel → Cron chạy `scripts/backup.sh` mỗi ngày, lưu vào `/www/backup/noscova`: dữ liệu (schema `noscova`), ảnh `media/` và `.env`. Giữ 7 ngày gần nhất và các bản Chủ nhật trong 5 tuần.
+
+Khôi phục (thay toàn bộ dữ liệu và ảnh hiện tại bằng bản đã chọn):
+
+```bash
+cd /www/wwwroot/noscova && bash scripts/backup.sh          # giữ lại hiện trạng trước
+mkdir -p /tmp/khoiphuc && tar -xzf /www/backup/noscova/<file>.tar.gz -C /tmp/khoiphuc
+docker exec -i sbshared-db pg_restore -U postgres -d postgres --clean --if-exists --no-owner --single-transaction < /tmp/khoiphuc/db.dump
+cp -a /tmp/khoiphuc/media/. media/ && rm -rf /tmp/khoiphuc
+FORCE=1 bash scripts/deploy.sh
+```
 
 ### Form liên hệ
 
