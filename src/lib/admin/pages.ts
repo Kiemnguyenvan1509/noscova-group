@@ -58,7 +58,7 @@ export const PAGE_FORMS: Record<string, GlobalDef> = {
       { title: "Dự án", description: "Hiện 2 dự án đầu tiên trong mục “Dự án”.", fields: [title("home.projects")] },
       { title: "Đối tác", description: "Dòng chữ phía trên dải tên đối tác.", fields: [title("home.partners")] },
       { title: "Tin tức", description: "Hiện 3 bài mới nhất trong mục “Tin tức”.", fields: [eyebrow("home.news"), title("home.news")] },
-      { title: "Nhận xét khách hàng", description: "Dải thẻ trượt ngang. Từng nhận xét sửa ở mục “Nhận xét khách hàng”; chưa có nhận xét nào thì cả phần này không hiện.", fields: [eyebrow("home.reviews"), title("home.reviews")] },
+      { title: "Nhận xét khách hàng", description: "Dải thẻ trượt ngang. Từng nhận xét sửa ở mục “Nhận xét khách hàng”; chưa có nhận xét nào thì cả phần này không hiện.", fields: [eyebrow("home.reviews"), { ...title("home.reviews"), required: false, hint: "Không bắt buộc. Để trống cả hai ngôn ngữ thì không hiện." }] },
       cta("home"),
       { title: "Chân trang", description: "Hiện ở cuối mọi trang, phía trên các cột link. Email và mạng xã hội sửa ở “Cài đặt website”.", fields: [{ name: "footer.tagline", label: "Câu giới thiệu ngắn", type: "textarea", localized: true, maxLength: 200, hint: "Để trống cả hai ngôn ngữ thì không hiện." }] },
     ],

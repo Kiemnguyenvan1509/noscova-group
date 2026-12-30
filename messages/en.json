@@ -97,6 +97,7 @@
     "close": "Close"
   },
   "reviews": {
+    "list": "Customer reviews",
     "prev": "Previous review",
     "next": "Next review",
     "more": "Read more",

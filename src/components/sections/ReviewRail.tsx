@@ -68,10 +68,10 @@ export function ReviewRail({ eyebrow, title, reviews }: { eyebrow: string; title
   return (
     <section className="relative pb-28 md:pb-40">
       <div className="container-x">
-        <div className="mb-12 flex flex-col justify-between gap-8 md:mb-16 md:flex-row md:items-end">
-          <SectionHeader eyebrow={eyebrow} title={title} />
+        <div className={cn("flex justify-between gap-8", title ? "mb-12 flex-col md:mb-16 md:flex-row md:items-end" : "mb-8 items-center md:mb-10")}>
+          {(eyebrow || title) && <SectionHeader eyebrow={eyebrow} title={title} />}
           {!(edge.start && edge.end) && (
-            <div className="flex shrink-0 gap-3">
+            <div className={cn("flex shrink-0 gap-3", !title && "ml-auto")}>
               <button type="button" className={arrow} onClick={() => go(-1)} disabled={edge.start} aria-label={t("prev")}><Icon name="arrow" size={18} className="rotate-180" /></button>
               <button type="button" className={arrow} onClick={() => go(1)} disabled={edge.end} aria-label={t("next")}><Icon name="arrow" size={18} /></button>
             </div>
@@ -80,7 +80,7 @@ export function ReviewRail({ eyebrow, title, reviews }: { eyebrow: string; title
         <ul
           ref={track}
           tabIndex={0}
-          aria-label={title}
+          aria-label={title || eyebrow || t("list")}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
