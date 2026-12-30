@@ -135,7 +135,7 @@ function ReviewCard({ review: r }: { review: Review }) {
         )}
       </div>}
       <blockquote className="flex-1">
-        <p ref={quote} className={cn("copy whitespace-pre-line text-[16px] font-light leading-[1.8] text-ivory/90", !open && "line-clamp-6")}>{tr(r.quote, locale)}</p>
+        <p ref={quote} className={cn("whitespace-pre-line text-[16px] font-light leading-[1.8] text-ivory/90", !open && "line-clamp-6")}>{tr(r.quote, locale)}</p>
         {long && (
           <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="mt-2 min-h-11 text-[14px] text-gold underline-offset-4 hover:underline">
             {open ? t("less") : t("more")}
@@ -145,7 +145,7 @@ function ReviewCard({ review: r }: { review: Review }) {
       <div className="mt-6 flex items-center gap-4 border-t border-line pt-6">
         {r.photo
           ? <Image src={r.photo} alt="" width={96} height={96} draggable={false} className="h-12 w-12 shrink-0 rounded-full object-cover" />
-          : <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-gold/50 font-display text-[20px] text-gold">{(r.name.trim().split(/\s+/).at(-1) ?? "").charAt(0).toUpperCase()}</span>}
+          : <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-gold/50 font-display text-[20px] text-gold">{(r.name.match(/\p{L}/u)?.[0] ?? "").toUpperCase()}</span>}
         <div className="min-w-0">
           <p className="text-[15px] font-medium text-ivory">{r.name}</p>
           {role && <p className="mt-0.5 text-[13px] leading-5 text-silver">{role}</p>}

@@ -66,7 +66,7 @@ h1, h2, h3, .font-display {
 }
 
 p { text-wrap: pretty; }
-p:is(.copy, .copy-center), .copy p { text-wrap: wrap; }
+@media (min-width: 768px) { p:is(.copy, .copy-center), .copy p { text-wrap: wrap; } }
 
 /* Lenis smooth scroll */
 html.lenis, html.lenis body { height: auto; }
@@ -77,11 +77,16 @@ html.lenis, html.lenis body { height: auto; }
 @layer base { p, dd { white-space: pre-line; } }
 
 @layer components {
-  /* Running text: both edges straight on every screen, like Justify in Word. The last line stays left, or centred in
+  /* Running text: both edges straight from tablets up, like Justify in Word. Phones are too narrow for that (wide gaps
+     between words), so there it is simply left-aligned, or centred. The last line stays left, or centred in
      centred blocks. Long English words may be hyphenated, and text-wrap must not be "pretty" (it ends lines early):
      both keep the gaps between words small in narrow columns. */
-  .copy, .copy-center { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
-  .copy-center { text-align-last: center; }
+  .copy { text-align: start; }
+  .copy-center { text-align: center; }
+  @media (min-width: 768px) {
+    .copy, .copy-center { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
+    .copy-center { text-align-last: center; }
+  }
   .copy :is(h2, h3) { text-align: start; }
 
   .container-x {
