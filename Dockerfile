@@ -9,8 +9,7 @@ COPY package.json package-lock.json ./
 # npm skips an optional package silently when its download fails, and the build then breaks: check and retry.
 RUN for i in 1 2 3; do npm ci --no-audit --no-fund && node -e "require('libsql')" && exit 0; done; exit 1
 
-FROM base AS builder
-COPY --from=deps /app/node_modules ./node_modules
+FROM deps AS builder
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 # Both end up inside the built pages. Changes in the .env secret do not invalidate the build cache; these arguments do.
